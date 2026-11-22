@@ -1,0 +1,4 @@
+master,depth_words,width_bits,bits_per_instance,bytes_per_instance,instances_in_netlist,total_bits,lef_width_um,lef_height_um,liberty_area_um2,used_by_testcase,role
+fakeram45_256x32,256,32,8192,1024,16,131072,60.610,169.400,10267.334,yes (ADDITIONAL_LEFS/LIBS in config.mk),L1 scratchpad banks
+fakeram45_64x64,64,64,4096,512,4,16384,56.050,102.200,5728.310,yes,I-cache data array slices
+fakeram45_64x256,64,256,16384,2048,0,0,108.870,175.000,19052.250,NO - shipped in bundle but not referenced by config.mk or netlist,unused

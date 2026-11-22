@@ -1,0 +1,7 @@
+Upstream (pulp-platform/mempool @ 41493e7) verification infrastructure found by inspection (NOT executed):
+- hardware/tb/: mempool_tb.sv, mempool_tb_verilator.sv, axi_uart.sv, traffic_generator.sv, dpi/, verilator/, tcdm_adapter/ (unit tb)
+- Top Makefile: 'make riscv-tests' (builds riscv-tests, runs Spike, then RTL sim via 'config=minpool make -C hardware verilate_test').
+- software/: apps/, kernels/, riscv-tests/, tests/, runtime/
+- .github/workflows/ci.yml: jobs include riscv-gnu-toolchain, llvm-project, halide, riscv-isa-sim, verilator, verilator-model, check-bootrom, check-control-registers (first ~250 lines inspected; later jobs not enumerated here).
+- Simulation needs: RISC-V toolchain, Verilator (built from submodule), Bender deps, Python requirements. None of these were fetched.
+- TILOS repo: no testbench for the synthesized tile netlist was found in Flows/NanGate45/mempool_tile (run/README.md is a one-line placeholder).

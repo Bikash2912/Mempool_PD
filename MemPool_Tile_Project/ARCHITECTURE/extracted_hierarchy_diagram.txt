@@ -1,0 +1,17 @@
+mempool_tile_wrap
+└─ i_tile : mempool_tile_00000000_00001000
+   ├─ gen_cores_0__gen_mempool_cc_riscv_core : mempool_cc_00001000_3 ─ i_snitch (snitch_00001000_00001000_0_1_3)
+   ├─ gen_cores_1__gen_mempool_cc_riscv_core : mempool_cc_00001000_2 ─ i_snitch
+   ├─ gen_cores_2__gen_mempool_cc_riscv_core : mempool_cc_00001000_1 ─ i_snitch
+   ├─ gen_cores_3__gen_mempool_cc_riscv_core : mempool_cc_00001000_0 ─ i_snitch
+   ├─ gen_caches_0__i_snitch_icache : snitch_icache_s00000004_4_s00000100_s00000020_s00000002_...
+   │    ├─ L0 caches x4 (snitch_icache_l0_0..3, std-cell)
+   │    ├─ i_lookup
+   │    │    └─ i_data : tc_sram_NumWords64_DataWidth256_NumPorts1
+   │    │         └─ genblk1_fr_sp_instance0..3 : fakeram45_64x64   (4 macros)
+   │    ├─ handler / refill / lfsr
+   ├─ gen_banks_0..15__i_tcdm_adapter : tcdm_adapter_00000008_00000020_1_0_<15-n>
+   ├─ gen_banks_0..15__mem_bank : tc_sram_256_00000020_1_<15-n>
+   │    └─ genblk1_sram_instance : fakeram45_256x32                  (16 macros)
+   └─ stream_xbar / rr_arb_tree / spill registers / isochronous_spill_register (interconnect + timing cuts)
+Note: uniquified module suffixes count DOWN (gen_banks_0 -> ..._15); the instance path index is authoritative.

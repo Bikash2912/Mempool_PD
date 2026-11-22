@@ -1,0 +1,4 @@
+master,nom_voltage_V,nom_temp_C,clk_to_rd_out_rise_ns(first row),clk_to_rd_out_fall_ns,setup_rising_ns(first row),hold_rising_ns(first row),model_type,note
+fakeram45_256x32,1.1,25.000,"0.265, 0.265","0.265, 0.265","0.050, 0.050","0.050, 0.050",simplified constant-delay table (all table entries identical in rows inspected),Fake/academic SRAM model; not foundry-qualified; leakage_power = 0 in Liberty
+fakeram45_64x64,1.1,25.000,"0.237, 0.237","0.237, 0.237","0.050, 0.050","0.050, 0.050",simplified constant-delay table (all table entries identical in rows inspected),Fake/academic SRAM model; not foundry-qualified; leakage_power = 0 in Liberty
+fakeram45_64x256,1.1,25.000,"0.259, 0.259","0.259, 0.259","0.050, 0.050","0.050, 0.050",simplified constant-delay table (all table entries identical in rows inspected),Fake/academic SRAM model; not foundry-qualified; leakage_power = 0 in Liberty

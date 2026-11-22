@@ -1,0 +1,8 @@
+Core -> memory path (RTL-HEAD hardware/src/mempool_tile.sv, consistent with netlist port names)
+1. Core LSU issues a TCDM request (mempool_cc). Instruction fetch goes core -> snitch_icache (L0 private, then shared L1).
+2. Address (tile-local portion) -> bank index = addr[5:2], word address = next 8 bits.
+3. i_local_req_interco (stream_xbar, round-robin) routes {4 cores + remote slave ports} -> 16 banks.
+4. tcdm_adapter_N converts request to SRAM interface (ce/we/addr/wdata/be-mask) -> fakeram45_256x32 N (ce_in, we_in, addr_in[7:0], wd_in[31:0], w_mask_in[31:0]).
+5. rd_out returns through adapter and response xbar to the requesting core (core_id/meta_id carried in the request metadata - visible as *_core_id/*_meta_id ports in the SDC).
+Remote (other-tile) requests: core -> remote_req_interco -> tcdm_master_{north,northeast,east,local} ports; inbound via tcdm_slave_* ports.
+UNRESOLVED: exact wire-level connectivity (not traced); read latency (adapter + macro Liberty clk->q 0.265 ns, single-cycle in RTL assumed but not proven).

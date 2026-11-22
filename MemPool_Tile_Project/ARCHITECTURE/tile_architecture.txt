@@ -1,0 +1,26 @@
+MemPool Tile (TILOS NanGate45 netlist, wrapper mempool_tile_wrap)  -- facts extracted from the netlist unless marked [RTL-HEAD]
+
+Top: mempool_tile_wrap  ->  i_tile : mempool_tile_00000000_00001000
+Cores (4, verified):
+  gen_cores_0__gen_mempool_cc_riscv_core -> module mempool_cc_00001000_3 (netlist line 317129), contains i_snitch core
+  gen_cores_1__gen_mempool_cc_riscv_core -> module mempool_cc_00001000_2 (netlist line 317271), contains i_snitch core
+  gen_cores_2__gen_mempool_cc_riscv_core -> module mempool_cc_00001000_1 (netlist line 317414), contains i_snitch core
+  gen_cores_3__gen_mempool_cc_riscv_core -> module mempool_cc_00001000_0 (netlist line 317556), contains i_snitch core
+  Each mempool_cc wraps one snitch_00001000_00001000_0_1_<n> (i_snitch). Hart IDs/ISA parameters are encoded in module names
+  (hex 0x00001000, 0x00001000, 0, 1) but NOT decoded here - read from TILOS Testcases/mempool/rtl before asserting ISA features.
+Banks (16): gen_banks_<0..15>__i_tcdm_adapter  +  gen_banks_<0..15>__mem_bank/genblk1_sram_instance (fakeram45_256x32)
+I-cache (1 shared): gen_caches_0__i_snitch_icache, module name snitch_icache_s00000004_4_s00000100_s00000020_s00000002_...
+  decoded parameters (hex): 4 fetch ports, L0 line count 4, LINE_WIDTH 0x100=256 b, LINE_COUNT 0x20=32, SET_COUNT 2.
+  => 2 sets in snitch_icache terminology (= 2-way associativity), 32 lines x 2 ways x 32 B = 2 KiB. [RTL-HEAD mempool_pkg.sv: ICacheSets = NumCoresPerCache/2 = 2]
+  DISCREPANCY: the DATE'21 paper (and this project's brief) describe a 4-way shared I-cache; this netlist/HEAD RTL parameters give 2 ways.
+  Data array: i_lookup/i_data/genblk1_fr_sp_instance0..3 = 4 x fakeram45_64x64 = 64 words x 256 b (width-sliced, not 4 ways).
+  Tag storage: HEAD RTL sets L1_TAG_SCM=1 (standard-cell/latch memory) and EARLY_LATCH=1; netlist has 5,650 latches (DLH/DLL) - consistent but not individually traced.
+  L0 I-cache: snitch_icache_l0_0..3 exist as modules (one per fetch port); implemented in standard cells/flops/latches, NOT macros (no macro inside).
+Interconnect (netlist: rr_arb_tree_* and stream_arbiter modules present; RTL-HEAD: stream_xbar instances i_local_req_interco, i_remote_req_interco, i_local_resp/remote_resp):
+  Cores -> local req xbar -> banks; remote requests leave via four directional TCDM master ports (north, northeast, east, local)
+  and enter via four slave ports (SDC/port names: tcdm_master_*/tcdm_slave_*). AXI master port axi_mst_* carries I-cache refill/L2 traffic.
+Address -> bank [RTL-HEAD mempool_tile.sv L715-L717, L807-L809]: tgt_addr = {word address, bank index}; bank index = addr[ByteOffset +: idx_width(NumBanksPerTile)]
+  i.e. addr[5:2] selects 1 of 16 banks (word-interleaved), consistent with netlist port tcdm_*_tgt_addr[11:0] = 4 bank bits + 8 word bits (256 words).
+Same-bank conflicts: resolved by round-robin arbitration inside stream_xbar (rr_arb_tree modules in netlist). Different banks serve concurrently.
+  NOT yet traced at netlist wire level; exact arbitration/response ordering unresolved.
+Tile total: flat leaf cells 137347.

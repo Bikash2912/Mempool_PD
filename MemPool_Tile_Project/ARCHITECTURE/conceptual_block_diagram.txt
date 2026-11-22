@@ -1,0 +1,9 @@
+CONCEPTUAL ONLY (from brief + paper) - see extracted_hierarchy_diagram.txt for netlist-derived structure
+
+ Snitch0 Snitch1 Snitch2 Snitch3
+    \       |       |       /
+     [ local request crossbar + remote req/resp ports N/NE/E/local ]
+    /   |   |   |  ...  |   \
+ Bank0 Bank1 Bank2 ...   Bank15       (16 x 256x32 SRAM)
+ Shared I-cache: lookup + 4x(64x64) data slices (64x256), tag in std cells, 4 private L0 caches
+ AXI master (refill) ; TCDM remote ports

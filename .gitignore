@@ -1,0 +1,18 @@
+# EDA & Physical Design Artifacts
+*.vcd
+*.fst
+*.fsdb
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
+
+# OS & Editor files
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Large temporary build directories (keep clean outputs)
+*.log.tmp
