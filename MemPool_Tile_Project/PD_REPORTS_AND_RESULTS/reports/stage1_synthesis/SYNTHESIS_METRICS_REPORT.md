@@ -2,7 +2,7 @@
 **Design**: `mempool_tile_wrap` (4-Core MemPool Tile)  
 **Technology**: NanGate 45nm (`nangate45`)  
 **Tools**: Yosys `0.64+post` & OpenROAD `26Q2-2270`  
-**Target Clock Frequency**: 250 MHz ($T_{\text{clk}} = 4.0\text{ ns}$)
+**Target Clock Frequency**: 147 MHz ($T_{\text{clk}} = 6.8\text{ ns}$; relaxed from initial 4.0 ns / 250 MHz)
 
 ---
 
