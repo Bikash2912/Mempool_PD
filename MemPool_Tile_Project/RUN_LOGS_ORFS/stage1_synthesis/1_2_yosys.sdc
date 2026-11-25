@@ -9,11 +9,11 @@ set_units -time ns -resistance MOhm -capacitance fF -voltage V -current mA
 set_max_fanout 16 [current_design]
 set_max_area 0
 set_case_analysis 0 [get_ports scan_enable_i]
-create_clock [get_ports clk_i]  -period 4  -waveform {0 2}
+create_clock [get_ports clk_i]  -period 6.8  -waveform {0 3.4}
 set_clock_latency 0.07  [get_clocks clk_i]
 set_clock_uncertainty .08  [get_clocks clk_i]
 set_max_transition 0.04 -clock_path [get_clocks clk_i]
-create_clock -name vclk_i  -period 4  -waveform {0 2}
+create_clock -name vclk_i  -period 6.8  -waveform {0 3.4}
 set_clock_latency 0.07  [get_clocks vclk_i]
 set_max_transition 0.04 -clock_path [get_clocks vclk_i]
 set_false_path   -from [list [get_ports tile_id_i_1_] [get_ports tile_id_i_0_]]

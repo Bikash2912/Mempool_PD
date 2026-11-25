@@ -5,9 +5,9 @@ current_design mempool_tile_wrap
 ###############################################################################
 # Timing Constraints
 ###############################################################################
-create_clock -name clk_i -period 4.0000 [get_ports {clk_i}]
+create_clock -name clk_i -period 6.8000 [get_ports {clk_i}]
 set_clock_uncertainty 0.0800 clk_i
-create_clock -name vclk_i -period 4.0000 
+create_clock -name vclk_i -period 6.8000 
 set_clock_latency 0.0700 [get_clocks {clk_i}]
 set_clock_latency 0.0700 [get_clocks {vclk_i}]
 set_input_delay 0.0000 -clock [get_clocks {clk_i}] -rise -max -add_delay [get_ports {axi_mst_resp_i_ar_ready_}]
