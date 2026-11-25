@@ -4,6 +4,7 @@
 **Target PDK**: NanGate 45nm (`nangate45`)  
 **Tools**: Yosys `0.64+post` | OpenROAD `26Q2-2270-g4c26918f5a`  
 **GitHub Repo**: `https://github.com/Bikash2912/Mempool_PD`  
+**Debug Journal**: See [HIT_AND_TRIALS_DEBUG_LOG.md](HIT_AND_TRIALS_DEBUG_LOG.md) for the timestamped log of all errors, root causes, and fixes.  
 
 ---
 

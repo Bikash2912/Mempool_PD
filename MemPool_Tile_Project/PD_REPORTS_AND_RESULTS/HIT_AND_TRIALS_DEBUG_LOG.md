@@ -1,0 +1,93 @@
+# MemPool Tile Physical Design — Hit-and-Trials & Debugging Journal
+
+A chronological engineering log of every environment issue, tool error, config drift, and timing/layout trial encountered and solved across this project (with exact dates and timestamps).
+
+---
+
+## 📅 2026-11-22 (Day 1–2): VM Setup, Docker Workflow & Stage 1 Synthesis
+
+### 1. `2026-11-22 00:15–00:43 IST` | Ubuntu `apt` Mirror Hang & IPv6 Unreachable
+* **Symptom**: Installing packages (`virtualbox-guest-x11`, `openssh-server`) crawled at `5,090 B/s` on `in.archive.ubuntu.com`, stalled at `[Waiting for headers]`, and failed with `connect (101: Network is unreachable)` on IPv6 and `Temporary failure resolving 'security.ubuntu.com'`.
+* **Root Cause**: The Indian Ubuntu mirror (`in.archive.ubuntu.com`) was dropping connections, Ubuntu was attempting unreachable IPv6 routes, and VM DNS dropped transiently.
+* **Trials & Fix**:
+  1. Forced IPv4 for `apt` (`/etc/apt/apt.conf.d/99force-ipv4`), set DNS `8.8.8.8` in `/etc/resolv.conf`, and switched mirror to `archive.ubuntu.com`.
+  2. Verified internet connectivity with `ping -c 2 8.8.8.8` (86.6 ms RTT; 1st packet dropped on cold NAT ARP resolution).
+  3. Realized X11 clipboard and `vboxsf` kernel modules already worked out of the box—cancelled redundant `apt` installs (`virtualbox-guest-x11`, `openssh-server`, `htop`) since GUI runs natively inside the VM via Docker X11 forwarding.
+
+### 2. `2026-11-22 01:03–01:04 IST` | `source claude.sh` vs. `env.sh` & Docker Setup
+* **Trial**: Ran `source claude.sh` in ORFS root. Discovered `claude.sh` is a Docker wrapper for Anthropic's Claude Code CLI, not the ORFS EDA setup script.
+* **Fix**: Cleaned `.claude` directory and switched to the custom Makefile targets (`make gui_container` with X11 display forwarding + `make fix_tools`).
+
+### 3. `2026-11-22 01:12–01:16 IST` | Low Physical VM RAM (5.1 GiB) Risk
+* **Risk**: `free -h` showed `5.1 GiB` physical RAM in VirtualBox. Routing 137k cells + 20 macros risks Linux OOM Killer (`SIGKILL`) crashes.
+* **Fix**: Created a permanent **8.0 GiB swap file** (`/swapfile`, added to `/etc/fstab`), bringing total working memory to **13.1 GiB**.
+
+### 4. `2026-11-22 01:24–01:29 IST` | Shared Folder Nested Path Mismatch
+* **Symptom**: `cp /media/sf_MemPool_Tile_Project/ORFS_NANGATE45/* ...` failed (`No such file or directory`).
+* **Root Cause**: Windows directory had a nested folder (`MemPool_Tile_Project/MemPool_Tile_Project/ORFS_NANGATE45/`), and `/media/sf_*` is owned by `root:vboxsf`.
+* **Fix**: Copied all 11 collateral files using `sudo cp` with the nested path into `~/ORFS/flow/designs/nangate45/mempool_tile/` and fixed ownership with `chown -R $USER:$USER`.
+
+### 5. `2026-11-22 01:39–01:45 IST` | Yosys Path Error (`Error 127`) in Stage 1 Synthesis
+* **Symptom**: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk synth` failed at `/ORFS/flow/scripts/synth.sh: line 5: /ORFS/tools/install/yosys/bin/yosys: No such file or directory` (`Error 127`).
+* **Root Cause**: `synth.sh` looked under `/ORFS/tools/install/yosys/bin/yosys`, while inside the `openroad/orfs:latest` Docker image the binary resides at `/usr/local/bin/yosys`.
+* **Fix**: Created symlinks under `/ORFS/tools/install/yosys/bin/yosys` and `/ORFS/tools/install/OpenROAD/bin/openroad` pointing to `/usr/local/bin/`, and exported `YOSYS_EXE` / `OPENROAD_EXE`.
+* **Result**: Stage 1 Synthesis (`1_2_yosys.v`, `1_synth.odb`) completed in 91.08 s (Yosys) + 14.97 s (OpenROAD link) with **0 errors**. *(4,635 unique "wire has no driver" warnings in Yosys confirmed normal for unused AXI4 sideband pins like `qos`, `region`, `atop` pruned by `OPT_CLEAN`)*.
+
+### 6. `2026-11-22 01:51 IST` | Blank Black Screen in `openroad -gui`
+* **Symptom**: Launching `openroad -gui` showed an all-black canvas.
+* **Root Cause**: Prior to Stage 2 Floorplanning (`2_1_floorplan`), no die box, placement rows, or physical $(X, Y)$ macro coordinates exist yet.
+
+### 7. `2026-11-22 01:55–01:56 IST` | Copying Logs From Inside Docker Failed
+* **Symptom**: `cp ~/ORFS/... /media/sf_...` inside the container failed (`No such file or directory`).
+* **Root Cause**: Inside Docker, `~` resolves to `/root`, and `/media/sf_*` is not volume-mounted into the container (only `/home/vboxuser/ORFS:/ORFS` is mounted).
+* **Rule Established**: Always run shared-folder copies to Windows from the **Ubuntu host terminal (`vboxuser@UBUNTU`)**, never inside Docker.
+
+---
+
+## 📅 2026-11-23 (Day 3): Windows Repository Structuring & GitHub Sync
+
+### 8. `2026-11-23 01:15–01:23 IST` | Sandbox `.git/index.lock` Permission & Initial GitHub Push
+* **Symptom**: Initial sandboxed `git add` hit `Unable to create '.git/index.lock': Permission denied`.
+* **Action & Resolution**: Created `.gitignore` and `PD_REPORTS_AND_RESULTS/` (`SYNTHESIS_METRICS_REPORT.md`), committed all 96 baseline files (`3eb8c37`), and pushed to `https://github.com/Bikash2912/Mempool_PD` using cached Windows Git credentials.
+* **Workflow Rule**: From this point onward, all `git add / commit / push / pull` commands are executed manually by the user from Windows PowerShell.
+
+---
+
+## 📅 2026-11-26 (Day 4): Stage 2.1 Floorplan Init & Stage 2.2 Manual Macro Placement
+
+### 9. `2026-11-26 02:15–02:16 IST` | `No rule to make target '2_2_floorplan_io.odb'`
+* **Symptom**: Running `make ... 2_2_floorplan_io.odb` returned `No rule to make target`.
+* **Root Cause**: Two version differences:
+  1. Make requires the full relative output path (`results/nangate45/mempool_tile/hier/...`).
+  2. Inspected `ORFS/flow/Makefile` (lines 395–445): ORFS `26Q2` refactored Stage 2 targets into `2_1_floorplan` $\rightarrow$ `2_2_floorplan_macro` $\rightarrow$ `2_3_floorplan_tapcell` $\rightarrow$ `2_4_floorplan_pdn`, and moved I/O pin placement (`io_placement`) to `3_2_place_iop`.
+
+### 10. `2026-11-26 02:17 IST` | `Error: Floorplan initialization methods are mutually exclusive, pick one.`
+* **Symptom**: `2_1_floorplan.odb` aborted during `Floorplan check_setup`.
+* **Root Cause**: The 2022 TILOS `config.mk` and `config_hier.mk` defined **both** `export FLOORPLAN_DEF` and `export DIE_AREA` / `export CORE_AREA` at the same time. OpenROAD `26Q2` strictly rejects conflicting floorplan init methods.
+* **Fix**: Commented out `export FLOORPLAN_DEF` (`#export FLOORPLAN_DEF = ...`) in both `config.mk` and `config_hier.mk` inside `~/ORFS/flow/designs/nangate45/mempool_tile/`.
+
+### 11. `2026-11-26 02:21–02:42 IST` | Resizer Rollback Oscillation Loop at 4.0 ns (250 MHz)
+* **Symptom**: During `2_1_floorplan`, `repair_timing` found 5,186 violating endpoints (`WNS = -0.333 ns` on `i_snitch.pc_q_reg_18_/D`) and ran past 1,300–2,000+ iterations. Every 50 steps it resized from `764 -> 812` gates (`WNS` worsened to `-0.201 ns`), rolled back to `764` (`WNS = -0.193 ns`), incremented `Pin Swaps` (`51 -> 52 -> 53`), and looped endlessly.
+* **Root Cause**: `ORFS_NANGATE45/mempool_tile_wrap.sdc` forced a `4.0 ns` (250 MHz) clock, whereas the netlist's intrinsic pre-route delay floor was `4.193 ns` (`-0.193 ns` WNS). Meanwhile, the original MemPool SDC (`DESIGN_SOURCE/constraints/mempool_tile_wrap.sdc`) targeted **`6.8 ns` (147 MHz)**.
+* **Fix**:
+  1. Aborted the stuck loop (`Ctrl+C`).
+  2. Relaxed the clock period from `4.0 ns` to **`6.8 ns` (`6800 ps`, 147 MHz)** across `mempool_tile_wrap.sdc`, `1_synth.sdc`, `1_2_yosys.sdc`, `config*.mk`, and `clock_period.txt`.
+  3. Touched Stage 1 `.v`/`.sdc`/`.odb` timestamps with `sleep 1` so Make kept Yosys synthesis cached.
+* **Result**: `2_1_floorplan.odb` finished cleanly in **40.85 s** (Peak RAM: **715 MB**, `repair_timing`: **2.40 s**) with **`0.000 ns` Setup WNS/TNS**, **0 errors**, **138,278 instances**, and **10.04% utilization**.
+
+### 12. `2026-11-26 02:46–02:53 IST` | VirtualBox Shared Folder Disappeared After Reboot
+* **Symptom**: `mount -t vboxsf MemPool_Tile_Project` failed (`shared folder not found`) and `/media/sf_MemPool_Tile_Project` showed an empty Nov 22 directory.
+* **Root Cause**: On Nov 22, the shared folder was attached without **Make Permanent** checked, so VirtualBox dropped it after VM power-off.
+* **Fix**: Re-added in VirtualBox (`Devices -> Shared Folders -> Shared Folder Settings`) with both **Auto-mount** and **Make Permanent** enabled; all Stage 2.1 logs/SDCs copied cleanly to Windows (`RUN_LOGS_ORFS/stage2_floorplan/`).
+
+### 13. `2026-11-26 02:58–03:06 IST` | Manual Macro Placement Strategy & Pin Orientation Discovery
+* **Script Discovery (`scripts/macro_place_util.tcl`)**: Found that ORFS `2_2_floorplan_macro` still executes `rtl_macro_placer` even if `MACRO_PLACEMENT_TCL` is supplied. To preserve 100% manual control, macros are placed interactively in `openroad -gui` (`place_macro`) and saved directly as `2_2_floorplan_macro.odb` + `.tcl` + `.def` so Step 2.3 (`tapcell`) consumes the manual layout directly.
+* **Pin Orientation Discovery (`.lef` inspection)**: Verified in `fakeram45_256x32.lef` and `fakeram45_64x64.lef` that **all Metal 3 signal pins sit on the LEFT edge (`X = 0.000`)** in `R0`.
+* **Layout Executed in GUI**:
+  * **4 I-Cache Slices (`64x64`)**: Placed at `{160,820}`, `{160,980}`, `{280,820}`, `{280,980}` with `MY` orientation (pins face Right/inward toward cores, leaving a $150\ \mu\text{m}$ gutter for the `left:600-1400` I/O pin zone).
+  * **16 TCDM Data Banks (`256x32`)**: Placed in mirrored pin-facing pairs (`MY`/`R0`) across Bottom (`Y = 50`, Banks 0–7) and Top (`Y = 1780`, Banks 8–15) at `X = 450, 590, 690, 830, 930, 1070, 1170, 1310`, creating $79.4\ \mu\text{m}$ pin-access highways and $39.4\ \mu\text{m}$ back-to-back clearances.
+  * Visually verified all 20 macros placed cleanly in `openroad -gui`. *(Pending save & git push by user).*
+
+---
+
+*Log maintained continuously alongside [PROGRESS_TRACKER.md](PROGRESS_TRACKER.md).*
