@@ -58,15 +58,15 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
   - Setup WNS / TNS: **0.000 ns / 0.000 ns** (`[INFO RSZ-0098] No setup violations found`)
   - Est. Power: **77.94 mW** | Est. $F_{\max}$: **320.47 MHz**
 
-- [ ] **Step 2.2: I/O Pin Placement (`2_2_floorplan_io.odb`)** — *Up Next*
-  - Snap all 1,272 pins along the die edge (`PLACE_PINS_ARGS`).
+- [ ] **Step 2.2: Manual Macro Placement (`2_2_floorplan_macro.odb`)** — *Placed in GUI; pending save*
+  - Strategy: Mirrored pin-facing pairs along Top/Bottom + I-Cache on Left-Center (keeping `left:600-1400` clear for 1,272 I/O pins).
+  - **4 I-Cache Slices (`fakeram45_64x64`, `MY` orient -> pins face Right/Inward)**: `{160,820}`, `{160,980}`, `{280,820}`, `{280,980}`.
+  - **Banks 0–7 Bottom Row (`Y = 50`, alternating `MY`/`R0`)**: `X = 450, 590, 690, 830, 930, 1070, 1170, 1310` ($79.4\ \mu\text{m}$ pin channels, $39.4\ \mu\text{m}$ back-to-back).
+  - **Banks 8–15 Top Row (`Y = 1780`, alternating `MY`/`R0`)**: `X = 450, 590, 690, 830, 930, 1070, 1170, 1310`.
 
-- [ ] **Step 2.3: Manual Macro Placement (GUI + Custom Placement)** — *Planned*
-  - Load `2_2_floorplan_io.odb` in `openroad -gui`.
-  - Manually place, orient (`FN`/`FS`/`S`), and set halos ($10\ \mu\text{m}$) / channels ($20\ \mu\text{m}$) for all **20 SRAM macros** (16 TCDM banks + 4 I-cache slices).
-  - Inspect wire flightlines and lock macros.
+- [ ] **Step 2.3: Tapcell & Welltie Insertion (`2_3_floorplan_tapcell.odb`)** — *Up Next*
 
-- [ ] **Step 2.4: Power Distribution Network (PDN)** — *Planned*
+- [ ] **Step 2.4: Power Distribution Network (`2_4_floorplan_pdn.odb`)** — *Planned*
   - Generate VDD/VSS rings around the manually placed macros and core power grid stripes.
 
 ---
