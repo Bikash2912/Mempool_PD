@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-11-29 00:34 IST`
+> **Last Updated:** `2026-11-29 01:05 IST`
 
 ---
 
@@ -45,6 +45,7 @@
 | **Q3** | `2026-11-29 00:15 IST` | Do we have the `.sdc` file now, and does the `.sdc` contain die and core area? | Stage 1/2 — Constraints | [Go to Q3](#q3-do-we-have-the-sdc-file-and-does-it-contain-diecore-area) |
 | **Q4** | `2026-11-29 00:15 IST` | What exact files go from Stage 1 (Synthesis) as input into Stage 2 (Floorplan)? | Stage 1 $\rightarrow$ Stage 2 Handoff | [Go to Q4](#q4-what-inputs-flow-from-synthesis-into-floorplan) |
 | **Q5** | `2026-11-29 00:15 IST` | Why is density/addon only 20% (`0.20`) while industry standard utilization is 75–80%? | Stage 2/3 — Utilization vs Density | [Go to Q5](#q5-why-is-place_density_lb_addon-020-vs-75-80-standard-utilization) |
+| **Q6** | `2026-11-29 01:05 IST` | Is there any JSON file in Stage 1 synthesis, and what does every metric in `1_synth.json` mean? | Stage 1 — Synthesis Metrics JSON | [Go to Q6](#q6-is-there-a-json-file-in-synthesis-1_synthjson-explained) |
 
 ---
 
@@ -236,10 +237,6 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 
 ---
 
-<!-- NEW ENTRIES GO BELOW THIS LINE -->
-
----
-
 ## Concept 2: SDC Timing Constraints (`mempool_tile_wrap.sdc` / `1_synth.sdc`)
 
 **Timestamp:** `2026-11-29 00:34 IST`  
@@ -253,6 +250,25 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 * **Senior PD Observation:** Our active ORFS bundle SDC uses `1.2 ns` input delay on `rst_ni` (`vclk_i`) and `0.0 ns` on TCDM/AXI ports (whereas original `DESIGN_SOURCE/constraints/mempool_tile_wrap.sdc` budgeted `0.65T`–`0.85T` for multi-tile boundary links).
 
 ---
+
+### Q6: Is there a JSON file in synthesis (`1_synth.json` explained)?
+**Timestamp:** `2026-11-29 01:05 IST`  
+**Stage:** Stage 1 — Synthesis (`reports/stage1_synthesis/1_synth.json`)
+
+**Short Answer:** **Yes!** OpenROAD outputs [1_synth.json](reports/stage1_synthesis/1_synth.json) (22 lines) at the end of Stage 1 (`1_synth`), acting as the machine-readable QoR (Quality of Results) scorecard used to track metrics from Synthesis through Signoff.
+
+**Line-by-Line Breakdown:**
+
+| JSON Key | Our Value | What It Means (Senior PD Explanation) |
+| :--- | :---: | :--- |
+| `synth__design__io` | `1272` | Total top-level ports (`clk_i`, reset, AXI, TCDM, scan) — matches `1,271` I/O delays + `1` clock. |
+| `synth__design__nets` | `142812` | Total logical electrical wires connecting cells and macros after `eliminate_dead_logic`. |
+| `synth__design__die__area` / `core__area` | `0` / `0` | **Zero in Stage 1!** Synthesis only creates a logical gate netlist — no physical die box exists yet until Stage 2.1 (`2_1_floorplan.json`). |
+| `synth__design__instance__count` | `137447` | Total physical instances (`137,427` stdcells + `20` SRAM macros). |
+| `synth__design__instance__area` | `392938` | Total silicon gate+macro area ($\mu\text{m}^2$): `205,747` stdcells + `187,191` SRAM macros ($\approx 0.393\text{ mm}^2$). |
+| `synth__design__rows` / `sites` | `0` / `0` | Zero in Stage 1 — standard-cell placement rows aren't created until Stage 2.1 (`1,413` rows in `2_1_floorplan.json`). |
+| `synth__flow__errors__count` | `0` | **Zero errors** — clean synthesis & OpenROAD database link. |
+| `synth__flow__warnings__count` | `1` | Only **1 warning** in OpenROAD link (`STA-0345`: SDC `MOhm` vs Liberty `kOhm` resistance unit scale conversion, auto-handled safely). |
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
