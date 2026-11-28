@@ -72,3 +72,5 @@ Now Step **3.3 (`global_place.tcl`)** runs **`RePlAce` for real** — with all *
 | **Virtual GP Area Breakdown (`GPL-1011..1014`)** | `219,997.50` $\rightarrow$ **`236,625.23 µm²`** (`+7.56%`) | `+9,688.57` (`+4.40%`) routability inflation + `+6,939.17` (`+3.15%`) real timing delta |
 | **Final HPWL (`Iter 1412`)** | **`3,213,394 µm`** (`3.21 m`) | Includes all `1,272` I/O nets + `135k` internal nets |
 | **Final Reported Design Area** | **`395,873 µm²` (`41%` util)** | Only **`+379 µm²`** (`+0.096%`) real silicon growth over Stage `3.2` (`395,494 µm²`)! |
+
+![Step 3.3 Placement Density Heatmap 1000x1000](images/step3_3_global_place_heatmap_1000x1000.jpg)
