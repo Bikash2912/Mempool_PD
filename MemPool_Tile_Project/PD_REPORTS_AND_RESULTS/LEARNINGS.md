@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-11-29 01:24 IST`
+> **Last Updated:** `2026-11-29 01:43 IST`
 
 ---
 
@@ -53,6 +53,7 @@
 | **Q10** | `2026-11-29 01:24 IST` | How do standard-cell height/width (`0.19 × 1.40 µm`), alternating `N`/`FS` rows, and VDD/GND rails relate? | Stage 2.1 / 2.4 — Rows & Rails | [Go to Q10](#q10-standard-cell-heightwidth-alternating-nfs-rows--vddgnd-rails) |
 | **Q11** | `2026-11-29 01:24 IST` | What is a tie cell (`LOGIC0_X1` / `LOGIC1_X1`) and why not wire straight to VDD/GND? | Stage 2.1 — Reliability | [Go to Q11](#q11-what-is-a-tie-cell-logic0_x1--logic1_x1) |
 | **Q12** | `2026-11-29 01:24 IST` | Will we revisit Step `2_2_floorplan_macro` if placement/PDN fails, and where is `make_tracks.tcl`? | Stage 2.1 / 2.2 — Flow & Collateral | [Go to Q12](#q12-revisiting-2_2-on-failure--where-to-read-make_trackstcl) |
+| **Q13** | `2026-11-29 01:43 IST` | How should we shrink die area from `2000×2000 µm` to a practical, industry-standard size for our design? | Stage 2.1 — Die Sizing & Utilization | [Go to Q13](#q13-practical-die-area-sizing-for-mempool-tile) |
 
 ---
 
@@ -314,8 +315,6 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 * **Tie Cells (`LOGIC0_X1` / `LOGIC1_X1`):** Inserted `847 + 6 = 853` tie cells so `1'b0`/`1'b1` pins never connect directly to raw VDD/VSS rails (prevents gate-oxide breakdown/ESD damage).
 * **Pre-Place Timing (`EST-0027`):** Uses wire-load model estimates (`0.000 ns` setup WNS at `6.8 ns`) since cells are not placed yet.
 
-<!-- NEW ENTRIES GO BELOW THIS LINE -->
-
 ---
 
 ### Q8: 3D Chip Stack (Substrate, Transistors, VDD/GND Rails & Metal Layers)
@@ -397,6 +396,31 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 
 * **Revisiting `2_2`:** Yes! First we will walk through Step `2_2` (`macro_place.tcl`, `2_2_floorplan_macro.tcl`) right next. And if PDN (`2_4`), Placement (`3`), or Routing (`5`) later hits congestion or DRC errors near SRAMs, we just edit the `(X, Y)` coordinates in `2_2_floorplan_macro.tcl` and re-run from Step `2_2` onward without re-running synthesis.
 * **Where `make_tracks.tcl` lives:** Inside the Ubuntu/Docker ORFS container at `/ORFS/flow/platforms/nangate45/make_tracks.tcl` (and `~/ORFS/flow/platforms/nangate45/make_tracks.tcl` on Ubuntu host — not yet copied to Windows).
+
+---
+
+### Q13: Practical Die Area Sizing for MemPool Tile
+**Timestamp:** `2026-11-29 01:43 IST`  
+**Stage:** Stage 2.1 — Die Sizing & Macro Fit Analysis
+
+**Baseline Active Silicon (`2_1_floorplan.json` + `.lef`):**
+* **Stdcells:** `206,189 µm²` (`138,258` instances)
+* **20 SRAM Macros:** `187,191 µm²` (`16 × 60.61×169.40 µm` + `4 × 56.05×102.20 µm`)
+* **Total Instance Area:** **`393,380 µm²`** ($\approx 0.393\text{ mm}^2$) | **I/O Pins:** `1,272` (left edge only)
+
+**Practical Die Options Compared:**
+
+| Option | Die (`µm × µm`) | Approx Core (`µm²`) | Stage 2.1 Total Util | Stage 2.1 Stdcell Util | Verdict for MemPool Tile |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Current (`config_hier.mk`)** | `2000 × 2000` | `3.92M` | `10.04%` | `5.53%` | Sandbox only — 85–90% wasted silicon |
+| **Safe Shrink** | `1200 × 1200` | `~1.39M` | `~28.3%` | `~17.1%` | Very safe routing & wide pin window |
+| **Practical Sweet Spot (`config.mk`) ⭐** | **`1000 × 1000`** | **`~959k`** | **`~41.0%`** | **`~26.7%`** | **Best commercial-like balance** (45–48% after CTS/opt; matches `config.mk`) |
+| **Aggressive Compact** | `850 × 850` | `~687k` | `~57.2%` | `~41.2%` | Very tight around 20 SRAMs + 1,272 left-edge pins; high DRC risk |
+
+**Why ~41% starting (`1000 × 1000 µm`) is practical here (instead of 70–75%):**
+1. Nearly **half (`47.6%`) of active area is 20 hard SRAM macros** requiring `10 µm` halos and `20–40 µm` routing channels.
+2. **All `1,272` I/O pins** sit on **one edge (`left:300-800`)**, concentrating heavy crossbar routing near the left edge.
+3. **No re-synthesis needed:** Changing `DIE_AREA`/`CORE_AREA` only re-runs Stage 2.1 (`~41 s`) and macro placement (`2_2`) using existing `1_synth.odb`.
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
