@@ -358,19 +358,18 @@ export MACRO_PLACE_CHANNEL = 20 20
 export PLACE_DENSITY_LB_ADDON ?= 0.20
 ```
 
-**What:** Adds 0.20 (20%) to the **lower bound** of placement density. The `?=` means "set only if not already set" (a Makefile default).
+**What:** Adds `0.20` (`+20%`) on top of the floorplan's lower-bound standard-cell utilization to compute Global Placement's (`RePlAce`) target density. The `?=` means "set only if not already set" (a Makefile default).
 
-**Placement density** = what fraction of the core area is filled with cells. If core utilization is 40%, the placer targets a density around 0.40. This addon pushes it to 0.60.
+**Placement density vs. core utilization:** In a sparse floorplan (for example, our `2000 × 2000 µm` exploratory die has only `5.53%` stdcell utilization), spreading cells uniformly across the entire die would create huge wirelengths. Adding `+0.20` raises the target local clustering density (e.g., `5.53% + 20% = ~25.5%` on the 2×2 mm die, or `40% + 20% = 60%` on a compact 1×1 mm die).
 
-**Why +0.20:** It tells the global placer "spread cells out a bit more than strictly necessary." This helps with:
-- **Routing congestion** — denser placement = harder to route
-- **Timing** — slightly spread cells have shorter average wirelength in congested areas
-- If the design has macros, the remaining standard-cell area is fragmented — a higher density target helps the placer fill those fragments more evenly
+**Why +0.20:**
+- **Prevents over-spreading on low-utilization floorplans** — keeps connected logic clustered near the cores and SRAMs instead of scattering across empty whitespace
+- **Balances congestion vs. wirelength** — on compact macro-heavy floorplans (`~40%` stdcell util), `+0.20` targets `~60%` local density, leaving breathing room for routing tracks and CTS buffers
 
-**If you increase it too much (e.g., 0.50):** Cells spread out too much → longer wires → worse timing  
-**If you decrease it (e.g., 0.0):** Very tight packing → routing congestion → DRC violations
+**If you increase it too much (e.g., +0.40 on a 40% die $\rightarrow$ 80%):** Cells pack too tightly $\rightarrow$ routing congestion & DRC shorts  
+**If you decrease it too much (e.g., 0.0 on a 5% die):** Cells spread across the whole die $\rightarrow$ long wires $\rightarrow$ worse timing
 
-> 💡 **Interview answer:** "PLACE_DENSITY_LB_ADDON relaxes the placement density target by 20%. This reduces congestion around macros where the available cell area is fragmented. It's a standard tuning knob when you have large macros."
+> 💡 **Interview answer:** "PLACE_DENSITY_LB_ADDON adds 20% on top of the floorplan's lower-bound standard-cell utilization to set RePlAce's target density. It prevents cells from over-spreading in sparse floorplans while keeping enough headroom for routing around macros."
 
 ---
 

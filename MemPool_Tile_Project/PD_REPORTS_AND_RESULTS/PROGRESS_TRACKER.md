@@ -5,6 +5,7 @@
 **Tools**: Yosys `0.64+post` | OpenROAD `26Q2-2270-g4c26918f5a`  
 **GitHub Repo**: `https://github.com/Bikash2912/Mempool_PD`  
 **Debug Journal**: See [HIT_AND_TRIALS_DEBUG_LOG.md](HIT_AND_TRIALS_DEBUG_LOG.md) for the timestamped log of all errors, root causes, and fixes.  
+**Learnings & Q&A Index**: See [LEARNINGS.md](LEARNINGS.md) for the EDA Tool Stack Glossary, trade-off notes, and timestamped Q&A index.  
 
 ---
 
