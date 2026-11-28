@@ -3,7 +3,7 @@
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
 > **Last Updated:** `2026-11-29 03:44 IST`
-> **Last Updated:** `2026-11-29 04:00 IST`
+> **Last Updated:** `2026-11-29 04:09 IST`
 
 ---
 
@@ -38,6 +38,8 @@
 4. `2026-11-29 02:36 IST` — [Step 2.2 Macro Placement GUI Verification (`MPL-0035` & `MPL-0002`)](#concept-4-step-22-macro-placement-gui-verification-mpl-0035--mpl-0002)
 5. `2026-11-29 03:20 IST` — [Step 2.3 Tapcell, Endcaps & Row Cutting (`tapcell.tcl`)](#concept-5-step-23-tapcell-endcaps--row-cutting-tapcelltcl)
 6. `2026-11-29 03:45 IST` — [Step 2.4 Power Distribution Network (`pdn.tcl` & `grid_strategy-M1-M4-M7.tcl`)](#concept-6-step-24-power-distribution-network-pdntcl--grid_strategy-m1-m4-m7tcl)
+7. `2026-11-29 04:05 IST` — [Stage 3 Placement Sequence (`3_1` $\rightarrow$ `3_5`) & Why Global Placement Runs Twice](#concept-7-stage-3-placement-sequence-3_1--3_5--why-global-placement-runs-twice)
+8. `2026-11-29 04:09 IST` — [Chapter 3.1: Initial Global Placement (`global_place_skip_io.tcl`)](reports/stage3_placement/CHAPTER_3_1_GLOBAL_PLACE_SKIP_IO.md)
 
 ---
 
@@ -845,5 +847,18 @@ tapcell \
 3. **`MY` vs `R0` Macro Grid (`metal5`/`metal6`) Shift:**
    * `-offset {2}` inside `CORE_macro_grid_1` is referenced to each SRAM macro's **local `(0, 0)` origin**, so mirroring `MY` flips which side shows the `2 µm` offset vs remainder — all straps still stay safely over the SRAM's `metal4` pins and hook cleanly into `metal7`.
    * *(Optional electrical proof: `check_power_grid -net VDD` & `-net VSS` in OpenROAD verifies zero floating/disconnected power shapes!)*
+
+---
+
+## Concept 7: Stage 3 Placement Sequence (`3_1` $\rightarrow$ `3_5`) & Why Global Placement Runs Twice
+
+**Timestamp:** `2026-11-29 04:05 IST`  
+**Stage:** Stage 3 — Standard-Cell & I/O Pin Placement (`ORFS 26Q2 Makefile` lines 443–469)
+
+1. **`3_1_place_gp_skip_io.odb` (`global_place_skip_io.tcl`):** Initial `RePlAce` global placement **ignoring edge I/O pins** so internal logic spreads naturally relative to the 20 SRAM macros instead of pulling toward unplaced `(0, 0)` pins.
+2. **`3_2_place_iop.odb` (`io_placement.tcl`):** Places all **`1,272` I/O pins** inside `PLACE_PINS_ARGS` (`left:300-800`) aligned opposite the internal logic blocks placed in Step 3.1.
+3. **`3_3_place_gp.odb` (`global_place.tcl`):** Second `RePlAce` pass **with fixed I/O pins** + `PLACE_DENSITY_LB_ADDON = 0.20` + timing/routability weights.
+4. **`3_4_place_resized.odb` (`resize.tcl`):** `Resizer` buffers long nets, fixes `max_fanout 16`/slew/cap, and sizes cells for `6.8 ns` timing using estimated wire parasitics.
+5. **`3_5_place_dp.odb` (`detail_place.tcl`) $\rightarrow$ `3_place.odb`:** `OpenDP` snaps every cell cleanly onto legal `0.19 × 1.40 µm` sites inside the `3,007` cut rows (`0` overlaps) and optimizes `R0`/`MY` cell mirroring.
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->

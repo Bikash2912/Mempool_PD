@@ -116,7 +116,7 @@ A chronological engineering log of every environment issue, tool error, config d
 * **Details**:
   * Inserted standard-cell power mesh (`grid`: `metal1` follow-pins + `metal4` + `metal7`) and `CORE_macro_grid_1` (`metal5`/`metal6` $\rightarrow$ `metal4` pins) on all **20 SRAM macros** cleanly.
   * Confirmed NanGate45 routing layer bounds (`platforms/nangate45/config.mk` + `fastroute.tcl`): `MIN_ROUTING_LAYER = metal2`, `MIN_CLK_ROUTING_LAYER = metal4`, `MAX_ROUTING_LAYER = metal10`, layer adjustments `metal2-metal3 = 0.5`, `metal4-metal10 = 0.25`.
-  * **Stage 2 Floorplanning is 100% COMPLETE** (`41%` utilization on `1000 × 1000 µm` die). Screenshots saved: [step2_4_pdn_1000x1000.jpg](reports/stage2_floorplan/images/step2_4_pdn_1000x1000.jpg), [step2_4_pdn_macro_channel_zoom.png](reports/stage2_floorplan/images/step2_4_pdn_macro_channel_zoom.png), & [step2_4_pdn_core_corner_zoom.png](reports/stage2_floorplan/images/step2_4_pdn_core_corner_zoom.png).
+  * **Stage 2 Floorplanning is 100% COMPLETE** (`41%` utilization on `1000 × 1000 µm` die). Verified `check_power_grid` (`[INFO PSM-0040] All shapes on net VDD are connected.` & `All shapes on net VSS are connected.`). Screenshots saved: [step2_4_pdn_1000x1000.jpg](reports/stage2_floorplan/images/step2_4_pdn_1000x1000.jpg), [step2_4_pdn_macro_channel_zoom.png](reports/stage2_floorplan/images/step2_4_pdn_macro_channel_zoom.png), & [step2_4_pdn_core_corner_zoom.png](reports/stage2_floorplan/images/step2_4_pdn_core_corner_zoom.png).
 
 ---
 

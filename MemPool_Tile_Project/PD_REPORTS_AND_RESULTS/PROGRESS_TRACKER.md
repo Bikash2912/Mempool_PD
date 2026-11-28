@@ -84,8 +84,14 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
 
 ---
 
+### 🔄 Stage 3: Standard-Cell & I/O Pin Placement (`IN PROGRESS`)
+- [ ] **Step 3.1: Global Placement Skip I/O (`3_1_place_gp_skip_io.odb`)** — *Up Next* ([Chapter 3.1 Guide](reports/stage3_placement/CHAPTER_3_1_GLOBAL_PLACE_SKIP_IO.md))
+- [ ] **Step 3.2: I/O Pin Placement (`3_2_place_iop.odb`)** — *Pending*
+- [ ] **Step 3.3: Global Placement w/ I/O (`3_3_place_gp.odb`)** — *Pending*
+- [ ] **Step 3.4: Timing Repair & Resizing (`3_4_place_resized.odb`)** — *Pending*
+- [ ] **Step 3.5: Detailed Placement / Legalization (`3_5_place_dp.odb`)** — *Pending*
+
 ### ⏳ Upcoming Stages
-- [ ] **Stage 3**: Global & Detailed Standard Cell Placement (`place`) + Density Heatmap inspection
 - [ ] **Stage 4**: Clock Tree Synthesis (`cts`) + Skew/Latency analysis
 - [ ] **Stage 5**: Global & Detailed Routing (`route`) + Congestion & DRC inspection
 - [ ] **Stage 6**: Final Signoff Timing, Parasitics & KLayout GDSII Export (`finish`)
