@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="1300" viewBox="0 0 1860 1300" role="img" aria-label="MemPool Tile - architecture"><title>MemPool Tile - architecture</title><defs><marker id="a00806a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#00806a"/></marker><marker id="a2370cd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2370cd"/></marker><marker id="a3d3d3d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d3d3d"/></marker><marker id="a5a3dcf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5a3dcf"/></marker><marker id="a5c5c5c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5c5c5c"/></marker><marker id="ac9571a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c9571a"/></marker></defs><rect width="1860" height="1300" fill="#ffffff"/><text x="40.0" y="48.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">MemPool Tile - architecture</text>
+<text x="40.0" y="78.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#555555" text-anchor="start">Four Snitch cores share one instruction cache and reach 16 local SRAM banks, the neighbour links, or the AXI bus. Every block and link is traced from the gate netlist.</text>
+<text x="40.0" y="1280.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">Source: DESIGN_SOURCE/synthesized_netlist/mempool_tile_wrap.v (module mempool_tile_00000000_00001000, instance-to-instance net trace).</text>
+<rect x="120.00" y="105.00" width="1530.00" height="1120.00" rx="14" fill="#fcfcfc" stroke="#191919" stroke-width="2.4"/>
+<text x="136.0" y="1210.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">i_tile</text>
+<rect x="470.00" y="125.00" width="800.00" height="235.00" rx="10" fill="#fdeade" stroke="#c9571a" stroke-width="1.6" fill-opacity="0.35"/>
+<text x="484.0" y="149.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#c9571a" text-anchor="start" font-weight="700">Shared L1 instruction cache - 2 KiB, 2-way, 32 lines x 256 bit per way</text>
+<rect x="490.00" y="165.00" width="130.00" height="62.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="555.0" y="192.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">Refill</text>
+<text x="555.0" y="209.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">from AXI</text>
+<rect x="670.00" y="165.00" width="130.00" height="62.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="735.0" y="201.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">Miss handler</text>
+<rect x="850.00" y="165.00" width="170.00" height="62.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="935.0" y="192.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">Lookup + tags</text>
+<text x="935.0" y="209.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">tags in latches</text>
+<rect x="1075.00" y="165.00" width="175.00" height="62.00" rx="6" fill="#dbf4ee" stroke="#00806a" stroke-width="1.8"/>
+<text x="1162.5" y="192.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">Line data</text>
+<text x="1162.5" y="209.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">4 x 64x64 SRAM</text>
+<path d="M670.0 196.0 L620.0 196.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<path d="M850.0 196.0 L800.0 196.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<path d="M1020.0 196.0 L1075.0 196.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="490.00" y="278.00" width="175.00" height="66.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="577.5" y="307.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">L0 cache 0</text>
+<text x="577.5" y="324.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">4 lines x 256 bit</text>
+<rect x="490.00" y="415.00" width="175.00" height="88.00" rx="6" fill="#e4eefc" stroke="#2370cd" stroke-width="1.8"/>
+<text x="577.5" y="446.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Snitch core 0</text>
+<text x="577.5" y="464.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">RV32 core + IPU</text>
+<text x="577.5" y="482.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">8 outstanding loads</text>
+<path d="M550.0 415.0 L550.0 344.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M605.0 344.0 L605.0 415.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M550.0 503.0 L550.0 578.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)"/>
+<path d="M605.0 578.0 L605.0 503.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)"/>
+<rect x="685.00" y="278.00" width="175.00" height="66.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="772.5" y="307.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">L0 cache 1</text>
+<text x="772.5" y="324.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">4 lines x 256 bit</text>
+<rect x="685.00" y="415.00" width="175.00" height="88.00" rx="6" fill="#e4eefc" stroke="#2370cd" stroke-width="1.8"/>
+<text x="772.5" y="446.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Snitch core 1</text>
+<text x="772.5" y="464.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">RV32 core + IPU</text>
+<text x="772.5" y="482.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">8 outstanding loads</text>
+<path d="M745.0 415.0 L745.0 344.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M800.0 344.0 L800.0 415.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M745.0 503.0 L745.0 578.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)"/>
+<path d="M800.0 578.0 L800.0 503.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)"/>
+<rect x="880.00" y="278.00" width="175.00" height="66.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="967.5" y="307.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">L0 cache 2</text>
+<text x="967.5" y="324.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">4 lines x 256 bit</text>
+<rect x="880.00" y="415.00" width="175.00" height="88.00" rx="6" fill="#e4eefc" stroke="#2370cd" stroke-width="1.8"/>
+<text x="967.5" y="446.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Snitch core 2</text>
+<text x="967.5" y="464.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">RV32 core + IPU</text>
+<text x="967.5" y="482.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">8 outstanding loads</text>
+<path d="M940.0 415.0 L940.0 344.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M995.0 344.0 L995.0 415.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M940.0 503.0 L940.0 578.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)"/>
+<path d="M995.0 578.0 L995.0 503.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)"/>
+<rect x="1075.00" y="278.00" width="175.00" height="66.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="1162.5" y="307.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">L0 cache 3</text>
+<text x="1162.5" y="324.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">4 lines x 256 bit</text>
+<rect x="1075.00" y="415.00" width="175.00" height="88.00" rx="6" fill="#e4eefc" stroke="#2370cd" stroke-width="1.8"/>
+<text x="1162.5" y="446.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Snitch core 3</text>
+<text x="1162.5" y="464.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">RV32 core + IPU</text>
+<text x="1162.5" y="482.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">8 outstanding loads</text>
+<path d="M1135.0 415.0 L1135.0 344.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M1190.0 344.0 L1190.0 415.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M1135.0 503.0 L1135.0 578.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)"/>
+<path d="M1190.0 578.0 L1190.0 503.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)"/>
+<text x="1284.0" y="384.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">fetch address up,</text>
+<text x="1284.0" y="402.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">32-bit instruction down</text>
+<path d="M965.0 278.0 L965.0 227.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<text x="975.0" y="258.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">L0 miss</text>
+<path d="M735.0 227.0 L735.0 278.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<text x="745.0" y="258.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">256-bit line</text>
+<rect x="470.00" y="545.00" width="800.00" height="115.00" rx="10" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.6" fill-opacity="0.35"/>
+<rect x="490.00" y="578.00" width="175.00" height="68.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="577.5" y="608.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">TCDM shim 0</text>
+<text x="577.5" y="625.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">+ address scrambler</text>
+<rect x="685.00" y="578.00" width="175.00" height="68.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="772.5" y="608.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">TCDM shim 1</text>
+<text x="772.5" y="625.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">+ address scrambler</text>
+<rect x="880.00" y="578.00" width="175.00" height="68.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="967.5" y="608.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">TCDM shim 2</text>
+<text x="967.5" y="625.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">+ address scrambler</text>
+<rect x="1075.00" y="578.00" width="175.00" height="68.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="1162.5" y="608.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">TCDM shim 3</text>
+<text x="1162.5" y="625.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">+ address scrambler</text>
+<text x="612.0" y="566.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#5a3dcf" text-anchor="start" font-weight="700" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Per-core route select:</text>
+<text x="815.0" y="566.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#5a3dcf" text-anchor="start" font-weight="700" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">local bank, remote tile, or SoC</text>
+<rect x="470.00" y="770.00" width="440.00" height="84.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="690.0" y="798.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Local request crossbar  8 x 16</text>
+<text x="690.0" y="817.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">round-robin arbiter per bank</text>
+<text x="690.0" y="836.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">4 cores + 4 remote ports in</text>
+<rect x="950.00" y="770.00" width="320.00" height="84.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="1110.0" y="808.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Local response crossbar</text>
+<text x="1110.0" y="827.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">16 x 8</text>
+<path d="M560.0 660.0 L560.0 770.0" fill="none" stroke="#2370cd" stroke-width="3" marker-end="url(#a2370cd)"/>
+<text x="572.0" y="700.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">4 requests</text>
+<path d="M1180.0 770.0 L1180.0 660.0" fill="none" stroke="#2370cd" stroke-width="3" marker-end="url(#a2370cd)"/>
+<text x="1192.0" y="700.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">4 responses</text>
+<rect x="470.00" y="945.00" width="800.00" height="250.00" rx="10" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6" fill-opacity="0.35"/>
+<rect x="484.00" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="506.8" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A0</text>
+<rect x="484.00" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="506.8" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B0</text>
+<text x="506.8" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M506.8 1040.0 L506.8 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="532.40" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="555.1" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A1</text>
+<rect x="532.40" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="555.1" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B1</text>
+<text x="555.1" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M555.1 1040.0 L555.1 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="580.80" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="603.5" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A2</text>
+<rect x="580.80" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="603.5" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B2</text>
+<text x="603.5" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M603.5 1040.0 L603.5 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="629.20" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="652.0" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A3</text>
+<rect x="629.20" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="652.0" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B3</text>
+<text x="652.0" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M652.0 1040.0 L652.0 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="677.60" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="700.4" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A4</text>
+<rect x="677.60" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="700.4" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B4</text>
+<text x="700.4" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M700.4 1040.0 L700.4 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="726.00" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="748.8" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A5</text>
+<rect x="726.00" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="748.8" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B5</text>
+<text x="748.8" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M748.8 1040.0 L748.8 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="774.40" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="797.1" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A6</text>
+<rect x="774.40" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="797.1" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B6</text>
+<text x="797.1" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M797.1 1040.0 L797.1 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="822.80" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="845.5" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A7</text>
+<rect x="822.80" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="845.5" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B7</text>
+<text x="845.5" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M845.5 1040.0 L845.5 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="871.20" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="894.0" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A8</text>
+<rect x="871.20" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="894.0" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B8</text>
+<text x="894.0" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M894.0 1040.0 L894.0 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="919.60" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="942.3" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A9</text>
+<rect x="919.60" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="942.3" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B9</text>
+<text x="942.3" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M942.3 1040.0 L942.3 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="968.00" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="990.8" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A10</text>
+<rect x="968.00" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="990.8" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B10</text>
+<text x="990.8" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M990.8 1040.0 L990.8 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="1016.40" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="1039.2" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A11</text>
+<rect x="1016.40" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="1039.2" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B11</text>
+<text x="1039.2" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M1039.2 1040.0 L1039.2 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="1064.80" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="1087.5" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A12</text>
+<rect x="1064.80" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="1087.5" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B12</text>
+<text x="1087.5" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M1087.5 1040.0 L1087.5 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="1113.20" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="1135.9" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A13</text>
+<rect x="1113.20" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="1135.9" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B13</text>
+<text x="1135.9" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M1135.9 1040.0 L1135.9 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="1161.60" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="1184.3" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A14</text>
+<rect x="1161.60" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="1184.3" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B14</text>
+<text x="1184.3" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M1184.3 1040.0 L1184.3 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="1210.00" y="978.00" width="45.50" height="62.00" rx="4" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.4"/>
+<text x="1232.8" y="1014.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle">A15</text>
+<rect x="1210.00" y="1072.00" width="45.50" height="86.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="1232.8" y="1112.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">B15</text>
+<text x="1232.8" y="1132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">1 KiB</text>
+<path d="M1232.8 1040.0 L1232.8 1072.0" fill="none" stroke="#3d3d3d" stroke-width="1.3" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<text x="484.0" y="967.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#00806a" text-anchor="start" font-weight="700">TCDM scratchpad - 16 KiB in 16 word-interleaved banks</text>
+<text x="870.0" y="1181.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="middle">A = tcdm_adapter (atomics, LR/SC)     B = fakeram45_256x32, single port</text>
+<path d="M690.0 854.0 L690.0 945.0" fill="none" stroke="#00806a" stroke-width="3" marker-end="url(#a00806a)"/>
+<text x="702.0" y="908.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">16 bank requests</text>
+<path d="M1110.0 945.0 L1110.0 854.0" fill="none" stroke="#00806a" stroke-width="3" marker-end="url(#a00806a)"/>
+<text x="1122.0" y="908.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">16 bank responses</text>
+<rect x="290.00" y="165.00" width="140.00" height="62.00" rx="6" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="360.0" y="191.8" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">Cache AXI</text>
+<text x="360.0" y="210.6" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">adapter</text>
+<path d="M490.0 186.0 L430.0 186.0" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#a5c5c5c)"/>
+<path d="M430.0 208.0 L490.0 208.0" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#a5c5c5c)"/>
+<rect x="290.00" y="330.00" width="140.00" height="60.00" rx="6" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="360.0" y="356.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">AXI mux</text>
+<text x="360.0" y="373.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">2 to 1</text>
+<path d="M360.0 227.0 L360.0 330.0" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#a5c5c5c)" marker-start="url(#a5c5c5c)"/>
+<text x="370.0" y="285.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">refill</text>
+<rect x="290.00" y="460.00" width="140.00" height="60.00" rx="6" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="360.0" y="485.8" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">Core AXI</text>
+<text x="360.0" y="504.6" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">adapter</text>
+<path d="M360.0 460.0 L360.0 390.0" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#a5c5c5c)" marker-start="url(#a5c5c5c)"/>
+<text x="370.0" y="431.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">SoC data</text>
+<rect x="290.00" y="582.00" width="140.00" height="62.00" rx="6" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="360.0" y="609.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">SoC demux</text>
+<text x="360.0" y="626.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">4 cores to 1</text>
+<path d="M360.0 582.0 L360.0 520.0" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#a5c5c5c)" marker-start="url(#a5c5c5c)"/>
+<path d="M470.0 613.0 L430.0 613.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)" marker-start="url(#a2370cd)"/>
+<rect x="150.00" y="330.00" width="100.00" height="60.00" rx="6" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.8"/>
+<text x="200.0" y="356.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">AXI cut</text>
+<text x="200.0" y="373.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">registers</text>
+<path d="M290.0 360.0 L250.0 360.0" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#a5c5c5c)" marker-start="url(#a5c5c5c)"/>
+<path d="M150.0 360.0 L30.0 360.0" fill="none" stroke="#5c5c5c" stroke-width="3" marker-end="url(#a5c5c5c)" marker-start="url(#a5c5c5c)"/>
+<text x="12.0" y="320.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">AXI master</text>
+<text x="12.0" y="341.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">128-bit data</text>
+<text x="12.0" y="390.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">to L2 / SoC</text>
+<text x="140.0" y="735.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">Control pins</text>
+<text x="140.0" y="760.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">clk_i, rst_ni</text>
+<text x="140.0" y="781.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">tile_id_i[1:0] to cores, shims,</text>
+<text x="140.0" y="802.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">   remote request crossbar</text>
+<text x="140.0" y="823.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">wake_up_i[3:0], one per core</text>
+<text x="140.0" y="844.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">scan_enable / data_i / data_o</text>
+<rect x="1320.00" y="555.00" width="150.00" height="60.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="1395.0" y="580.8" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">Remote request</text>
+<text x="1395.0" y="599.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">crossbar 4 x 4</text>
+<rect x="1320.00" y="640.00" width="150.00" height="60.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="1395.0" y="665.8" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">Remote resp.</text>
+<text x="1395.0" y="684.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">crossbar 4 x 4</text>
+<path d="M1270.0 585.0 L1320.0 585.0" fill="none" stroke="#2370cd" stroke-width="3" marker-end="url(#a2370cd)"/>
+<path d="M1320.0 652.0 L1270.0 652.0" fill="none" stroke="#2370cd" stroke-width="3" marker-end="url(#a2370cd)"/>
+<rect x="1510.00" y="555.00" width="115.00" height="60.00" rx="6" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.8"/>
+<text x="1567.5" y="580.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">spill reg</text>
+<text x="1567.5" y="597.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">x4</text>
+<rect x="1510.00" y="640.00" width="115.00" height="60.00" rx="6" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.8"/>
+<text x="1567.5" y="665.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">fall-through</text>
+<text x="1567.5" y="682.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">reg x4</text>
+<path d="M1470.0 585.0 L1510.0 585.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<path d="M1510.0 670.0 L1470.0 670.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<path d="M1625.0 585.0 L1700.0 585.0" fill="none" stroke="#5a3dcf" stroke-width="3" marker-end="url(#a5a3dcf)"/>
+<path d="M1700.0 670.0 L1625.0 670.0" fill="none" stroke="#5a3dcf" stroke-width="3" marker-end="url(#a5a3dcf)"/>
+<text x="1708.0" y="560.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">TCDM master</text>
+<text x="1708.0" y="590.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">requests out</text>
+<text x="1708.0" y="675.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">responses in</text>
+<text x="1708.0" y="617.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="start">North, Northeast,</text>
+<text x="1708.0" y="635.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="start">East, Local</text>
+<rect x="1510.00" y="725.00" width="115.00" height="60.00" rx="6" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.8"/>
+<text x="1567.5" y="750.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">fall-through</text>
+<text x="1567.5" y="767.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">reg x4</text>
+<rect x="1510.00" y="805.00" width="115.00" height="60.00" rx="6" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.8"/>
+<text x="1567.5" y="830.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">spill reg</text>
+<text x="1567.5" y="847.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">x4</text>
+<path d="M1510 740 L1188 740 A8 8 0 0 0 1172 740 L860 740 L860 769" fill="none" stroke="#5a3dcf" stroke-width="2.4" marker-end="url(#a5a3dcf)"/>
+<text x="1000.0" y="732.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">4 remote requests</text>
+<path d="M1270.0 835.0 L1510.0 835.0" fill="none" stroke="#5a3dcf" stroke-width="2.4" marker-end="url(#a5a3dcf)"/>
+<text x="1390.0" y="860.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">4 remote responses</text>
+<path d="M1700.0 755.0 L1625.0 755.0" fill="none" stroke="#5a3dcf" stroke-width="3" marker-end="url(#a5a3dcf)"/>
+<path d="M1625.0 835.0 L1700.0 835.0" fill="none" stroke="#5a3dcf" stroke-width="3" marker-end="url(#a5a3dcf)"/>
+<text x="1708.0" y="735.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">TCDM slave</text>
+<text x="1708.0" y="760.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">requests in</text>
+<text x="1708.0" y="840.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">responses out</text>
+<text x="1708.0" y="785.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="start">North, Northeast,</text>
+<text x="1708.0" y="803.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="start">East, Local</text>
+<rect x="440.00" y="1242.00" width="20.00" height="16.00" rx="3" fill="#e4eefc" stroke="#2370cd" stroke-width="1.6"/>
+<text x="470.0" y="1255.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">core</text>
+<rect x="522.88" y="1242.00" width="20.00" height="16.00" rx="3" fill="#fdeade" stroke="#c9571a" stroke-width="1.6"/>
+<text x="552.9" y="1255.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">instruction cache</text>
+<rect x="683.60" y="1242.00" width="20.00" height="16.00" rx="3" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.6"/>
+<text x="713.6" y="1255.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">TCDM interconnect</text>
+<rect x="859.14" y="1242.00" width="20.00" height="16.00" rx="3" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="889.1" y="1255.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">SRAM macro</text>
+<rect x="995.22" y="1242.00" width="20.00" height="16.00" rx="3" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.6"/>
+<text x="1025.2" y="1255.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">port register</text>
+<rect x="1127.80" y="1242.00" width="20.00" height="16.00" rx="3" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.6"/>
+<text x="1157.8" y="1255.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">AXI / SoC path</text></svg>

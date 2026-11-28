@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1010" viewBox="0 0 1760 1010" role="img" aria-label="Instruction cache - how a fetch is served"><title>Instruction cache - how a fetch is served</title><defs><marker id="a3d3d3d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d3d3d"/></marker><marker id="a5c5c5c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5c5c5c"/></marker><marker id="ac9571a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c9571a"/></marker></defs><rect width="1760" height="1010" fill="#ffffff"/><text x="40.0" y="48.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">Instruction cache - how a fetch is served</text>
+<text x="40.0" y="78.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#555555" text-anchor="start">A fetch hits in the private L0, else looks up the shared L1, else refills a 256-bit line over the 128-bit AXI bus in two beats.</text>
+<text x="40.0" y="990.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">Source: DESIGN_SOURCE/synthesized_netlist/mempool_tile_wrap.v, module snitch_icache_s00000004_... (net trace). Two beats = 256-bit line / 128-bit fill width.</text>
+<rect x="290.00" y="120.00" width="1130.00" height="740.00" rx="10" fill="#fdeade" stroke="#c9571a" stroke-width="1.6" fill-opacity="0.35"/>
+<text x="304.0" y="144.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#c9571a" text-anchor="start" font-weight="700">snitch_icache - 27,557 cells, 5,650 latches, 4 SRAM macros</text>
+<rect x="60.00" y="180.00" width="140.00" height="72.00" rx="6" fill="#e4eefc" stroke="#2370cd" stroke-width="1.8"/>
+<text x="130.0" y="221.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Core 0</text>
+<rect x="330.00" y="180.00" width="190.00" height="72.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="425.0" y="212.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">L0 cache 0</text>
+<text x="425.0" y="230.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">4 lines x 256 b, latches</text>
+<path d="M200.0 204.0 L330.0 204.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M330.0 230.0 L200.0 230.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M520.0 198.0 L620.0 198.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<rect x="60.00" y="288.00" width="140.00" height="72.00" rx="6" fill="#e4eefc" stroke="#2370cd" stroke-width="1.8"/>
+<text x="130.0" y="329.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Core 1</text>
+<rect x="330.00" y="288.00" width="190.00" height="72.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="425.0" y="320.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">L0 cache 1</text>
+<text x="425.0" y="338.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">4 lines x 256 b, latches</text>
+<path d="M200.0 312.0 L330.0 312.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M330.0 338.0 L200.0 338.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M520.0 306.0 L620.0 306.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<rect x="60.00" y="396.00" width="140.00" height="72.00" rx="6" fill="#e4eefc" stroke="#2370cd" stroke-width="1.8"/>
+<text x="130.0" y="437.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Core 2</text>
+<rect x="330.00" y="396.00" width="190.00" height="72.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="425.0" y="428.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">L0 cache 2</text>
+<text x="425.0" y="446.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">4 lines x 256 b, latches</text>
+<path d="M200.0 420.0 L330.0 420.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M330.0 446.0 L200.0 446.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M520.0 414.0 L620.0 414.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<rect x="60.00" y="504.00" width="140.00" height="72.00" rx="6" fill="#e4eefc" stroke="#2370cd" stroke-width="1.8"/>
+<text x="130.0" y="545.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Core 3</text>
+<rect x="330.00" y="504.00" width="190.00" height="72.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="425.0" y="536.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">L0 cache 3</text>
+<text x="425.0" y="554.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">4 lines x 256 b, latches</text>
+<path d="M200.0 528.0 L330.0 528.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M330.0 554.0 L200.0 554.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M520.0 522.0 L620.0 522.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<text x="246.0" y="194.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">PC</text>
+<text x="246.0" y="250.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">instr.</text>
+<rect x="620.00" y="180.00" width="150.00" height="396.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="695.0" y="363.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Stream</text>
+<text x="695.0" y="384.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">arbiter</text>
+<text x="695.0" y="403.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">4 to 1</text>
+<text x="592.0" y="190.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">miss</text>
+<rect x="850.00" y="180.00" width="540.00" height="260.00" rx="10" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6" fill-opacity="0.35"/>
+<text x="864.0" y="204.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#00806a" text-anchor="start" font-weight="700">i_lookup  (serial: tags first, then data)</text>
+<rect x="880.00" y="230.00" width="220.00" height="90.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="990.0" y="262.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Tag store, 2 ways</text>
+<text x="990.0" y="280.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">latch memory, 32 x 25 b each</text>
+<text x="990.0" y="298.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">1,538 latches</text>
+<rect x="1150.00" y="230.00" width="215.00" height="90.00" rx="6" fill="#dbf4ee" stroke="#00806a" stroke-width="1.8"/>
+<text x="1257.5" y="262.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Data array</text>
+<text x="1257.5" y="280.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">64 x 256 b</text>
+<text x="1257.5" y="298.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">4 slices of 64 x 64</text>
+<path d="M1100.0 275.0 L1150.0 275.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="1125.0" y="263.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">way</text>
+<rect x="1148.00" y="345.00" width="52.00" height="62.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.5"/>
+<text x="1174.0" y="371.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">S0</text>
+<text x="1174.0" y="392.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#191919" text-anchor="middle">63:0</text>
+<rect x="1204.00" y="345.00" width="52.00" height="62.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.5"/>
+<text x="1230.0" y="371.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">S1</text>
+<text x="1230.0" y="392.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#191919" text-anchor="middle">127:64</text>
+<rect x="1260.00" y="345.00" width="52.00" height="62.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.5"/>
+<text x="1286.0" y="371.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">S2</text>
+<text x="1286.0" y="392.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#191919" text-anchor="middle">191:128</text>
+<rect x="1316.00" y="345.00" width="52.00" height="62.00" rx="4" fill="#dbf4ee" stroke="#00806a" stroke-width="1.5"/>
+<text x="1342.0" y="371.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">S3</text>
+<text x="1342.0" y="392.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#191919" text-anchor="middle">255:192</text>
+<path d="M1257.0 345.0 L1257.0 320.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="880.0" y="372.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">2 ways x 32 lines x 32 B = 2 KiB</text>
+<text x="880.0" y="397.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">64 words = 2 ways x 32 lines</text>
+<path d="M770.0 275.0 L850.0 275.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<text x="810.0" y="264.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">31 b</text>
+<rect x="850.00" y="520.00" width="540.00" height="86.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="1120.0" y="559.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">i_handler</text>
+<text x="1120.0" y="577.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" fill="#333333" text-anchor="middle">returns lines to the right L0, tracks pending misses, writes refills</text>
+<path d="M960.0 440.0 L960.0 520.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="972.0" y="486.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">hit/miss + line  289 b</text>
+<path d="M1200.0 520.0 L1200.0 440.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="1212.0" y="486.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">write line  286 b</text>
+<polyline points="850.0,592.0 568.0,592.0 568.0,238.0" fill="none" stroke="#c9571a" stroke-width="2"/>
+<path d="M568.0 238.0 L520.0 238.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M568.0 346.0 L520.0 346.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M568.0 454.0 L520.0 454.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M568.0 562.0 L520.0 562.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<text x="700.0" y="616.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">256-bit line back to the L0s</text>
+<rect x="850.00" y="690.00" width="230.00" height="72.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="965.0" y="722.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Miss arbiter</text>
+<text x="965.0" y="740.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">handler + bypass, 2 to 1</text>
+<path d="M965.0 606.0 L965.0 690.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="975.0" y="655.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">miss</text>
+<rect x="1160.00" y="690.00" width="230.00" height="72.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="1275.0" y="722.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">i_refill</text>
+<text x="1275.0" y="740.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">assembles the 256-bit line</text>
+<path d="M1080.0 726.0 L1160.0 726.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="1120.0" y="716.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">32 b</text>
+<path d="M1275.0 690.0 L1275.0 606.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="1285.0" y="655.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">line  259 b</text>
+<rect x="330.00" y="690.00" width="190.00" height="72.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="425.0" y="722.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">L0-to-bypass</text>
+<text x="425.0" y="740.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">uncached fetches</text>
+<path d="M520.0 726.0 L850.0 726.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="685.0" y="716.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">bypass request  27 b</text>
+<rect x="1140.00" y="790.00" width="115.00" height="48.00" rx="6" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.8"/>
+<text x="1197.5" y="818.8" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">req spill</text>
+<rect x="1275.00" y="790.00" width="115.00" height="48.00" rx="6" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.8"/>
+<text x="1332.5" y="818.8" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="700">resp spill</text>
+<path d="M1200.0 762.0 L1200.0 790.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<path d="M1332.0 790.0 L1332.0 762.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<rect x="1520.00" y="776.00" width="200.00" height="76.00" rx="6" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="1620.0" y="810.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Cache AXI adapter</text>
+<text x="1620.0" y="828.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">to AXI mux, 128-bit R</text>
+<polyline points="1197.0,838.0 1197.0,886.0" fill="none" stroke="#5c5c5c" stroke-width="2"/>
+<path d="M1197.0 886.0 L1570.0 886.0 L1570.0 852.0" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#a5c5c5c)"/>
+<text x="1320.0" y="878.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">line address</text>
+<path d="M1520.0 814.0 L1390.0 814.0" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#a5c5c5c)"/>
+<text x="1470.0" y="805.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">130 b</text>
+<text x="40.0" y="905.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">Latches: L0 storage 4 x 1,028 = 4,112, plus L1 tags 2 x 769 = 1,538. Of the 5,650 total, 82 are clock-gate latches (DLL_X1).</text>
+<text x="40.0" y="927.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">Prefetch is wired off in this netlist (enable_prefetching_i tied to 0); in the HEAD RTL it is 1.</text>
+<text x="40.0" y="950.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">The netlist parameters give 2 ways; the project brief quotes 4.</text></svg>

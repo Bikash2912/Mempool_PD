@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="880" viewBox="0 0 1800 880" role="img" aria-label="Physical design flow and status"><title>Physical design flow and status</title><defs><marker id="a3d3d3d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d3d3d"/></marker><marker id="a5c5c5c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5c5c5c"/></marker></defs><rect width="1800" height="880" fill="#ffffff"/><text x="40.0" y="48.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">Physical design flow and status</text>
+<text x="40.0" y="78.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#555555" text-anchor="start">Synthesis and floorplan initialisation are complete; the 20 macros are placed and the next step is tapcell insertion.</text>
+<text x="40.0" y="860.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">Source: PD_REPORTS_AND_RESULTS/PROGRESS_TRACKER.md, stage logs, 2_2_floorplan_macro.def/.tcl. Status as of 2026-11-29.</text>
+<rect x="40.00" y="130.00" width="270.00" height="480.00" rx="10" fill="#e2f5e5" stroke="#17802a" stroke-width="2.2"/>
+<text x="56.0" y="168.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">1  Synthesis</text>
+<text x="56.0" y="193.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start">Yosys 0.64 + ABC</text>
+<rect x="56.00" y="208.00" width="238.00" height="34.00" rx="17" fill="#ffffff" stroke="#17802a" stroke-width="1.5"/>
+<text x="175.0" y="231.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#17802a" text-anchor="middle" font-weight="700">Done</text>
+<text x="56.0" y="280.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start" font-weight="700">Steps</text>
+<text x="56.0" y="305.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">[x] 1_1  canonicalize</text>
+<text x="56.0" y="332.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">[x] 1_2  synth + ABC map</text>
+<text x="56.0" y="359.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">[x] 1_synth  link to ODB</text>
+<text x="56.0" y="445.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start" font-weight="700">Result</text>
+<text x="56.0" y="470.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">137,427 std cells</text>
+<text x="56.0" y="497.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">20 macros, 142,812 nets</text>
+<text x="56.0" y="524.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">392,938 um2</text>
+<text x="56.0" y="551.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">0 errors</text>
+<path d="M310.0 390.0 L330.0 390.0" fill="none" stroke="#3d3d3d" stroke-width="2.4" marker-end="url(#a3d3d3d)"/>
+<rect x="330.00" y="130.00" width="270.00" height="480.00" rx="10" fill="#fff1d6" stroke="#a66a00" stroke-width="2.2"/>
+<text x="346.0" y="168.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">2  Floorplan</text>
+<text x="346.0" y="193.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start">OpenROAD 26Q2</text>
+<rect x="346.00" y="208.00" width="238.00" height="34.00" rx="17" fill="#ffffff" stroke="#a66a00" stroke-width="1.5"/>
+<text x="465.0" y="231.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#a66a00" text-anchor="middle" font-weight="700">2 of 4 steps</text>
+<text x="346.0" y="280.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start" font-weight="700">Steps</text>
+<text x="346.0" y="305.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">[x] 2_1  die, rows, tie cells</text>
+<text x="346.0" y="332.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">[x] 2_2  macro placement</text>
+<text x="346.0" y="359.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">[ ] 2_3  tapcell</text>
+<text x="346.0" y="386.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">[ ] 2_4  power grid</text>
+<text x="346.0" y="445.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start" font-weight="700">Result</text>
+<text x="346.0" y="470.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">2 x 2 mm die, 10.04% util</text>
+<text x="346.0" y="497.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">setup WNS 0.000 ns</text>
+<text x="346.0" y="524.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">20 macros FIXED in DEF</text>
+<text x="346.0" y="551.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">power grid not built yet</text>
+<path d="M600.0 390.0 L620.0 390.0" fill="none" stroke="#3d3d3d" stroke-width="2.4" marker-end="url(#a3d3d3d)"/>
+<rect x="620.00" y="130.00" width="270.00" height="480.00" rx="10" fill="#f6f6f6" stroke="#9a9a9a" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="636.0" y="168.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">3  Placement</text>
+<text x="636.0" y="193.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start">RePlAce + OpenDP</text>
+<rect x="636.00" y="208.00" width="238.00" height="34.00" rx="17" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="755.0" y="231.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="middle" font-weight="700">Not started</text>
+<text x="636.0" y="280.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start" font-weight="700">Steps</text>
+<text x="636.0" y="305.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">3_2  I/O pin placement</text>
+<text x="636.0" y="332.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">global placement</text>
+<text x="636.0" y="359.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">detailed placement</text>
+<text x="636.0" y="445.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start" font-weight="700">Expect</text>
+<text x="636.0" y="470.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">target density =</text>
+<text x="636.0" y="497.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">std-cell util + 0.20</text>
+<text x="636.0" y="524.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">(about 25%)</text>
+<path d="M890.0 390.0 L910.0 390.0" fill="none" stroke="#3d3d3d" stroke-width="2.4" marker-end="url(#a3d3d3d)"/>
+<rect x="910.00" y="130.00" width="270.00" height="480.00" rx="10" fill="#f6f6f6" stroke="#9a9a9a" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="926.0" y="168.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">4  CTS</text>
+<text x="926.0" y="193.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start">TritonCTS</text>
+<rect x="926.00" y="208.00" width="238.00" height="34.00" rx="17" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="1045.0" y="231.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="middle" font-weight="700">Not started</text>
+<text x="926.0" y="280.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start" font-weight="700">Steps</text>
+<text x="926.0" y="305.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">clock tree for clk_i</text>
+<text x="926.0" y="332.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">setup / hold repair</text>
+<text x="926.0" y="445.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start" font-weight="700">Expect</text>
+<text x="926.0" y="470.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">must fix hold:</text>
+<text x="926.0" y="497.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">WNS -0.035 ns,</text>
+<text x="926.0" y="524.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">TNS -4.00 ns today</text>
+<path d="M1180.0 390.0 L1200.0 390.0" fill="none" stroke="#3d3d3d" stroke-width="2.4" marker-end="url(#a3d3d3d)"/>
+<rect x="1200.00" y="130.00" width="270.00" height="480.00" rx="10" fill="#f6f6f6" stroke="#9a9a9a" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="1216.0" y="168.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">5  Routing</text>
+<text x="1216.0" y="193.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start">FastRoute + TritonRoute</text>
+<rect x="1216.00" y="208.00" width="238.00" height="34.00" rx="17" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="1335.0" y="231.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="middle" font-weight="700">Not started</text>
+<text x="1216.0" y="280.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start" font-weight="700">Steps</text>
+<text x="1216.0" y="305.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">global routing</text>
+<text x="1216.0" y="332.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">detailed routing</text>
+<text x="1216.0" y="359.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">DRC clean-up</text>
+<text x="1216.0" y="445.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start" font-weight="700">Expect</text>
+<text x="1216.0" y="470.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">watch macro pin access</text>
+<text x="1216.0" y="497.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">(201 pins per 64x64)</text>
+<path d="M1470.0 390.0 L1490.0 390.0" fill="none" stroke="#3d3d3d" stroke-width="2.4" marker-end="url(#a3d3d3d)"/>
+<rect x="1490.00" y="130.00" width="270.00" height="480.00" rx="10" fill="#f6f6f6" stroke="#9a9a9a" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="1506.0" y="168.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">6  Finish</text>
+<text x="1506.0" y="193.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start">OpenSTA, KLayout</text>
+<rect x="1506.00" y="208.00" width="238.00" height="34.00" rx="17" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="1625.0" y="231.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="middle" font-weight="700">Not started</text>
+<text x="1506.0" y="280.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start" font-weight="700">Steps</text>
+<text x="1506.0" y="305.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">parasitics, sign-off STA</text>
+<text x="1506.0" y="332.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">GDSII export</text>
+<text x="1506.0" y="445.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start" font-weight="700">Expect</text>
+<text x="1506.0" y="470.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">macro GDS missing:</text>
+<text x="1506.0" y="497.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">boxes will be empty</text>
+<text x="40.0" y="648.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start">Each arrow hands over one .odb database and one .sdc file (figure 11).</text>
+<rect x="40.00" y="730.00" width="540.00" height="90.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="310.0" y="760.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Inputs</text>
+<text x="310.0" y="779.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">gate netlist (Synopsys DC, 2022), SDC 6.8 ns,</text>
+<text x="310.0" y="799.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">NanGate45 LEF/LIB, 2 fakeram LEF/LIB pairs, config_hier.mk</text>
+<path d="M540.0 730.0 L540.0 690.0 L175.0 690.0 L175.0 610.0" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#a5c5c5c)"/>
+<rect x="630.00" y="730.00" width="540.00" height="90.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="900.0" y="760.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Manual step in this project</text>
+<text x="900.0" y="779.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">2_2: macros placed by hand in openroad -gui</text>
+<text x="900.0" y="799.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">instead of the automatic rtl_macro_placer</text>
+<path d="M700.0 730.0 L700.0 690.0 L560.0 690.0 L560.0 610.0" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#a5c5c5c)"/>
+<rect x="1220.00" y="730.00" width="540.00" height="90.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="1490.0" y="770.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Final outputs</text>
+<text x="1490.0" y="789.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">GDSII, sign-off timing, power, area reports</text>
+<path d="M1625.0 610.0 L1625.0 730.0" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#a5c5c5c)"/></svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="830" viewBox="0 0 1800 830" role="img" aria-label="One load, three possible routes"><title>One load, three possible routes</title><defs><marker id="a00806a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#00806a"/></marker><marker id="a2370cd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2370cd"/></marker><marker id="a5a3dcf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5a3dcf"/></marker><marker id="a5c5c5c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5c5c5c"/></marker></defs><rect width="1800" height="830" fill="#ffffff"/><text x="40.0" y="48.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">One load, three possible routes</text>
+<text x="40.0" y="78.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#555555" text-anchor="start">The TCDM shim compares the scrambled address with the tile ID and picks a route; only the remote and SoC routes cross port registers.</text>
+<text x="40.0" y="810.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">Source: DESIGN_SOURCE/synthesized_netlist/mempool_tile_wrap.v for blocks and links; address rules from HEAD RTL mempool_tile.sv (mask_map). Cycle latency is not verified in this project.</text>
+<rect x="40.00" y="375.00" width="150.00" height="80.00" rx="6" fill="#e4eefc" stroke="#2370cd" stroke-width="1.8"/>
+<text x="115.0" y="412.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Core LSU</text>
+<text x="115.0" y="429.6" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12.5" fill="#333333" text-anchor="middle">address, data, meta_id</text>
+<rect x="240.00" y="375.00" width="150.00" height="80.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="315.0" y="410.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Address</text>
+<text x="315.0" y="431.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">scrambler</text>
+<rect x="440.00" y="355.00" width="150.00" height="120.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="515.0" y="401.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">TCDM shim</text>
+<text x="515.0" y="420.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">address check</text>
+<text x="515.0" y="439.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">route select</text>
+<path d="M190.0 415.0 L240.0 415.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)"/>
+<path d="M390.0 415.0 L440.0 415.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)"/>
+<text x="640.0" y="132.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#00806a" text-anchor="start" font-weight="700">1  LOCAL - address is in this tile</text>
+<path d="M515.0 355.0 L515.0 190.0 L640.0 190.0" fill="none" stroke="#00806a" stroke-width="2.6" marker-end="url(#a00806a)"/>
+<rect x="640.00" y="150.00" width="180.00" height="80.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="730.0" y="185.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Local req xbar</text>
+<text x="730.0" y="204.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">8 x 16, round-robin</text>
+<rect x="870.00" y="150.00" width="170.00" height="80.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="955.0" y="186.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">tcdm_adapter</text>
+<text x="955.0" y="204.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" fill="#333333" text-anchor="middle">holds core_id, meta_id</text>
+<rect x="1090.00" y="150.00" width="190.00" height="80.00" rx="6" fill="#dbf4ee" stroke="#00806a" stroke-width="1.8"/>
+<text x="1185.0" y="186.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">fakeram45_256x32</text>
+<text x="1185.0" y="204.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" fill="#333333" text-anchor="middle">clk to rd_out 0.265 ns</text>
+<rect x="1330.00" y="150.00" width="180.00" height="80.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="1420.0" y="185.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Local resp xbar</text>
+<text x="1420.0" y="204.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">16 x 8</text>
+<path d="M820.0 190.0 L870.0 190.0" fill="none" stroke="#00806a" stroke-width="2.6" marker-end="url(#a00806a)"/>
+<path d="M1040.0 190.0 L1090.0 190.0" fill="none" stroke="#00806a" stroke-width="2.6" marker-end="url(#a00806a)"/>
+<path d="M1280.0 190.0 L1330.0 190.0" fill="none" stroke="#00806a" stroke-width="2.6" marker-end="url(#a00806a)"/>
+<path d="M1510.0 190.0 L1610.0 190.0" fill="none" stroke="#00806a" stroke-width="2.6" marker-end="url(#a00806a)"/>
+<rect x="1610.00" y="160.00" width="150.00" height="60.00" rx="6" fill="#e4eefc" stroke="#2370cd" stroke-width="1.8"/>
+<text x="1685.0" y="195.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">back to core</text>
+<text x="640.0" y="258.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start">no port register on the way</text>
+<text x="640.0" y="357.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#5a3dcf" text-anchor="start" font-weight="700">2  REMOTE - address is in another tile&#x27;s scratchpad</text>
+<path d="M590.0 415.0 L640.0 415.0" fill="none" stroke="#5a3dcf" stroke-width="2.6" marker-end="url(#a5a3dcf)"/>
+<rect x="640.00" y="375.00" width="180.00" height="80.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="730.0" y="411.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Remote req xbar</text>
+<text x="730.0" y="429.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" fill="#333333" text-anchor="middle">4 x 4, 1 output per port</text>
+<rect x="860.00" y="375.00" width="110.00" height="80.00" rx="6" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.8"/>
+<text x="915.0" y="410.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">spill reg</text>
+<text x="915.0" y="429.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">tile exit</text>
+<rect x="1010.00" y="375.00" width="260.00" height="80.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1140.0" y="401.6" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Other tile</text>
+<text x="1140.0" y="419.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" fill="#333333" text-anchor="middle">slave port reg, its local crossbars</text>
+<text x="1140.0" y="438.8" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" fill="#333333" text-anchor="middle">and bank, spill reg</text>
+<rect x="1310.00" y="375.00" width="120.00" height="80.00" rx="6" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.8"/>
+<text x="1370.0" y="401.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">fall-through</text>
+<text x="1370.0" y="420.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">reg</text>
+<text x="1370.0" y="438.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" fill="#333333" text-anchor="middle">tile entry</text>
+<rect x="1470.00" y="375.00" width="110.00" height="80.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="1525.0" y="401.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Remote</text>
+<text x="1525.0" y="421.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">resp xbar</text>
+<text x="1525.0" y="439.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" fill="#333333" text-anchor="middle">4 x 4</text>
+<path d="M820.0 415.0 L860.0 415.0" fill="none" stroke="#5a3dcf" stroke-width="2.6" marker-end="url(#a5a3dcf)"/>
+<path d="M970.0 415.0 L1010.0 415.0" fill="none" stroke="#5a3dcf" stroke-width="2.6" marker-end="url(#a5a3dcf)"/>
+<path d="M1270.0 415.0 L1310.0 415.0" fill="none" stroke="#5a3dcf" stroke-width="2.6" marker-end="url(#a5a3dcf)"/>
+<path d="M1430.0 415.0 L1470.0 415.0" fill="none" stroke="#5a3dcf" stroke-width="2.6" marker-end="url(#a5a3dcf)"/>
+<path d="M1580.0 415.0 L1610.0 415.0" fill="none" stroke="#5a3dcf" stroke-width="2.6" marker-end="url(#a5a3dcf)"/>
+<rect x="1610.00" y="385.00" width="150.00" height="60.00" rx="6" fill="#e4eefc" stroke="#2370cd" stroke-width="1.8"/>
+<text x="1685.0" y="420.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">back to core</text>
+<text x="640.0" y="582.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#5c5c5c" text-anchor="start" font-weight="700">3  SOC - anything outside the scratchpad range</text>
+<path d="M515.0 475.0 L515.0 640.0 L640.0 640.0" fill="none" stroke="#5c5c5c" stroke-width="2.6" marker-end="url(#a5c5c5c)"/>
+<rect x="640.00" y="600.00" width="180.00" height="80.00" rx="6" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="730.0" y="636.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">SoC demux</text>
+<text x="730.0" y="654.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" fill="#333333" text-anchor="middle">4 cores share one port</text>
+<rect x="870.00" y="600.00" width="150.00" height="80.00" rx="6" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="945.0" y="626.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Core AXI</text>
+<text x="945.0" y="646.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">adapter</text>
+<text x="945.0" y="664.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" fill="#333333" text-anchor="middle">32 b to 128 b</text>
+<rect x="1070.00" y="600.00" width="190.00" height="80.00" rx="6" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="1165.0" y="636.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">AXI mux</text>
+<text x="1165.0" y="654.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" fill="#333333" text-anchor="middle">shared with I-cache refill</text>
+<rect x="1310.00" y="600.00" width="110.00" height="80.00" rx="6" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.8"/>
+<text x="1365.0" y="635.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">AXI cut</text>
+<text x="1365.0" y="654.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">tile exit</text>
+<rect x="1470.00" y="600.00" width="110.00" height="80.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1525.0" y="635.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">L2 / SoC</text>
+<text x="1525.0" y="654.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">outside tile</text>
+<path d="M820.0 640.0 L870.0 640.0" fill="none" stroke="#5c5c5c" stroke-width="2.6" marker-end="url(#a5c5c5c)"/>
+<path d="M1020.0 640.0 L1070.0 640.0" fill="none" stroke="#5c5c5c" stroke-width="2.6" marker-end="url(#a5c5c5c)"/>
+<path d="M1260.0 640.0 L1310.0 640.0" fill="none" stroke="#5c5c5c" stroke-width="2.6" marker-end="url(#a5c5c5c)"/>
+<path d="M1420.0 640.0 L1470.0 640.0" fill="none" stroke="#5c5c5c" stroke-width="2.6" marker-end="url(#a5c5c5c)"/>
+<text x="1600.0" y="645.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#555555" text-anchor="start">returns the same way</text>
+<text x="40.0" y="735.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">Same-bank conflicts: requests from cores and remote ports to one bank are serialised by that bank&#x27;s round-robin arbiter; different banks serve in parallel.</text>
+<text x="40.0" y="757.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">Each request carries meta_id[2:0] (8 outstanding loads) and core_id[1:0] so the response can be matched to the right core and load.</text></svg>

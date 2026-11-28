@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" viewBox="0 0 1700 900" role="img" aria-label="Problems hit and how each was solved"><title>Problems hit and how each was solved</title><defs></defs><rect width="1700" height="900" fill="#ffffff"/><text x="40.0" y="48.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">Problems hit and how each was solved</text>
+<text x="40.0" y="78.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#555555" text-anchor="start">The first night went on the machine and tools; the design-flow problems all came on 26 November.</text>
+<text x="40.0" y="880.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">Source: PD_REPORTS_AND_RESULTS/HIT_AND_TRIALS_DEBUG_LOG.md (number = log entry).</text>
+<text x="40.0" y="150.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">22 Nov 2026</text>
+<text x="40.0" y="175.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start">VM, Docker, synthesis</text>
+<polyline points="40.0,188.0 540.0,188.0" fill="none" stroke="#191919" stroke-width="2"/>
+<rect x="40.00" y="205.00" width="500.00" height="76.00" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<rect x="52.00" y="223.00" width="40.00" height="40.00" rx="20" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="72.0" y="249.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">1</text>
+<text x="106.0" y="236.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">apt mirror hang, IPv6</text>
+<text x="106.0" y="262.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="start">force IPv4, change mirror and DNS</text>
+<rect x="40.00" y="295.00" width="500.00" height="76.00" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<rect x="52.00" y="313.00" width="40.00" height="40.00" rx="20" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="72.0" y="339.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">2</text>
+<text x="106.0" y="326.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">wrong setup script</text>
+<text x="106.0" y="352.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="start">use make gui_container + fix_tools</text>
+<rect x="40.00" y="385.00" width="500.00" height="76.00" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<rect x="52.00" y="403.00" width="40.00" height="40.00" rx="20" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="72.0" y="429.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">3</text>
+<text x="106.0" y="416.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">only 5.1 GB RAM</text>
+<text x="106.0" y="442.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="start">add 8 GB swap file</text>
+<rect x="40.00" y="475.00" width="500.00" height="76.00" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<rect x="52.00" y="493.00" width="40.00" height="40.00" rx="20" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="72.0" y="519.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">4</text>
+<text x="106.0" y="506.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">nested share path</text>
+<text x="106.0" y="532.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="start">sudo cp from nested path, chown</text>
+<rect x="40.00" y="565.00" width="500.00" height="76.00" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<rect x="52.00" y="583.00" width="40.00" height="40.00" rx="20" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="72.0" y="609.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">5</text>
+<text x="106.0" y="596.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">Yosys not found, error 127</text>
+<text x="106.0" y="622.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="start">symlink to /usr/local/bin</text>
+<rect x="40.00" y="655.00" width="500.00" height="76.00" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<rect x="52.00" y="673.00" width="40.00" height="40.00" rx="20" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="72.0" y="699.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">6</text>
+<text x="106.0" y="686.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">black GUI canvas</text>
+<text x="106.0" y="712.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="start">expected: no die before floorplan</text>
+<rect x="40.00" y="745.00" width="500.00" height="76.00" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<rect x="52.00" y="763.00" width="40.00" height="40.00" rx="20" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="72.0" y="789.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">7</text>
+<text x="106.0" y="776.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">log copy fails in Docker</text>
+<text x="106.0" y="802.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="start">copy from the VM shell instead</text>
+<text x="600.0" y="150.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">23 Nov 2026</text>
+<text x="600.0" y="175.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start">Repository</text>
+<polyline points="600.0,188.0 1100.0,188.0" fill="none" stroke="#191919" stroke-width="2"/>
+<rect x="600.00" y="205.00" width="500.00" height="76.00" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<rect x="612.00" y="223.00" width="40.00" height="40.00" rx="20" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="632.0" y="249.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">8</text>
+<text x="666.0" y="236.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">git index.lock denied</text>
+<text x="666.0" y="262.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="start">run git by hand in PowerShell</text>
+<text x="1160.0" y="150.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">26 Nov 2026</text>
+<text x="1160.0" y="175.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start">Floorplan</text>
+<polyline points="1160.0,188.0 1660.0,188.0" fill="none" stroke="#191919" stroke-width="2"/>
+<rect x="1160.00" y="205.00" width="500.00" height="76.00" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<rect x="1172.00" y="223.00" width="40.00" height="40.00" rx="20" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="1192.0" y="249.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">9</text>
+<text x="1226.0" y="236.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">no rule for 2_2_floorplan_io</text>
+<text x="1226.0" y="262.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="start">ORFS 26Q2 renamed the steps</text>
+<rect x="1160.00" y="295.00" width="500.00" height="76.00" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<rect x="1172.00" y="313.00" width="40.00" height="40.00" rx="20" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="1192.0" y="339.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">10</text>
+<text x="1226.0" y="326.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">two floorplan methods set</text>
+<text x="1226.0" y="352.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="start">comment out FLOORPLAN_DEF</text>
+<rect x="1160.00" y="385.00" width="500.00" height="76.00" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<rect x="1172.00" y="403.00" width="40.00" height="40.00" rx="20" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="1192.0" y="429.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">11</text>
+<text x="1226.0" y="416.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">resizer loops at 4.0 ns</text>
+<text x="1226.0" y="442.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="start">relax clock to 6.8 ns</text>
+<rect x="1160.00" y="475.00" width="500.00" height="76.00" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<rect x="1172.00" y="493.00" width="40.00" height="40.00" rx="20" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="1192.0" y="519.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">12</text>
+<text x="1226.0" y="506.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">share gone after reboot</text>
+<text x="1226.0" y="532.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="start">tick Make Permanent</text>
+<rect x="1160.00" y="565.00" width="500.00" height="76.00" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<rect x="1172.00" y="583.00" width="40.00" height="40.00" rx="20" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="1192.0" y="609.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">13</text>
+<text x="1226.0" y="596.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">macro placer overrides manual</text>
+<text x="1226.0" y="622.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="start">save 2_2 .odb from the GUI</text>
+<rect x="600.00" y="787.00" width="20.00" height="16.00" rx="3" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.6"/>
+<text x="630.0" y="800.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">design-flow problem</text>
+<rect x="784.80" y="787.00" width="20.00" height="16.00" rx="3" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.6"/>
+<text x="814.8" y="800.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">machine, tool or repository problem</text></svg>

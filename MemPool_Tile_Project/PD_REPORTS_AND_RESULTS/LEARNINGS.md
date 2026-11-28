@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-11-29 01:14 IST`
+> **Last Updated:** `2026-11-29 01:24 IST`
 
 ---
 
@@ -33,6 +33,7 @@
 
 1. `2026-11-28 23:24 IST` — [Hierarchical Synthesis — Keep Size Threshold (`SYNTH_MINIMUM_KEEP_SIZE` / `MAX_UNGROUP_SIZE`)](#concept-1-hierarchical-synthesis--keep-size-threshold)
 2. `2026-11-29 00:34 IST` — [SDC Timing Constraints (`mempool_tile_wrap.sdc` / `1_synth.sdc`)](#concept-2-sdc-timing-constraints-mempool_tile_wrapsdc--1_synthsdc)
+3. `2026-11-29 01:16 IST` — [Stage 2 Floorplan Sequence & Step 2.1 (`2_1_floorplan`)](#concept-3-stage-2-floorplan-sequence--step-21-2_1_floorplan)
 
 ---
 
@@ -46,6 +47,12 @@
 | **Q4** | `2026-11-29 00:15 IST` | What exact files go from Stage 1 (Synthesis) as input into Stage 2 (Floorplan)? | Stage 1 $\rightarrow$ Stage 2 Handoff | [Go to Q4](#q4-what-inputs-flow-from-synthesis-into-floorplan) |
 | **Q5** | `2026-11-29 00:15 IST` | Why is density/addon only 20% (`0.20`) while industry standard utilization is 75–80%? | Stage 2/3 — Utilization vs Density | [Go to Q5](#q5-why-is-place_density_lb_addon-020-vs-75-80-standard-utilization) |
 | **Q6** | `2026-11-29 01:05 IST` | Is there any JSON file in Stage 1 synthesis, and what does every metric in `1_synth.json` mean? | Stage 1 — Synthesis Metrics JSON | [Go to Q6](#q6-is-there-a-json-file-in-synthesis-1_synthjson-explained) |
+| **Q7** | `2026-11-29 01:14 IST` | Is `1_synth.json` passed into Floorplan, and which exact files go from Synthesis to Floorplan? | Stage 1 $\rightarrow$ Stage 2 Inputs | [Go to Q7](#q7-is-1_synthjson-given-to-floorplan-and-what-exact-files-go-from-synthesis-to-floorplan) |
+| **Q8** | `2026-11-29 01:24 IST` | How is a chip stacked in 3D (substrate, transistors, VDD/GND rails, metal layers), and when do we see each in ORFS? | Architecture / All Stages (2–6) | [Go to Q8](#q8-3d-chip-stack-substrate-transistors-vddgnd-rails--metal-layers) |
+| **Q9** | `2026-11-29 01:24 IST` | Why is utilization 10% (`10.04%`), and will the entire final design stay at ~10%? | Stage 2.1 — Die Size & Utilization | [Go to Q9](#q9-why-is-utilization-10-and-will-the-whole-design-stay-10) |
+| **Q10** | `2026-11-29 01:24 IST` | How do standard-cell height/width (`0.19 × 1.40 µm`), alternating `N`/`FS` rows, and VDD/GND rails relate? | Stage 2.1 / 2.4 — Rows & Rails | [Go to Q10](#q10-standard-cell-heightwidth-alternating-nfs-rows--vddgnd-rails) |
+| **Q11** | `2026-11-29 01:24 IST` | What is a tie cell (`LOGIC0_X1` / `LOGIC1_X1`) and why not wire straight to VDD/GND? | Stage 2.1 — Reliability | [Go to Q11](#q11-what-is-a-tie-cell-logic0_x1--logic1_x1) |
+| **Q12** | `2026-11-29 01:24 IST` | Will we revisit Step `2_2_floorplan_macro` if placement/PDN fails, and where is `make_tracks.tcl`? | Stage 2.1 / 2.2 — Flow & Collateral | [Go to Q12](#q12-revisiting-2_2-on-failure--where-to-read-make_trackstcl) |
 
 ---
 
@@ -269,6 +276,127 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 | `synth__design__rows` / `sites` | `0` / `0` | Zero in Stage 1 — standard-cell placement rows aren't created until Stage 2.1 (`1,413` rows in `2_1_floorplan.json`). |
 | `synth__flow__errors__count` | `0` | **Zero errors** — clean synthesis & OpenROAD database link. |
 | `synth__flow__warnings__count` | `1` | Only **1 warning** in OpenROAD link (`STA-0345`: SDC `MOhm` vs Liberty `kOhm` resistance unit scale conversion, auto-handled safely). |
+
+---
+
+### Q7: Is `1_synth.json` given to Floorplan, and what exact files go from Synthesis to Floorplan?
+**Timestamp:** `2026-11-29 01:14 IST`  
+**Stage:** Stage 1 $\rightarrow$ Stage 2 Handoff
+
+**Short Answer:**
+1. **Is `1_synth.json` given to Floorplan?** **No!** `1_synth.json` is strictly a human/dashboard QoR scorecard report. OpenROAD never reads it back as an input.
+2. **Which exact files go FROM Synthesis INTO Floorplan (`2_1_floorplan`)?** **Only two files** (verified from [2_1_floorplan.log](reports/stage2_floorplan/2_1_floorplan.log#L9-L10)):
+   * **`1_synth.odb`** — binary OpenDB database (already holds the linked `1_2_yosys.v` netlist + Tech LEF + NanGate45 cell LEFs + `fakeram45` macro LEFs)
+   * **`1_synth.sdc`** — timing constraints
+
+**Why `.v` and `.json` are NOT read directly by Floorplan:**
+* `1_2_yosys.v` and `1_2_yosys.sdc` were consumed inside Stage 1's OpenROAD link step (`1_synth`) to build `1_synth.odb` and `1_synth.sdc`.
+* `1_synth.json` is output-only (for reporting).
+* **What else Floorplan reads alongside those 2 Synthesis outputs:** `.lib` timing libraries (not stored inside `.odb`), `setRC.tcl`, `make_tracks.tcl`, `fastroute.tcl`, and `DIE_AREA`/`CORE_AREA` from `config_hier.mk`.
+
+---
+
+## Concept 3: Stage 2 Floorplan Sequence & Step 2.1 (`2_1_floorplan`)
+
+**Timestamp:** `2026-11-29 01:16 IST`  
+**Stage:** Stage 2 — Floorplan (`2_1` $\rightarrow$ `2_4`)
+
+### Full Stage 2 Sub-Stage Sequence in ORFS `26Q2`
+1. **Step 2.1 (`2_1_floorplan`)** — Die/Core box, standard-cell rows, metal tracks, tie cells, pre-place timing check. *(Done ✅)*
+2. **Step 2.2 (`2_2_floorplan_macro`)** — Macro placement (`RTLMP` or manual `place_macro`) with halos/channels/orientation. *(Placed in GUI ✅)*
+3. **Step 2.3 (`2_3_floorplan_tapcell`)** — Well-tap (`TAPCELL_X1`) & endcap cell insertion for latch-up/well-continuity rules. *(Up Next ⏳)*
+4. **Step 2.4 (`2_4_floorplan_pdn`)** — Power Distribution Network (`pdngen`: VDD/VSS rings, stripes, stdcell follow-pin rails). *(Planned ⏳)*
+*(Note: In ORFS `26Q2`, I/O pin placement moved to Stage 3.2 `3_2_place_iop`!)*
+
+### Key Takeaways from Step 2.1 ([2_1_floorplan.log](reports/stage2_floorplan/2_1_floorplan.log))
+* **Site Snapping (`IFP-0028`):** Core `(10.0, 10.0)` snapped to `(10.070, 11.200)` because NanGate45 sites are `0.19 × 1.40 µm` (`53 × 0.19 = 10.070`, `8 × 1.40 = 11.200`). Rows alternate `N` and `FS` (flipped) to share VDD/VSS rails.
+* **Routing Tracks (`make_tracks.tcl`):** Lays down legal grid lines on `metal1`–`metal10` before any routing begins.
+* **Tie Cells (`LOGIC0_X1` / `LOGIC1_X1`):** Inserted `847 + 6 = 853` tie cells so `1'b0`/`1'b1` pins never connect directly to raw VDD/VSS rails (prevents gate-oxide breakdown/ESD damage).
+* **Pre-Place Timing (`EST-0027`):** Uses wire-load model estimates (`0.000 ns` setup WNS at `6.8 ns`) since cells are not placed yet.
+
+<!-- NEW ENTRIES GO BELOW THIS LINE -->
+
+---
+
+### Q8: 3D Chip Stack (Substrate, Transistors, VDD/GND Rails & Metal Layers)
+**Timestamp:** `2026-11-29 01:24 IST`  
+**Stage:** Overview across Stages 2–6
+
+**Yes — your mental model is right!** A chip is built **bottom-up** like a multi-story building:
+
+```text
+  TOP (Lowest Resistance: thick wide power highways)
+  ===================================================================
+  [ metal10 / metal9 ]  Thick Core VDD & VSS Power Rings + Main Mesh   <- Stage 2.4 PDN
+       ||  (Via8/9)
+  [ metal8 / metal7 ]   Intermediate Power Straps & Clock Spine        <- Stage 2.4 / Stage 4
+       ||  (Via4..7)
+  [ metal6 .. metal4 ]  Long Signal Buses + SRAM Power Hooks           <- Stage 2.4 / Stage 5
+       ||  (Via2/3)     (SRAM macro signal pins sit on metal3!)
+  [ metal3 / metal2 ]   Medium Inter-Cell Signal Routing               <- Stage 5 Route
+       ||  (Via1)
+  [ metal1 ]            Horiz. VDD/VSS Follow-Pin Rails + Local Pins   <- Stage 2.4 (rails) + Stage 3/5
+       ||  (Contacts)
+  -------------------------------------------------------------------
+  [ Poly + Active ]     Transistor Gates, Sources, Drains (StdCells    <- Stage 3 StdCells
+                        & Tapcells sit in N/FS rows; SRAMs occupy         & Stage 2.2 SRAMs
+                        block areas through M1-M4)                        & Stage 2.3 Tapcells
+  [ N-Well / P-Sub ]    Silicon Wafer Substrate (transistor body)
+  ===================================================================
+  BOTTOM (Silicon Wafer)
+```
+
+**When you will see each layer in OpenROAD GUI / KLayout:**
+* **Stage 2.1:** Die/Core box & empty `N`/`FS` placement rows (`1,413` rows).
+* **Stage 2.2:** 20 SRAM macro footprints + `metal3` pins.
+* **Stage 2.3:** `TAPCELL_X1` & endcaps placed in the rows (substrate/N-well body ties).
+* **Stage 2.4 (`pdn`):** `metal1` VDD/VSS rails + upper `metal4/7/8/9/10` rings & stripes appear!
+* **Stage 3 (`place`):** All 138k standard cells snap into the rows between the rails.
+* **Stage 5 (`route`):** `metal1`–`metal10` signal wires & vias connect everything.
+* **Stage 6 (`finish` / `KLayout`):** Full GDSII 3D polygon stack.
+
+---
+
+### Q9: Why is utilization 10%, and will the whole design stay 10%?
+**Timestamp:** `2026-11-29 01:24 IST`  
+**Stage:** Stage 2.1 — Die Size & Utilization
+
+* **Why 10.04% right now?** In [2_1_floorplan.json](reports/stage2_floorplan/2_1_floorplan.json), `config_hier.mk` sets a massive **`2000 × 2000 µm` (`4 mm²`)** exploratory die:
+  $$\frac{206,189\text{ µm}^2\text{ (stdcells)} + 187,191\text{ µm}^2\text{ (20 SRAMs)}}{3,916,440\text{ µm}^2\text{ (Core Area)}} = \mathbf{10.04\%}$$
+* **Not just PDN — it's the ENTIRE design!** If we keep `2000 × 2000 µm` through Stage 6, the finished chip will remain around **~11–13% utilization** (rising slightly only from tapcells, CTS buffers, and hold/setup fixes; PDN metal sits *above* rows and doesn't consume stdcell site area).
+* **Why we did this & industry standard:** We start on the big `2000 × 2000 µm` canvas so macro placement, PDN, CTS, and routing converge cleanly with zero congestion while learning Stages 2–6. Once clean, you shrink the die toward `config.mk`'s **`1000 × 1000 µm` (`~39.3%`)** or **`~800–850 µm` (`~55–65%`)** for industry silicon-area efficiency!
+
+---
+
+### Q10: Standard-cell height/width, alternating `N`/`FS` rows & VDD/GND rails
+**Timestamp:** `2026-11-29 01:24 IST`  
+**Stage:** Stage 2.1 / 2.4 — Site Grid & Power Rails
+
+* **NanGate45 Site Size (verified in `2_1_floorplan.log` & `2_2_floorplan_macro.def`):**
+  * **Width (1 site):** `0.19 µm` (`380` DBU at `2000 DBU/µm`). Every cell width is an integer multiple of `0.19 µm`.
+  * **Height (1 row):** `1.40 µm` (`2800` DBU). **Every standard cell has the exact same `1.40 µm` height!**
+* **How height relates to VDD/GND rails:**
+  * Every standard cell has a **`VDD` metal1 edge on one side** and a **`VSS (GND)` metal1 edge on the opposite side**.
+  * Because all cells share the exact `1.40 µm` height, snapping them into rows aligns all their power edges into continuous horizontal rails.
+  * **Why rows alternate `N` (Normal) and `FS` (Flipped South):** `ROW_0 (N)` has `VSS` on bottom / `VDD` on top; `ROW_1 (FS)` flips upside-down so `VDD` is on bottom / `VSS` on top. Adjacent rows **share the same `VDD` or `VSS` metal1 rail**, saving area!
+
+---
+
+### Q11: What is a tie cell (`LOGIC0_X1` / `LOGIC1_X1`)?
+**Timestamp:** `2026-11-29 01:24 IST`  
+**Stage:** Stage 2.1 — Reliability
+
+* Whenever RTL ties an input pin permanently to constant `0` or `1`, Stage 2.1 inserts protective **`LOGIC0_X1`** (`847` instances) and **`LOGIC1_X1`** (`6` instances) cells instead of shorting transistor gates straight to raw VDD/VSS rails.
+* **Why?** Connecting a delicate MOSFET gate oxide directly to the huge VDD/VSS metal grid causes **ESD / plasma-etching antenna damage and oxide breakdown** during fabrication. Tie cells act as safe clamped buffers near the logic.
+
+---
+
+### Q12: Revisiting `2_2` on failure & where to read `make_tracks.tcl`
+**Timestamp:** `2026-11-29 01:24 IST`  
+**Stage:** Stage 2.1 / 2.2
+
+* **Revisiting `2_2`:** Yes! First we will walk through Step `2_2` (`macro_place.tcl`, `2_2_floorplan_macro.tcl`) right next. And if PDN (`2_4`), Placement (`3`), or Routing (`5`) later hits congestion or DRC errors near SRAMs, we just edit the `(X, Y)` coordinates in `2_2_floorplan_macro.tcl` and re-run from Step `2_2` onward without re-running synthesis.
+* **Where `make_tracks.tcl` lives:** Inside the Ubuntu/Docker ORFS container at `/ORFS/flow/platforms/nangate45/make_tracks.tcl` (and `~/ORFS/flow/platforms/nangate45/make_tracks.tcl` on Ubuntu host — not yet copied to Windows).
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 

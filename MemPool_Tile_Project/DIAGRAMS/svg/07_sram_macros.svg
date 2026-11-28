@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="920" viewBox="0 0 1700 920" role="img" aria-label="The two SRAM macros and how they are used"><title>The two SRAM macros and how they are used</title><defs><marker id="a00806a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#00806a"/></marker><marker id="a3d3d3d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d3d3d"/></marker></defs><rect width="1700" height="920" fill="#ffffff"/><text x="40.0" y="48.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">The two SRAM macros and how they are used</text>
+<text x="40.0" y="78.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#555555" text-anchor="start">Both macros are single-port, and every signal pin sits on the left edge in R0 - which is why orientation drives the floorplan.</text>
+<text x="40.0" y="900.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">Source: MACROS/*.csv; pin edges from MACROS/lef (signal pins on metal3 at x = 0); tie-offs from the netlist. Both outlines at one scale.</text>
+<text x="60.0" y="150.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">fakeram45_256x32   x16</text>
+<rect x="300.00" y="180.00" width="157.59" height="440.44" rx="2" fill="#dbf4ee" stroke="#00806a" stroke-width="2"/>
+<rect x="300.00" y="180.00" width="8.00" height="440.44" rx="0" fill="#00806a" stroke="#00806a" stroke-width="0"/>
+<text x="382.8" y="392.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" fill="#191919" text-anchor="middle" font-weight="700">256x32</text>
+<text x="382.8" y="416.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle">60.61 x</text>
+<text x="382.8" y="435.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle">169.40 um</text>
+<path d="M230.0 211.5 L300.0 211.5" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="222.0" y="216.5" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#191919" text-anchor="end">clk</text>
+<path d="M230.0 274.4 L300.0 274.4" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="222.0" y="279.4" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#191919" text-anchor="end">ce_in</text>
+<path d="M230.0 337.3 L300.0 337.3" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="222.0" y="342.3" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#191919" text-anchor="end">we_in</text>
+<path d="M230.0 400.2 L300.0 400.2" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="222.0" y="405.2" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#191919" text-anchor="end">addr_in[7:0]</text>
+<path d="M230.0 463.1 L300.0 463.1" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="222.0" y="468.1" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#191919" text-anchor="end">wd_in[31:0]</text>
+<path d="M230.0 526.1 L300.0 526.1" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="222.0" y="531.1" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#191919" text-anchor="end">w_mask_in[31:0]</text>
+<path d="M300.0 589.0 L230.0 589.0" fill="none" stroke="#00806a" stroke-width="2" marker-end="url(#a00806a)"/>
+<text x="222.0" y="594.0" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#191919" text-anchor="end">rd_out[31:0]</text>
+<text x="490.0" y="225.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">TCDM scratchpad bank</text>
+<text x="490.0" y="247.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">256 words x 32 b = 1 KiB</text>
+<text x="490.0" y="270.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">16 banks = 16 KiB</text>
+<text x="490.0" y="292.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">clk to rd_out 0.265 ns</text>
+<text x="490.0" y="315.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">setup / hold 0.050 ns</text>
+<text x="490.0" y="337.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">107 signal pins + VDD, VSS</text>
+<text x="490.0" y="360.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">area 10,267 um2 each</text>
+<text x="490.0" y="382.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">pins metal3, power metal4</text>
+<text x="490.0" y="405.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">ce_in gets inverted request</text>
+<text x="490.0" y="427.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">w_mask_in tied to 0</text>
+<text x="860.0" y="150.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">fakeram45_64x64   x4</text>
+<rect x="1100.00" y="180.00" width="145.73" height="265.72" rx="2" fill="#dbf4ee" stroke="#00806a" stroke-width="2"/>
+<rect x="1100.00" y="180.00" width="8.00" height="265.72" rx="0" fill="#00806a" stroke="#00806a" stroke-width="0"/>
+<text x="1176.9" y="304.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" fill="#191919" text-anchor="middle" font-weight="700">64x64</text>
+<text x="1176.9" y="328.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle">56.05 x</text>
+<text x="1176.9" y="347.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle">102.20 um</text>
+<path d="M1030.0 199.0 L1100.0 199.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="1022.0" y="204.0" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#191919" text-anchor="end">clk</text>
+<path d="M1030.0 236.9 L1100.0 236.9" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="1022.0" y="241.9" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#191919" text-anchor="end">ce_in</text>
+<path d="M1030.0 274.9 L1100.0 274.9" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="1022.0" y="279.9" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#191919" text-anchor="end">we_in</text>
+<path d="M1030.0 312.9 L1100.0 312.9" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="1022.0" y="317.9" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#191919" text-anchor="end">addr_in[5:0]</text>
+<path d="M1030.0 350.8 L1100.0 350.8" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="1022.0" y="355.8" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#191919" text-anchor="end">wd_in[63:0]</text>
+<path d="M1030.0 388.8 L1100.0 388.8" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="1022.0" y="393.8" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#191919" text-anchor="end">w_mask_in[63:0]</text>
+<path d="M1100.0 426.7 L1030.0 426.7" fill="none" stroke="#00806a" stroke-width="2" marker-end="url(#a00806a)"/>
+<text x="1022.0" y="431.7" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#191919" text-anchor="end">rd_out[63:0]</text>
+<text x="1290.0" y="205.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">I-cache line slice</text>
+<text x="1290.0" y="227.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">64 words x 64 b = 512 B</text>
+<text x="1290.0" y="250.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">4 slices = one 256-bit line</text>
+<text x="1290.0" y="272.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">clk to rd_out 0.237 ns</text>
+<text x="1290.0" y="295.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">setup / hold 0.050 ns</text>
+<text x="1290.0" y="317.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">201 signal pins + VDD, VSS</text>
+<text x="1290.0" y="340.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">area 5,728 um2 each</text>
+<text x="860.0" y="505.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">Four slices side by side make one 64 x 256 array</text>
+<rect x="860.00" y="525.00" width="180.00" height="70.00" rx="6" fill="#dbf4ee" stroke="#00806a" stroke-width="1.8"/>
+<text x="950.0" y="555.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">slice 3</text>
+<text x="950.0" y="574.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">line[255:192]</text>
+<rect x="1050.00" y="525.00" width="180.00" height="70.00" rx="6" fill="#dbf4ee" stroke="#00806a" stroke-width="1.8"/>
+<text x="1140.0" y="555.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">slice 2</text>
+<text x="1140.0" y="574.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">line[191:128]</text>
+<rect x="1240.00" y="525.00" width="180.00" height="70.00" rx="6" fill="#dbf4ee" stroke="#00806a" stroke-width="1.8"/>
+<text x="1330.0" y="555.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">slice 1</text>
+<text x="1330.0" y="574.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">line[127:64]</text>
+<rect x="1430.00" y="525.00" width="180.00" height="70.00" rx="6" fill="#dbf4ee" stroke="#00806a" stroke-width="1.8"/>
+<text x="1520.0" y="555.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">slice 0</text>
+<text x="1520.0" y="574.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">line[63:0]</text>
+<path d="M860.0 625.0 L1610.0 625.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<text x="1235.0" y="650.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle">one 256-bit cache line per access</text>
+<text x="60.0" y="700.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">Pin edge by orientation</text>
+<rect x="60.00" y="725.00" width="90.00" height="110.00" rx="2" fill="#dbf4ee" stroke="#00806a" stroke-width="2"/>
+<rect x="60.00" y="725.00" width="8.00" height="110.00" rx="0" fill="#00806a" stroke="#00806a" stroke-width="0"/>
+<text x="168.0" y="772.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">R0  (DEF: N)</text>
+<text x="168.0" y="796.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">pins face left</text>
+<rect x="390.00" y="725.00" width="90.00" height="110.00" rx="2" fill="#dbf4ee" stroke="#00806a" stroke-width="2"/>
+<rect x="472.00" y="725.00" width="8.00" height="110.00" rx="0" fill="#00806a" stroke="#00806a" stroke-width="0"/>
+<text x="498.0" y="772.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">MY  (DEF: FN)</text>
+<text x="498.0" y="796.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">pins face right</text>
+<text x="860.0" y="712.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">Model limits</text>
+<text x="860.0" y="734.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">Academic stand-ins: constant delay tables, zero leakage, 1.1 V / 25 C typical.</text>
+<text x="860.0" y="757.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">No Verilog model and no GDS supplied, so read-during-write behaviour is unverified.</text>
+<text x="860.0" y="779.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">Write mask and byte enables of all banks are constants in this netlist: use it for</text>
+<text x="860.0" y="802.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">physical design, not as proof that byte writes work.</text></svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" role="img" aria-label="TCDM adapter - one per bank, adds atomics in front of a plain SRAM"><title>TCDM adapter - one per bank, adds atomics in front of a plain SRAM</title><defs><marker id="a00806a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#00806a"/></marker><marker id="a3d3d3d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d3d3d"/></marker><marker id="ac22f30" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c22f30"/></marker></defs><rect width="1600" height="800" fill="#ffffff"/><text x="40.0" y="48.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">TCDM adapter - one per bank, adds atomics in front of a plain SRAM</text>
+<text x="40.0" y="78.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#555555" text-anchor="start">Loads and stores pass straight through; an atomic holds the bank for one extra cycle to write the result back.</text>
+<text x="40.0" y="780.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">Source: HEAD RTL tcdm_adapter.sv (not matched to the 2022 netlist); widths from the net trace. Module suffix _1_0 read as LrScEnable=1, RegisterAmo=0.</text>
+<rect x="260.00" y="130.00" width="800.00" height="380.00" rx="10" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.6" fill-opacity="0"/>
+<text x="276.0" y="498.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start" font-weight="700">tcdm_adapter  -  about 830 cells, 115 flip-flops</text>
+<rect x="40.00" y="175.00" width="150.00" height="70.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="115.0" y="205.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Local req</text>
+<text x="115.0" y="225.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">xbar</text>
+<rect x="40.00" y="385.00" width="150.00" height="70.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="115.0" y="415.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Local resp</text>
+<text x="115.0" y="435.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">xbar</text>
+<rect x="300.00" y="175.00" width="200.00" height="70.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="400.0" y="205.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Request mux</text>
+<text x="400.0" y="224.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">core or AMO write-back</text>
+<rect x="560.00" y="175.00" width="200.00" height="70.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="660.0" y="205.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">LR/SC reservation</text>
+<text x="660.0" y="224.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">1 address + core ID</text>
+<rect x="800.00" y="175.00" width="225.00" height="70.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="912.5" y="205.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">AMO unit</text>
+<text x="912.5" y="224.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">swap, add, logic, min/max</text>
+<rect x="300.00" y="385.00" width="200.00" height="70.00" rx="6" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.8"/>
+<text x="400.0" y="415.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Metadata register</text>
+<text x="400.0" y="434.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">core_id, meta_id, port</text>
+<rect x="560.00" y="385.00" width="200.00" height="70.00" rx="6" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.8"/>
+<text x="660.0" y="415.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Read-data FIFO</text>
+<text x="660.0" y="434.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">depth 2, fall-through</text>
+<rect x="1140.00" y="250.00" width="170.00" height="160.00" rx="6" fill="#dbf4ee" stroke="#00806a" stroke-width="1.8"/>
+<text x="1225.0" y="315.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" fill="#191919" text-anchor="middle" font-weight="700">SRAM bank</text>
+<text x="1225.0" y="335.6" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">fakeram45</text>
+<text x="1225.0" y="356.6" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">256x32</text>
+<path d="M190.0 210.0 L300.0 210.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="228.0" y="200.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">55 b</text>
+<path d="M500.0 210.0 L560.0 210.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<path d="M370.0 245.0 L370.0 385.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="362.0" y="372.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="end" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">who asked</text>
+<polyline points="430.0,245.0 430.0,300.0" fill="none" stroke="#00806a" stroke-width="2"/>
+<path d="M430.0 300.0 L1140.0 300.0" fill="none" stroke="#00806a" stroke-width="2" marker-end="url(#a00806a)"/>
+<text x="640.0" y="290.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">42 b:  ce, we, addr[7:0], wdata[31:0]</text>
+<polyline points="1140.0,345.0 660.0,345.0" fill="none" stroke="#00806a" stroke-width="2"/>
+<path d="M660.0 345.0 L660.0 385.0" fill="none" stroke="#00806a" stroke-width="2" marker-end="url(#a00806a)"/>
+<text x="800.0" y="337.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">32 b rd_out</text>
+<path d="M940.0 345.0 L940.0 245.0" fill="none" stroke="#00806a" stroke-width="2" marker-end="url(#a00806a)"/>
+<text x="950.0" y="278.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">old value</text>
+<path d="M912.0 175.0 L912.0 155.0 L345.0 155.0 L345.0 175.0" fill="none" stroke="#c22f30" stroke-width="2" marker-end="url(#ac22f30)"/>
+<text x="640.0" y="150.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">AMO result written back</text>
+<path d="M560.0 420.0 L500.0 420.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<path d="M300.0 420.0 L190.0 420.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="228.0" y="410.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">42 b</text>
+<text x="40.0" y="570.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">State machine</text>
+<rect x="260.00" y="590.00" width="180.00" height="76.00" rx="6" fill="#e2f5e5" stroke="#17802a" stroke-width="1.8"/>
+<text x="350.0" y="624.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Idle</text>
+<text x="350.0" y="642.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" fill="#333333" text-anchor="middle">loads, stores, LR, SC</text>
+<rect x="700.00" y="590.00" width="220.00" height="76.00" rx="6" fill="#fff1d6" stroke="#a66a00" stroke-width="1.8"/>
+<text x="810.0" y="624.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">DoAMO</text>
+<text x="810.0" y="643.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">ready = 0, write back</text>
+<path d="M440.0 612.0 L700.0 612.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="570.0" y="602.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">accepted AMO: read old value</text>
+<path d="M700.0 645.0 L440.0 645.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="570.0" y="667.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">next cycle</text>
+<text x="970.0" y="612.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">During DoAMO the bank accepts nothing else, so an atomic</text>
+<text x="970.0" y="634.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">costs other requesters of that bank one cycle.</text>
+<text x="970.0" y="657.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">A third state, WriteBackAMO, exists only if RegisterAmo = 1.</text>
+<text x="40.0" y="730.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">Byte enables arrive at the tile ports, but the SRAM mask is tied to 0 in this netlist.</text></svg>

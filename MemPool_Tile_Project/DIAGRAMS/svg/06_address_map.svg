@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" viewBox="0 0 1700 900" role="img" aria-label="How a scratchpad address picks a tile, bank and row"><title>How a scratchpad address picks a tile, bank and row</title><defs><marker id="a00806a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#00806a"/></marker><marker id="a5a3dcf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5a3dcf"/></marker><marker id="ac9571a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c9571a"/></marker></defs><rect width="1700" height="900" fill="#ffffff"/><text x="40.0" y="48.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">How a scratchpad address picks a tile, bank and row</text>
+<text x="40.0" y="78.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#555555" text-anchor="start">Low address bits select the bank, so consecutive words land in consecutive banks; the scrambler keeps a 4 KiB region per tile local.</text>
+<text x="40.0" y="880.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">Source: HEAD RTL mempool_tile.sv, address_scrambler.sv; parameters decoded from netlist module names (NumTiles 4, banks 16, SeqMem 0x1000).</text>
+<text x="40.0" y="150.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">Interleaved view (what the crossbars decode)</text>
+<text x="310.0" y="212.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="700">TCDM address</text>
+<rect x="330.00" y="175.00" width="248.00" height="60.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="454.0" y="200.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">must match TCDM base</text>
+<text x="454.0" y="218.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[31:16]</text>
+<rect x="578.00" y="175.00" width="496.00" height="60.00" rx="6" fill="#dbf4ee" stroke="#00806a" stroke-width="1.8"/>
+<text x="826.0" y="200.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">row in bank (256 words)</text>
+<text x="826.0" y="218.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[15:8]</text>
+<rect x="1074.00" y="175.00" width="124.00" height="60.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="1136.0" y="200.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">tile (4)</text>
+<text x="1136.0" y="218.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[7:6]</text>
+<rect x="1198.00" y="175.00" width="248.00" height="60.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="1322.0" y="200.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">bank (16)</text>
+<text x="1322.0" y="218.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[5:2]</text>
+<rect x="1446.00" y="175.00" width="124.00" height="60.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="1508.0" y="200.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">byte</text>
+<text x="1508.0" y="218.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[1:0]</text>
+<path d="M826.0 235.0 L826.0 290.0" fill="none" stroke="#00806a" stroke-width="2" marker-end="url(#a00806a)"/>
+<text x="836.0" y="270.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">SRAM addr_in[7:0]</text>
+<path d="M1136.0 235.0 L1136.0 290.0" fill="none" stroke="#5a3dcf" stroke-width="2" marker-end="url(#a5a3dcf)"/>
+<text x="1126.0" y="270.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="end" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">this tile, or port</text>
+<path d="M1322.0 235.0 L1322.0 290.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<text x="1332.0" y="270.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">crossbar output</text>
+<text x="330.0" y="325.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">4 tiles x 16 banks x 256 words x 4 B = 64 KiB shared scratchpad, 16 KiB of it in this tile.</text>
+<text x="330.0" y="350.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">Crossbar target address = {row[7:0], bank[3:0]} = 12 bits, matching the tgt_addr[11:0] ports.</text>
+<text x="40.0" y="420.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">What the address scrambler changes (sequential region: the first 4 x 4 KiB = 16 KiB of the address space)</text>
+<text x="310.0" y="487.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="700">From the core</text>
+<rect x="330.00" y="450.00" width="248.00" height="60.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="454.0" y="475.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">unchanged</text>
+<text x="454.0" y="493.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[31:14]</text>
+<rect x="578.00" y="450.00" width="124.00" height="60.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="640.0" y="475.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">tile</text>
+<text x="640.0" y="493.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[13:12]</text>
+<rect x="702.00" y="450.00" width="372.00" height="60.00" rx="6" fill="#dbf4ee" stroke="#00806a" stroke-width="1.8"/>
+<text x="888.0" y="475.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">row within tile region</text>
+<text x="888.0" y="493.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[11:6]</text>
+<rect x="1074.00" y="450.00" width="248.00" height="60.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="1198.0" y="475.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">bank</text>
+<text x="1198.0" y="493.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[5:2]</text>
+<rect x="1322.00" y="450.00" width="124.00" height="60.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="1384.0" y="475.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">byte</text>
+<text x="1384.0" y="493.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[1:0]</text>
+<text x="310.0" y="617.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="700">To the crossbars</text>
+<rect x="330.00" y="580.00" width="248.00" height="60.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="454.0" y="605.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">unchanged</text>
+<text x="454.0" y="623.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[31:14]</text>
+<rect x="578.00" y="580.00" width="372.00" height="60.00" rx="6" fill="#dbf4ee" stroke="#00806a" stroke-width="1.8"/>
+<text x="764.0" y="605.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">row within tile region</text>
+<text x="764.0" y="623.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[13:8]</text>
+<rect x="950.00" y="580.00" width="124.00" height="60.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="1012.0" y="605.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">tile</text>
+<text x="1012.0" y="623.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[7:6]</text>
+<rect x="1074.00" y="580.00" width="248.00" height="60.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="1198.0" y="605.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">bank</text>
+<text x="1198.0" y="623.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[5:2]</text>
+<rect x="1322.00" y="580.00" width="124.00" height="60.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="1384.0" y="605.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">byte</text>
+<text x="1384.0" y="623.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">[1:0]</text>
+<path d="M640.0 510.0 L1012.0 580.0" fill="none" stroke="#5a3dcf" stroke-width="2.4" marker-end="url(#a5a3dcf)"/>
+<path d="M888.0 510.0 L764.0 580.0" fill="none" stroke="#00806a" stroke-width="2.4" marker-end="url(#a00806a)"/>
+<text x="1098.0" y="552.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">the two fields swap places</text>
+<text x="40.0" y="700.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">Why it matters</text>
+<text x="40.0" y="722.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">Without the swap, consecutive 64-byte blocks of a core&#x27;s stack would be spread over all four tiles. With it, 4 KiB per tile (1 KiB per core) stays local,</text>
+<text x="40.0" y="745.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">while the rest of the scratchpad stays interleaved across tiles.</text>
+<text x="40.0" y="767.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">Inferred: four tiles of four cores follows from tile_id_i[1:0] and NumTiles = 4. Assuming four groups of one tile, the HEAD RTL picks the remote port as</text>
+<text x="40.0" y="790.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">(target group XOR own group) and port 0 would go unused. Confirm against the 2022 TILOS RTL snapshot before quoting.</text></svg>

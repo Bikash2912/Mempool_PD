@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1030" viewBox="0 0 1700 1030" role="img" aria-label="Module hierarchy and where the cells go"><title>Module hierarchy and where the cells go</title><defs></defs><rect width="1700" height="1030" fill="#ffffff"/><text x="40.0" y="48.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">Module hierarchy and where the cells go</text>
+<text x="40.0" y="78.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#555555" text-anchor="start">The four cores and the instruction cache hold 60% of the standard cells; all 5,650 latches sit inside the instruction cache.</text>
+<text x="40.0" y="1010.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">Source: DESIGN_SOURCE/synthesized_netlist/mempool_tile_wrap.v, hierarchical count. Total agrees with ARCHITECTURE/netlist_summary_raw.json (137,347 leaf cells including 20 macros).</text>
+<text x="60.0" y="136.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start" font-weight="700">Instance</text>
+<text x="560.0" y="136.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start" font-weight="700">Module</text>
+<text x="1030.0" y="136.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="end" font-weight="700">Std cells</text>
+<text x="1135.0" y="136.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="end" font-weight="700">Flip-flops</text>
+<text x="1230.0" y="136.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="end" font-weight="700">Latches</text>
+<text x="1320.0" y="136.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="end" font-weight="700">Macros</text>
+<text x="1360.0" y="136.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start" font-weight="700">Share of std cells</text>
+<polyline points="40.0,150.0 1660.0,150.0" fill="none" stroke="#191919" stroke-width="1.5"/>
+<rect x="60.00" y="160.00" width="163.85" height="32.00" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.6"/>
+<text x="73.0" y="181.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">mempool_tile_wrap</text>
+<text x="560.0" y="181.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">top level, 1,272 pins</text>
+<text x="1030.0" y="181.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">137,327</text>
+<text x="1135.0" y="181.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">12,339</text>
+<text x="1230.0" y="181.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">5,650</text>
+<text x="1320.0" y="181.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">20</text>
+<polyline points="74.0,192.0 74.0,220.0 94.0,220.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="94.00" y="204.00" width="58.85" height="32.00" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.6"/>
+<text x="107.0" y="225.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">i_tile</text>
+<text x="560.0" y="225.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">mempool_tile_00000000_00001000</text>
+<text x="1030.0" y="225.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">137,327</text>
+<text x="1135.0" y="225.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">12,339</text>
+<text x="1230.0" y="225.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">5,650</text>
+<text x="1320.0" y="225.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">20</text>
+<polyline points="108.0,236.0 108.0,264.0 128.0,264.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="128.00" y="248.00" width="127.70" height="32.00" rx="5" fill="#e4eefc" stroke="#2370cd" stroke-width="1.6"/>
+<text x="141.0" y="269.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">gen_cores_0..3</text>
+<text x="560.0" y="269.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">mempool_cc  x4</text>
+<text x="1030.0" y="269.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">55,040</text>
+<text x="1135.0" y="269.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">6,048</text>
+<text x="1230.0" y="269.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1320.0" y="269.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<rect x="1360.00" y="256.00" width="220.00" height="16.00" rx="3" fill="#257de0" stroke="none" stroke-width="0"/>
+<text x="1588.0" y="269.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">40.1%</text>
+<polyline points="142.0,280.0 142.0,308.0 162.0,308.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="162.00" y="292.00" width="78.50" height="32.00" rx="5" fill="#e4eefc" stroke="#2370cd" stroke-width="1.6"/>
+<text x="175.0" y="313.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">i_snitch</text>
+<text x="560.0" y="313.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">RV32 core: register file, LSU</text>
+<text x="1030.0" y="313.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">45,546</text>
+<text x="1135.0" y="313.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">4,584</text>
+<text x="1230.0" y="313.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1320.0" y="313.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<rect x="1360.00" y="300.00" width="182.05" height="16.00" rx="3" fill="#9dc8f7" stroke="none" stroke-width="0"/>
+<text x="1550.1" y="313.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">33.2%</text>
+<polyline points="142.0,280.0 142.0,352.0 162.0,352.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="162.00" y="336.00" width="107.45" height="32.00" rx="5" fill="#e4eefc" stroke="#2370cd" stroke-width="1.6"/>
+<text x="175.0" y="357.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">i_snitch_ipu</text>
+<text x="560.0" y="357.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">integer processing unit</text>
+<text x="1030.0" y="357.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">6,331</text>
+<text x="1135.0" y="357.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">464</text>
+<text x="1230.0" y="357.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1320.0" y="357.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<rect x="1360.00" y="344.00" width="25.31" height="16.00" rx="3" fill="#9dc8f7" stroke="none" stroke-width="0"/>
+<text x="1393.3" y="357.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">4.6%</text>
+<polyline points="108.0,236.0 108.0,396.0 128.0,396.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="128.00" y="380.00" width="235.25" height="32.00" rx="5" fill="#fdeade" stroke="#c9571a" stroke-width="1.6"/>
+<text x="141.0" y="401.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">gen_caches_0__i_snitch_icache</text>
+<text x="560.0" y="401.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">snitch_icache</text>
+<text x="1030.0" y="401.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">27,557</text>
+<text x="1135.0" y="401.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">1,751</text>
+<text x="1230.0" y="401.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">5,650</text>
+<text x="1320.0" y="401.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">4</text>
+<rect x="1360.00" y="388.00" width="110.15" height="16.00" rx="3" fill="#257de0" stroke="none" stroke-width="0"/>
+<text x="1478.1" y="401.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">20.1%</text>
+<polyline points="142.0,412.0 142.0,440.0 162.0,440.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="162.00" y="424.00" width="195.35" height="32.00" rx="5" fill="#fdeade" stroke="#c9571a" stroke-width="1.6"/>
+<text x="175.0" y="445.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">gen_prefetcher_0..3 / L0</text>
+<text x="560.0" y="445.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">snitch_icache_l0  x4</text>
+<text x="1030.0" y="445.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">17,661</text>
+<text x="1135.0" y="445.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">596</text>
+<text x="1230.0" y="445.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">4,112</text>
+<text x="1320.0" y="445.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<rect x="1360.00" y="432.00" width="70.59" height="16.00" rx="3" fill="#9dc8f7" stroke="none" stroke-width="0"/>
+<text x="1438.6" y="445.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">12.9%</text>
+<polyline points="142.0,412.0 142.0,484.0 162.0,484.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="162.00" y="468.00" width="85.85" height="32.00" rx="5" fill="#fdeade" stroke="#c9571a" stroke-width="1.6"/>
+<text x="175.0" y="489.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">i_lookup</text>
+<text x="560.0" y="489.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">2 tag latch memories + 4 x fakeram45_64x64</text>
+<text x="1030.0" y="489.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">4,565</text>
+<text x="1135.0" y="489.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">385</text>
+<text x="1230.0" y="489.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">1,538</text>
+<text x="1320.0" y="489.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">4</text>
+<rect x="1360.00" y="476.00" width="18.25" height="16.00" rx="3" fill="#9dc8f7" stroke="none" stroke-width="0"/>
+<text x="1386.2" y="489.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">3.3%</text>
+<polyline points="142.0,412.0 142.0,528.0 162.0,528.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="162.00" y="512.00" width="203.88" height="32.00" rx="5" fill="#fdeade" stroke="#c9571a" stroke-width="1.6"/>
+<text x="175.0" y="533.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">i_handler, i_refill, arbiters</text>
+<text x="560.0" y="533.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">miss handling and AXI refill</text>
+<text x="1030.0" y="533.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">5,331</text>
+<text x="1135.0" y="533.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">770</text>
+<text x="1230.0" y="533.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1320.0" y="533.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<rect x="1360.00" y="520.00" width="21.31" height="16.00" rx="3" fill="#9dc8f7" stroke="none" stroke-width="0"/>
+<text x="1389.3" y="533.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">3.9%</text>
+<polyline points="108.0,236.0 108.0,572.0 128.0,572.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="128.00" y="556.00" width="155.00" height="32.00" rx="5" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.6"/>
+<text x="141.0" y="577.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">i_local_req_interco</text>
+<text x="560.0" y="577.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">stream_xbar 8 x 16</text>
+<text x="1030.0" y="577.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">16,750</text>
+<text x="1135.0" y="577.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">192</text>
+<text x="1230.0" y="577.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1320.0" y="577.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<rect x="1360.00" y="564.00" width="66.95" height="16.00" rx="3" fill="#257de0" stroke="none" stroke-width="0"/>
+<text x="1435.0" y="577.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">12.2%</text>
+<polyline points="108.0,236.0 108.0,616.0 128.0,616.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="128.00" y="600.00" width="161.60" height="32.00" rx="5" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.6"/>
+<text x="141.0" y="621.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">i_local_resp_interco</text>
+<text x="560.0" y="621.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">stream_xbar 16 x 8</text>
+<text x="1030.0" y="621.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">10,045</text>
+<text x="1135.0" y="621.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">168</text>
+<text x="1230.0" y="621.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1320.0" y="621.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<rect x="1360.00" y="608.00" width="40.15" height="16.00" rx="3" fill="#257de0" stroke="none" stroke-width="0"/>
+<text x="1408.2" y="621.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">7.3%</text>
+<polyline points="108.0,236.0 108.0,660.0 128.0,660.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="128.00" y="644.00" width="199.85" height="32.00" rx="5" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="141.0" y="665.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">gen_banks_0..15 adapter</text>
+<text x="560.0" y="665.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">tcdm_adapter  x16</text>
+<text x="1030.0" y="665.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">13,306</text>
+<text x="1135.0" y="665.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">1,840</text>
+<text x="1230.0" y="665.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1320.0" y="665.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<rect x="1360.00" y="652.00" width="53.19" height="16.00" rx="3" fill="#257de0" stroke="none" stroke-width="0"/>
+<text x="1421.2" y="665.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">9.7%</text>
+<polyline points="108.0,236.0 108.0,704.0 128.0,704.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="128.00" y="688.00" width="222.05" height="32.00" rx="5" fill="#dbf4ee" stroke="#00806a" stroke-width="1.6"/>
+<text x="141.0" y="709.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">gen_banks_0..15 mem_bank</text>
+<text x="560.0" y="709.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">fakeram45_256x32  x16</text>
+<text x="1030.0" y="709.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1135.0" y="709.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1230.0" y="709.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1320.0" y="709.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">16</text>
+<polyline points="108.0,236.0 108.0,748.0 128.0,748.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="128.00" y="732.00" width="158.60" height="32.00" rx="5" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.6"/>
+<text x="141.0" y="753.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">gen_core_mux_0..3</text>
+<text x="560.0" y="753.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">address scrambler + tcdm_shim  x4</text>
+<text x="1030.0" y="753.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">2,484</text>
+<text x="1135.0" y="753.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">136</text>
+<text x="1230.0" y="753.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1320.0" y="753.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<rect x="1360.00" y="740.00" width="9.93" height="16.00" rx="3" fill="#257de0" stroke="none" stroke-width="0"/>
+<text x="1377.9" y="753.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">1.8%</text>
+<polyline points="108.0,236.0 108.0,792.0 128.0,792.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="128.00" y="776.00" width="218.15" height="32.00" rx="5" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.6"/>
+<text x="141.0" y="797.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">i_remote_req / resp_interco</text>
+<text x="560.0" y="797.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">stream_xbar 4 x 4  x2</text>
+<text x="1030.0" y="797.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">3,408</text>
+<text x="1135.0" y="797.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">36</text>
+<text x="1230.0" y="797.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1320.0" y="797.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<rect x="1360.00" y="784.00" width="13.62" height="16.00" rx="3" fill="#257de0" stroke="none" stroke-width="0"/>
+<text x="1381.6" y="797.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">2.5%</text>
+<polyline points="108.0,236.0 108.0,836.0 128.0,836.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="128.00" y="820.00" width="193.85" height="32.00" rx="5" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.6"/>
+<text x="141.0" y="841.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">gen_tcdm_registers_0..3</text>
+<text x="560.0" y="841.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">port registers  x16</text>
+<text x="1030.0" y="841.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">3,060</text>
+<text x="1135.0" y="841.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">1,160</text>
+<text x="1230.0" y="841.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1320.0" y="841.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<rect x="1360.00" y="828.00" width="12.23" height="16.00" rx="3" fill="#257de0" stroke="none" stroke-width="0"/>
+<text x="1380.2" y="841.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">2.2%</text>
+<polyline points="108.0,236.0 108.0,880.0 128.0,880.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="128.00" y="864.00" width="129.50" height="32.00" rx="5" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.6"/>
+<text x="141.0" y="885.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">SoC / AXI path</text>
+<text x="560.0" y="885.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">demux, 2 adapters, mux, AXI cut</text>
+<text x="1030.0" y="885.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">5,655</text>
+<text x="1135.0" y="885.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">1,008</text>
+<text x="1230.0" y="885.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1320.0" y="885.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<rect x="1360.00" y="872.00" width="22.60" height="16.00" rx="3" fill="#257de0" stroke="none" stroke-width="0"/>
+<text x="1390.6" y="885.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">4.1%</text>
+<polyline points="108.0,236.0 108.0,924.0 128.0,924.0" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+<rect x="128.00" y="908.00" width="56.75" height="32.00" rx="5" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.6"/>
+<text x="141.0" y="929.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="700">glue</text>
+<text x="560.0" y="929.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="start">loose cells in the tile</text>
+<text x="1030.0" y="929.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">22</text>
+<text x="1135.0" y="929.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1230.0" y="929.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<text x="1320.0" y="929.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">-</text>
+<rect x="1360.00" y="916.00" width="0.09" height="16.00" rx="3" fill="#257de0" stroke="none" stroke-width="0"/>
+<text x="1368.1" y="929.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start">&lt;0.1%</text>
+<text x="40.0" y="980.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">Dark bars sum to 100%. Light bars are part of the dark bar above them.</text></svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="830" viewBox="0 0 1700 830" role="img" aria-label="Inside one core complex (mempool_cc)"><title>Inside one core complex (mempool_cc)</title><defs><marker id="a2370cd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2370cd"/></marker><marker id="a3d3d3d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d3d3d"/></marker><marker id="ac9571a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c9571a"/></marker></defs><rect width="1700" height="830" fill="#ffffff"/><text x="40.0" y="48.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">Inside one core complex (mempool_cc)</text>
+<text x="40.0" y="78.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#555555" text-anchor="start">The Snitch core offloads integer-processing-unit work over a registered request/response pair; the data port leaves unregistered towards route select.</text>
+<text x="40.0" y="810.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">Source: DESIGN_SOURCE/synthesized_netlist/mempool_tile_wrap.v, module mempool_cc_00001000_0 (net trace; widths are traced wire counts including handshake). Repeated 4 times per tile.</text>
+<rect x="330.00" y="130.00" width="990.00" height="590.00" rx="14" fill="#fafcff" stroke="#2370cd" stroke-width="2.2"/>
+<text x="350.0" y="160.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#2370cd" text-anchor="start" font-weight="700">mempool_cc  -  about 13,760 standard cells, 1,512 flip-flops each</text>
+<rect x="380.00" y="205.00" width="400.00" height="420.00" rx="10" fill="#e4eefc" stroke="#2370cd" stroke-width="1.6" fill-opacity="0.35"/>
+<text x="394.0" y="229.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#2370cd" text-anchor="start" font-weight="700">i_snitch  (11.3k cells)</text>
+<rect x="410.00" y="255.00" width="340.00" height="78.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="580.0" y="290.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Fetch + decode + ALU</text>
+<text x="580.0" y="309.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">RV32 integer core</text>
+<rect x="410.00" y="375.00" width="340.00" height="90.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="580.0" y="406.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Register file</text>
+<text x="580.0" y="425.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">2 read / 2 write ports</text>
+<text x="580.0" y="444.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">992 flip-flops = 31 x 32 bit (x0 is zero)</text>
+<rect x="410.00" y="507.00" width="340.00" height="90.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="580.0" y="538.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Load/store unit</text>
+<text x="580.0" y="557.3" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">up to 8 outstanding loads</text>
+<text x="580.0" y="576.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">responses matched by meta_id[2:0]</text>
+<path d="M580.0 333.0 L580.0 375.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<path d="M580.0 465.0 L580.0 507.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)" marker-start="url(#a3d3d3d)"/>
+<rect x="860.00" y="235.00" width="150.00" height="66.00" rx="6" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.8"/>
+<text x="935.0" y="263.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">spill reg</text>
+<text x="935.0" y="282.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">offload request</text>
+<rect x="860.00" y="355.00" width="150.00" height="66.00" rx="6" fill="#fff3d1" stroke="#9a6b00" stroke-width="1.8"/>
+<text x="935.0" y="383.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">spill reg</text>
+<text x="935.0" y="402.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">offload result</text>
+<rect x="1100.00" y="250.00" width="190.00" height="160.00" rx="6" fill="#e4eefc" stroke="#2370cd" stroke-width="1.8"/>
+<text x="1195.0" y="306.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">i_snitch_ipu</text>
+<text x="1195.0" y="325.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">integer processing unit</text>
+<text x="1195.0" y="345.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">1.6k cells</text>
+<text x="1195.0" y="364.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">116 flip-flops</text>
+<path d="M780.0 268.0 L860.0 268.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="820.0" y="258.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">87 b</text>
+<path d="M1010.0 268.0 L1100.0 268.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="1055.0" y="258.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">87 b</text>
+<path d="M1100.0 388.0 L1010.0 388.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="1055.0" y="378.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">38 b</text>
+<path d="M860.0 388.0 L780.0 388.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="820.0" y="378.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">38 b</text>
+<rect x="860.00" y="500.00" width="190.00" height="48.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="955.0" y="529.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">request: pass-through</text>
+<rect x="860.00" y="570.00" width="190.00" height="48.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="955.0" y="599.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">response: pass-through</text>
+<path d="M780.0 524.0 L860.0 524.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)"/>
+<text x="820.0" y="514.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">75 b</text>
+<path d="M860.0 594.0 L780.0 594.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)"/>
+<text x="820.0" y="584.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">36 b</text>
+<path d="M1050.0 524.0 L1400.0 524.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)"/>
+<text x="1185.0" y="514.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">75-bit data request</text>
+<path d="M1400.0 594.0 L1050.0 594.0" fill="none" stroke="#2370cd" stroke-width="2" marker-end="url(#a2370cd)"/>
+<text x="1185.0" y="584.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">36-bit data response</text>
+<rect x="1400.00" y="495.00" width="250.00" height="125.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
+<text x="1525.0" y="533.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Address scrambler</text>
+<text x="1525.0" y="553.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">+ TCDM shim</text>
+<text x="1525.0" y="572.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">local bank, remote tile or SoC</text>
+<text x="1525.0" y="591.8" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">(figure 05)</text>
+<rect x="40.00" y="250.00" width="200.00" height="90.00" rx="6" fill="#fdeade" stroke="#c9571a" stroke-width="1.8"/>
+<text x="140.0" y="290.7" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">L0 + L1 I-cache</text>
+<text x="140.0" y="309.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#333333" text-anchor="middle">(figure 04)</text>
+<path d="M380.0 275.0 L240.0 275.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<path d="M240.0 315.0 L380.0 315.0" fill="none" stroke="#c9571a" stroke-width="2" marker-end="url(#ac9571a)"/>
+<text x="290.0" y="264.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">fetch PC</text>
+<text x="290.0" y="338.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">32-bit instr.</text>
+<rect x="40.00" y="440.00" width="200.00" height="70.00" rx="6" fill="#eeeeee" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="140.0" y="471.1" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="700">wake_up_i, tile_id_i</text>
+<text x="140.0" y="488.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">hart ID from tile ID</text>
+<path d="M240.0 475.0 L380.0 475.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="380.0" y="665.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">Pass-through: the spill registers on the data port synthesised to zero flip-flops, so nothing</text>
+<text x="380.0" y="690.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">in this block registers the path from load/store unit to crossbar to SRAM.</text></svg>

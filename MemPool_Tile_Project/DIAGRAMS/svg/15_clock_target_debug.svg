@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="840" viewBox="0 0 1700 840" role="img" aria-label="Why the clock moved from 4.0 ns to 6.8 ns"><title>Why the clock moved from 4.0 ns to 6.8 ns</title><defs><marker id="a17802a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#17802a"/></marker><marker id="a3d3d3d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d3d3d"/></marker><marker id="ac22f30" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c22f30"/></marker></defs><rect width="1700" height="840" fill="#ffffff"/><text x="40.0" y="48.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">Why the clock moved from 4.0 ns to 6.8 ns</text>
+<text x="40.0" y="78.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#555555" text-anchor="start">At 4.0 ns the resizer alternated between two states and never finished; at the original 6.8 ns target it had nothing to repair.</text>
+<text x="40.0" y="820.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">Source: HIT_AND_TRIALS_DEBUG_LOG.md entry 11; reports/stage2_floorplan/2_1_floorplan.log and .json.</text>
+<rect x="40.00" y="120.00" width="1010.00" height="600.00" rx="10" fill="#fde4e4" stroke="#c22f30" stroke-width="1.6" fill-opacity="0.25"/>
+<text x="54.0" y="152.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" fill="#c22f30" text-anchor="start" font-weight="700">Trial 1 - 4.0 ns (250 MHz)</text>
+<rect x="80.00" y="180.00" width="270.00" height="100.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="215.0" y="214.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">2_1_floorplan starts</text>
+<text x="215.0" y="234.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">5,186 violating endpoints</text>
+<text x="215.0" y="255.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">WNS -0.333 ns</text>
+<rect x="440.00" y="180.00" width="270.00" height="100.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="575.0" y="225.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">repair_timing</text>
+<text x="575.0" y="245.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">sizes up gates, swaps pins</text>
+<path d="M350.0 230.0 L440.0 230.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<rect x="150.00" y="400.00" width="330.00" height="110.00" rx="6" fill="#fff1d6" stroke="#a66a00" stroke-width="1.8"/>
+<text x="315.0" y="440.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" fill="#191919" text-anchor="middle" font-weight="700">764 gates resized</text>
+<text x="315.0" y="460.6" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">WNS -0.193 ns</text>
+<text x="315.0" y="481.6" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">best state it can reach</text>
+<rect x="660.00" y="400.00" width="330.00" height="110.00" rx="6" fill="#fde4e4" stroke="#c22f30" stroke-width="1.8"/>
+<text x="825.0" y="440.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" fill="#191919" text-anchor="middle" font-weight="700">812 gates resized</text>
+<text x="825.0" y="460.6" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">WNS -0.201 ns</text>
+<text x="825.0" y="481.6" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">worse than before</text>
+<path d="M575.0 280.0 L575.0 340.0 L315.0 340.0 L315.0 400.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<path d="M480.0 430.0 L660.0 430.0" fill="none" stroke="#c22f30" stroke-width="2" marker-end="url(#ac22f30)"/>
+<text x="570.0" y="420.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">50 more steps</text>
+<path d="M660.0 480.0 L480.0 480.0" fill="none" stroke="#c22f30" stroke-width="2" marker-end="url(#ac22f30)"/>
+<text x="570.0" y="503.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">roll back</text>
+<text x="80.0" y="580.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start">Passed 1,300 to 2,000+ iterations; each lap only added a pin swap (51, 52, 53 ...).</text>
+<text x="80.0" y="604.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start">Worst path ended at i_snitch.pc_q_reg_18_/D.</text>
+<text x="80.0" y="628.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start">Delay floor = 4.000 + 0.193 = 4.193 ns, so a 4.0 ns clock could not be met.</text>
+<text x="80.0" y="652.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start">Stopped by hand (Ctrl+C).</text>
+<rect x="1110.00" y="120.00" width="550.00" height="600.00" rx="10" fill="#e2f5e5" stroke="#17802a" stroke-width="1.6" fill-opacity="0.35"/>
+<text x="1124.0" y="152.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" fill="#17802a" text-anchor="start" font-weight="700">Trial 2 - 6.8 ns (147 MHz)</text>
+<rect x="1150.00" y="180.00" width="470.00" height="100.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="1385.0" y="214.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Period relaxed in every SDC and config</text>
+<text x="1385.0" y="234.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">6.8 ns is the original MemPool target</text>
+<text x="1385.0" y="255.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">Stage 1 outputs kept, no re-synthesis</text>
+<path d="M1385.0 280.0 L1385.0 340.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<rect x="1150.00" y="340.00" width="470.00" height="100.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
+<text x="1385.0" y="385.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">repair_timing, 2.40 s</text>
+<text x="1385.0" y="405.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">&quot;No setup violations found&quot;</text>
+<path d="M1385.0 440.0 L1385.0 500.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<rect x="1150.00" y="500.00" width="470.00" height="180.00" rx="6" fill="#e2f5e5" stroke="#17802a" stroke-width="1.8"/>
+<text x="1385.0" y="554.2" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" fill="#191919" text-anchor="middle" font-weight="700">2_1_floorplan.odb written</text>
+<text x="1385.0" y="574.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">setup WNS 0.000 ns, TNS 0.000 ns</text>
+<text x="1385.0" y="595.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">hold WNS -0.035 ns (expected before CTS)</text>
+<text x="1385.0" y="616.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">40.85 s, 715 MB, 0 errors</text>
+<text x="1385.0" y="637.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">138,278 instances, 10.04% utilisation</text>
+<path d="M1050.0 300.0 L1110.0 300.0" fill="none" stroke="#17802a" stroke-width="3" marker-end="url(#a17802a)"/>
+<text x="40.0" y="752.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">Open point: the floorplan report also lists Fmax 320 MHz (3.12 ns), which disagrees with the 4.193 ns floor seen in trial 1.</text>
+<text x="40.0" y="774.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="start">Do not quote 320 MHz as achievable until the two sets of paths are compared.</text></svg>
