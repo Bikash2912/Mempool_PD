@@ -64,6 +64,18 @@ Now Step **3.2 (`place_pins`)** freezes the **1,272 top-level module ports** (`t
 
 ---
 
-## 5. Actual Run Results
+## 5. Actual Verified Run Results (`2026-11-29 04:56 IST`)
 
-*Run pending — execute `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_2_place_iop.odb` and paste the log output here to populate!*
+| Metric | Measured Value | Notes |
+| :--- | :---: | :--- |
+| **Total Runtime / Peak RAM** | **`4.85 s`** (`4 s` logged) / **`384 MB`** | `394,004 KB` peak, `99%` CPU, **0 errors** |
+| **Pin Layer / Active Edge** | **`metal5`** / `left:50-950` (`900 µm`) | Top/Right/Bottom + `50 µm` corners excluded |
+| **Pin-to-Pin Default Distance** | `2 tracks` (`0.56 µm`) | `0.28 µm` M5 pitch $\times 2$ |
+| **Available Legal Slots (`PPL-0001`)** | **`1,607`** | Matches `900 / 0.56 = 1,607` (`79.2%` slot usage) |
+| **Total I/O Pins (`PPL-0002`)** | **`1,272`** | `1,228` w/ sink (`PPL-0003`) + `44` w/o sink (`PPL-0004`) |
+| **Slots per Section (`PPL-0005`)** | `200` | `place_pins` partitioned wall into sections cleanly |
+| **I/O Nets HPWL (`PPL-0012`)** | **`820,308.50 µm`** (`0.82 m`) | Wirelength from left-wall pins to `3_1` cell clusters |
+| **Reported Design Area** | `395,494 µm²` (**`41%` util**) | Unchanged; pins sit on die boundary |
+| **Output DB SHA1** | `b7b36c153b9ecb3e672b` | `3_2_place_iop.odb` + `3_2_place_iop.tcl` |
+
+![Step 3.2 I/O Pin Placement Left Wall 1000x1000](images/step3_2_io_placement_1000x1000.jpg)

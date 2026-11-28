@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-11-29 04:53 IST`
+> **Last Updated:** `2026-11-29 05:16 IST`
 
 ---
 
@@ -40,6 +40,7 @@
 7. `2026-11-29 04:05 IST` — [Stage 3 Placement Sequence (`3_1` $\rightarrow$ `3_5`) & Why Global Placement Runs Twice](#concept-7-stage-3-placement-sequence-3_1--3_5--why-global-placement-runs-twice)
 8. `2026-11-29 04:09 IST` — [Chapter 3.1: Initial Global Placement (`global_place_skip_io.tcl`)](reports/stage3_placement/CHAPTER_3_1_GLOBAL_PLACE_SKIP_IO.md)
 9. `2026-11-29 04:45 IST` — [Chapter 3.2: I/O Pin Placement (`io_placement.tcl`)](reports/stage3_placement/CHAPTER_3_2_IO_PLACEMENT.md)
+10. `2026-11-29 05:00 IST` — [Chapter 3.3: I/O-Aware Global Placement (`global_place.tcl`)](reports/stage3_placement/CHAPTER_3_3_GLOBAL_PLACE.md)
 
 ---
 
@@ -83,6 +84,10 @@
 | **Q34** | `2026-11-29 04:38 IST` | What should we inspect in the Step `3.1` (`3_1_place_gp_skip_io.odb`) GUI before running Step `3.2`? | Stage 3.1 — Visual Audit & Next Check | [Go to Q34](#q34-what-to-check-in-the-step-31-gui-before-moving-to-step-32) |
 | **Q35** | `2026-11-29 04:45 IST` | Why did toggling `Timing Path` in the GUI throw `exception occurred during rendering: STA-2141`? | GUI / OpenSTA Debugging | [Go to Q35](#q35-why-toggling-timing-path-in-gui-throws-sta-2141-after-read_db) |
 | **Q36** | `2026-11-29 04:49 IST` | Why did Step `3.2` fail with `[ERROR PPL-0024]` (`1272` pins vs `893` positions, `712.32 µm`)? | Stage 3.2 — I/O Track Spacing Math | [Go to Q36](#q36-decoding-ppl-0024--why-500-m-only-held-893-pin-slots-instead-of-1785) |
+| **Q37** | `2026-11-29 04:56 IST` | What do `PPL-0001..0012` (`1607` slots, `1228 w/sink`, `44 w/o sink`, `820308.50 um` HPWL) mean in Step `3.2`? | Stage 3.2 — Pin Placer Metrics | [Go to Q37](#q37-decoding-ppl-00010012-from-step-32-io-pin-placement) |
+| **Q38** | `2026-11-29 05:05 IST` | What does Step `3.3` (`global_place.tcl`) actually do differently from Step `3.1`? | Stage 3.3 — Timing/I/O-Aware GP | [Go to Q38](#q38-what-does-step-33-global_placetcl-actually-do) |
+| **Q39** | `2026-11-29 05:05 IST` | Why does Step `3.3` pause at `Iter 292` to print `RSZ` resizing/buffer tables (`Timing-driven iteration 1/2`), and is placement still running? | Stage 3.3 — Timing-Driven RePlAce | [Go to Q39](#q39-why-step-33-pauses-for-rsz-buffer-tables-at-iter-292--is-placement-still-running) |
+| **Q40** | `2026-11-29 05:16 IST` | What do Step `3.3`'s `Routability iteration 1..11`, `GRT-0281` (`12368` clk_i pins), `Timing-driven 2/2` (`-7e-11` slack), and `1.75 GB` RAM mean? | Stage 3.3 — Full Run Analysis | [Go to Q40](#q40-decoding-step-33-full-run--routability-loop-11571--10676-grt-0281--70-ps-slack) |
 
 ---
 
@@ -944,5 +949,59 @@ From the full-die screenshot (`step3_1_global_place_skip_io_1000x1000.jpg`):
   * **Chose Option 1 (`-exclude left:0-50 -exclude left:950-1000`):** Gives **`900 µm`** of active left wall = $900 / 0.56 \approx \mathbf{1,607\ \text{legal 2-track positions}}$ for `1,272` pins (**`79.2%` occupancy**, **335 spare slots**), preserves `50 µm` corner safety margins, and fits our full `94.43 µm` left gutter cleanly.
   * **Rejected Option 2 (Opening top/bottom/right edges):** `mempool_tile` is a **hierarchical tiled block** meant to be abutted edge-to-edge alongside sibling MemPool tiles inside a larger Group/Cluster! Keeping **top, right, and bottom 100% pin-free** allows multiple tiles to be stacked/tiled tightly together (sharing PDN boundaries cleanly without pin-to-pin collisions or routing detours between adjacent tiles) while routing all `1,272` tile ports cleanly out the dedicated **left** interconnect wall.
   * **Rejected Option 3 (Forcing `1-track` `0.28 µm` spacing):** Packing pins on every adjacent track crowds `via4`/`via5` access and invites DRC spacing shorts along the die wall in Stage 5 routing.
+
+---
+
+### Q37: Decoding PPL-0001..0012 from Step 3.2 I/O Pin Placement
+**Timestamp:** `2026-11-29 04:56 IST`  
+**Stage:** Stage 3.2 — `3_2_place_iop.odb` Verified Metrics
+
+* **`[INFO PPL-0001] Number of available slots 1607`:** Exact match to our formula `900 µm / (2 tracks × 0.28 µm) = 1,607` legal `metal5` pin slots along `left:50-950` (`79.2%` slot occupancy, `335` spare slots).
+* **`[INFO PPL-0003] 1228 w/sink` vs `[INFO PPL-0004] 44 w/o sink`:** `1,228` I/O pins connect to internal standard-cell/macro nets (`3_1` clusters), so Hungarian/bipartite matching puts each pin right opposite its logic. The `44` `w/o sink` pins are top-level ports without internal sink fanout after synthesis (e.g., unused/constant sideband bits pruned by Yosys or unconnected ports); `place_pins` still assigns them legal boundary positions cleanly.
+* **`[INFO PPL-0005] Slots per section 200`:** `place_pins` divides the available slots into `200`-slot chunks (`~8` sections across `1,607` slots) for fast Hungarian/bipartite optimization.
+* **`[INFO PPL-0012] I/O nets HPWL: 820308.50 um` (`0.82 m`):** Total Manhattan bounding-box wirelength from the left-wall pins to their connected `3_1` cell clusters (`~668 µm` average HPWL per connected I/O net on our `1000×1000 µm` die).
+
+---
+
+### Q38: What does Step 3.3 (global_place.tcl) actually do
+**Timestamp:** `2026-11-29 05:05 IST`  
+**Stage:** Stage 3.3 — Timing-Driven & I/O-Aware Global Placement
+
+Think of Step **`3.1`** as a **"blind warm-up"** (wirelength-only, ignoring all 1,272 I/O pins and ignoring timing). Now that Step **`3.2`** locked all **1,272 pins** along `left:50-950`, Step **`3.3`** does **4 main jobs**:
+
+1. **Refresh Buffers & Protect Chip Pins (`remove_buffers` + `buffer_ports`):** Strips old blind Yosys buffers *(if timing-driven is active)* and places dedicated **I/O port buffers** right inside the left wall so external nets don't fight internal fanout loads.
+2. **Re-Place Cells WITH the 1,272 Fixed Left Pins (`global_placement`):** Unlike `3.1` (`-skip_io`), the 1,272 pins at `X = 0.07 µm` now physically pull their connected AXI/TCDM logic closer to the left wall while SRAMs pull memory banks inward.
+3. **Timing-Driven + Routability-Driven Optimization (`-timing_driven`, `-routability_driven`):** Runs incremental `OpenSTA` timing checks mid-placement (pulling critical `6.8 ns` paths closer via slack-based net weighting) and softly inflates cells in any trial-routed congested channels so wires stay routable.
+4. **First Wire-Aware Timing & Power Scoreboard (`estimate_parasitics -placement` + `report_metrics`):** Estimates Steiner-tree wire `R`/`C` between placed `(X, Y)` cells and prints our **first real physical WNS, TNS, slew, area, and power report** before Step `3.4` (`resize`) fixes remaining violations and Step `3.5` (`detail_place`) snaps cells cleanly onto rows.
+
+---
+
+### Q39: Why Step 3.3 pauses for RSZ buffer tables at Iter 292 & is placement still running
+**Timestamp:** `2026-11-29 05:05 IST`  
+**Stage:** Stage 3.3 — Live Timing-Driven `RePlAce` (`GPL-0100` / `RSZ`)
+
+* **Yes — placement IS actively running! Do NOT `Ctrl+C`.**
+* **What just happened between `Iter 292` and `final (+1.1% area)`:**
+  1. **Pre-GP Prep (`RSZ-0026..0028`):** Stripped `9,376` old Yosys buffers and inserted `1,149` `BUF_X1` port buffers (`525` input + `624` output) behind the left-wall pins (`130,031` movable cells at `0.4500` target density).
+  2. **Nesterov Phase (`Iter 0` $\rightarrow$ `292`):** Spread cells cleanly down to `Overflow = 0.632`.
+  3. **`[INFO GPL-0100] Timing-driven iteration 1/2, virtual: false` (`Iter 292`):** Because `-timing_driven` is enabled, `RePlAce` temporarily pauses cell movement at `overflow 0.632` and calls **`Resizer` (`RSZ`)** + **`OpenSTA`** inside the placer!
+     * **Pass 1 (`Resized 379`, `Inserted 4,828 buffers`, `+1.2%` area):** Fixed `600` slew, `1,615` fanout, `423` cap violations, and `14` long wires.
+     * **Pass 2 (`Removed 4,828`, `Inserted 9,125 buffers`, `+1.1%` area):** Re-buffered setup/repair paths across `133,907 -> 0 pins remaining`. Because `virtual: false` (`-keep_resize_below_overflow`), these real gate resizes/buffers are kept in the netlist!
+  4. **What runs next before completion:** OpenSTA finishes updating net timing weights (`slack`-based springs) $\rightarrow$ `RePlAce` resumes Nesterov iterations (`293+`) $\rightarrow$ runs **`Timing-driven iteration 2/2`** + **`-routability_driven`** check $\rightarrow$ finishes `< 0.10` overflow $\rightarrow$ prints `report_metrics` and writes `3_3_place_gp.odb`.
+
+---
+
+### Q40: Decoding Step 3.3 full run — routability loop (1.1571 -> 1.0676), GRT-0281 & -70 ps slack
+**Timestamp:** `2026-11-29 05:16 IST`  
+**Stage:** Stage 3.3 — `3_3_place_gp.odb` Complete Run Signoff
+
+* **Routability Loop (`11` trial FastRoute loops, `Iter 303` $\rightarrow$ `1240`):**
+  * `RePlAce` saved a checkpoint at `Iter 303` (`GPL-0038`) and repeatedly ran trial global routing (`FastRoute`) + soft cell inflation in congested tiles, cutting overflowed tiles from **`2,876` (`2.35%`) down to `2,225` (`1.82%`)** (`1.1571` $\rightarrow$ `1.1072` minimum at Iter 8; total overflow `215.44 -> 128.83`). After `Iter 9..11` showed 3 consecutive non-improvements, `RePlAce` reverted cleanly to the `Iter 8` minimum snapshot (`GPL-0055..0057`), ending with final weighted congestion **`1.0676` (`GPL-1005`)** and top-5% tile congestion already `< 1.0` (`0.9905`).
+* **`[WARNING GRT-0281] Net clk_i has a large fanout of 12368 terminals.`:**
+  * **100% expected before Stage 4 CTS!** Right now all `12,368` flip-flop/SRAM clock pins share one single unbuffered `clk_i` net until **Stage 4 (`TritonCTS`)** builds the balanced clock tree.
+* **Timing-Driven `2/2` (`Iter 1368`) & `-7e-11` (`-70 ps`) Slack:**
+  * Violations plummeted vs `1/2`: Slew **`600 -> 7`**, Fanout **`1,615 -> 1`**, and Pass `2/2` actually **deleted `1,034` redundant buffers** (`-1,821.30 µm²` / `-0.76%` area saved!). Worst slack held at **`-7e-11 s` (`-70 ps`)** against `6.80 ns` — tiny (~`1%`), ready for Step `3.4` (`resize`) to close `>= 0`.
+* **Why `1,751 MB` RAM & `10:22.90` Runtime vs `3_1`'s `640 MB` / `2:01`:**
+  * Running `11` trial `FastRoute` global-routing grids + `2` full `OpenSTA`/`Resizer` optimization loops across `135k` nets took `567 s` (`275%` multi-core CPU, well inside our `13.1 GiB` VM RAM + swap). Real silicon area only grew `+379 µm²` (`395,494 -> 395,873 µm²`, **`41%` util**).
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->

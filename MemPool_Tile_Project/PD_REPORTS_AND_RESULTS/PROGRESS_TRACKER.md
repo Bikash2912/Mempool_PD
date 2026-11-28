@@ -6,6 +6,7 @@
 **GitHub Repo**: `https://github.com/Bikash2912/Mempool_PD`  
 **Debug Journal**: See [HIT_AND_TRIALS_DEBUG_LOG.md](HIT_AND_TRIALS_DEBUG_LOG.md) for the timestamped log of all errors, root causes, and fixes.  
 **Learnings & Q&A Index**: See [LEARNINGS.md](LEARNINGS.md) for the EDA Tool Stack Glossary, trade-off notes, and timestamped Q&A index.  
+**Master Metrics Ledger**: See [METRICS_LEDGER.md](METRICS_LEDGER.md) for every exact numerical measurement across all stages in one table.  
 
 ---
 
@@ -92,9 +93,19 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
   - Final Convergence: `Overflow = 0.0993` (`< 0.10`), `HPWL = 2,818,713 µm` (`2.82 m`), `Movable = 138,258`
   - ![Step 3.1 Global Placement Skip I/O 1000x1000](reports/stage3_placement/images/step3_1_global_place_skip_io_1000x1000.jpg)
   - ![Step 3.1 Placement Density Heatmap 1000x1000](reports/stage3_placement/images/step3_1_density_heatmap_1000x1000.jpg)
-- [ ] **Step 3.2: I/O Pin Placement (`3_2_place_iop.odb`)** — *Up Next* ([Chapter 3.2 Guide](reports/stage3_placement/CHAPTER_3_2_IO_PLACEMENT.md))
-- [ ] **Step 3.3: Global Placement w/ I/O (`3_3_place_gp.odb`)** — *Pending*
-- [ ] **Step 3.4: Timing Repair & Resizing (`3_4_place_resized.odb`)** — *Pending*
+- [x] **Step 3.2: I/O Pin Placement (`3_2_place_iop.odb`) — COMPLETE ✅** ([Chapter 3.2 Guide](reports/stage3_placement/CHAPTER_3_2_IO_PLACEMENT.md))
+  - Command: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_2_place_iop.odb`
+  - Runtime: **4.85 s** | Peak RAM: **384 MB** | Errors: **0** | Left window updated to `left:50-950` (`900 µm`) after `PPL-0024`
+  - Slots (`PPL-0001`): **`1,607`** (`metal5`, `2-track` `0.56 µm` spacing) for **`1,272`** pins (`1,228` w/ sink + `44` w/o sink)
+  - I/O Nets HPWL (`PPL-0012`): **`820,308.50 µm`** (`0.82 m`) | Output SHA1: `b7b36c153b9ecb3e672b`
+  - ![Step 3.2 I/O Placement 1000x1000](reports/stage3_placement/images/step3_2_io_placement_1000x1000.jpg)
+- [x] **Step 3.3: Global Placement w/ I/O (`3_3_place_gp.odb`) — COMPLETE ✅** ([Chapter 3.3 Guide](reports/stage3_placement/CHAPTER_3_3_GLOBAL_PLACE.md))
+  - Command: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_3_place_gp.odb`
+  - Runtime: **622 s (`10:22.90`)** (`RePlAce 567 s`, `estimate_parasitics 5 s`) | Peak RAM: **1,751 MB** | Errors: **0** | SHA1: `2bf273385ce73abf343b`
+  - Pre-GP Port Buffers: Removed `9,376` Yosys buffers; inserted **`1,149` `BUF_X1`** (`525` in + `624` out)
+  - Convergence & Routability: **`1,412` iterations** (`1,020` routability iters; weighted congestion `1.1571` $\rightarrow$ **`1.0676`**), `Overflow = 0.0995`, `HPWL = 3,213,394 µm` (`3.21 m`)
+  - Timing & Area: `GPL-0106` worst slack **`-0.070 ns`** (`-7e-11` on `6.8 ns` clock); Design Area **`395,873 µm²`** (`41%` util, `+379 µm²` vs `3_2`)
+- [ ] **Step 3.4: Timing Repair & Resizing (`3_4_place_resized.odb`)** — *Up Next*
 - [ ] **Step 3.5: Detailed Placement / Legalization (`3_5_place_dp.odb`)** — *Pending*
 
 ### ⏳ Upcoming Stages

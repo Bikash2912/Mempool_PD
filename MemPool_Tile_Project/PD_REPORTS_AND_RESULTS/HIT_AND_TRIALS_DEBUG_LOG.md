@@ -142,6 +142,23 @@ A chronological engineering log of every environment issue, tool error, config d
 * **Root Cause**: `PLACE_PINS_ARGS` left only a `500 µm` active window (`left:300-800`), which holds `1,785` raw `metal5` tracks (`0.28 µm` pitch), **but** OpenROAD `place_pins` defaults to **`2 tracks` minimum pin-to-pin spacing** (`0.56 µm` center-to-center) for DRC-safe via access $\rightarrow$ yielding only `500 / 0.56 = 893` available slots. Fitting `1,272` pins at `0.56 µm` spacing requires at least `1,272 × 0.56 = 712.32 µm` of active boundary.
 * **Status**: **Resolved via Option 1 (`left:0-50 -exclude left:950-1000`)** $\rightarrow$ `900 µm` active left window gives `1,607` legal `2-track` positions (`79.2%` occupancy). Rejected Option 2 (opening 2nd edge) because `mempool_tile` must abut cleanly with sibling tiles along top/right/bottom edges in top-level Group integration.
 
+### 19. `2026-11-29 04:56 IST` | Step 3.2 I/O Pin Placement Verified (`3_2_place_iop.odb`)
+* **Command**: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_2_place_iop.odb`
+* **Result**: Completed cleanly in **4.85 s** (Peak RAM: **`384 MB`**, **0 errors**, SHA1: `b7b36c153b9ecb3e672b`).
+* **Metrics (`PPL-0001..0012`)**:
+  * Available Slots: **`1,607`** (`metal5`, `2-track` `0.56 µm` min spacing, `200` slots/section) — exact match to `900 / 0.56` prediction!
+  * I/O Pins Placed: **`1,272`** (`1,228` w/ sink + `44` w/o sink)
+  * I/O Nets HPWL: **`820,308.50 µm`** (`0.82 m`) | Design Area: `395,494 µm²` (`41%` util)
+
+### 20. `2026-11-29 05:15 IST` | Step 3.3 I/O-Aware & Timing/Routability GP Verified (`3_3_place_gp.odb`)
+* **Command**: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_3_place_gp.odb`
+* **Result**: Completed in **10:22.90 (`622 s`)** (`RePlAce 567 s`, `estimate_parasitics 5 s`, Peak RAM **`1,751 MB`**, **0 errors**, SHA1 `2bf273385ce73abf343b`).
+* **Highlights**:
+  * **Boundary Prep**: Stripped `9,376` Yosys buffers; inserted `525` input + `624` output = **`1,149` `BUF_X1` port buffers**.
+  * **Timing-Driven (`1/2` & `2/2`)**: Slew `600 -> 7`, Fanout `1,615 -> 1`, Cap `423 -> 412`; pass `2/2` pruned `1,034` redundant cells (`-1,821.3 µm²` / `-0.76%`); `GPL-0106` worst slack **`-0.070 ns`** (`-7e-11 s` on `6.8 ns` clock).
+  * **Routability Loop (`11` iters / `1,020` GP iters)**: Weighted congestion dropped `1.1571` (`2,876` overflow tiles, `2.35%`) $\rightarrow$ reverted to minimum snapshot **`1.1072`** (Iter 8, `2,225` tiles, `1.82%`) $\rightarrow$ final **`1.0676` (`GPL-1005`)**; expected pre-CTS warning `[WARNING GRT-0281] Net clk_i has a large fanout of 12368 terminals.`
+  * **Final Convergence**: `1,412` iters (`Overflow 0.0995 < 0.10`), `HPWL = 3,213,394 µm` (`3.21 m`), Real Design Area **`395,873 µm²`** (`41%` util).
+
 ---
 
 *Log maintained continuously alongside [PROGRESS_TRACKER.md](PROGRESS_TRACKER.md).*

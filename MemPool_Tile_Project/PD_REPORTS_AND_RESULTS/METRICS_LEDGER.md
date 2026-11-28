@@ -1,0 +1,67 @@
+# MemPool Tile — Master Numerical Metrics Ledger (Stages 1–6)
+
+**Design:** `mempool_tile_wrap` (`nangate45`, `1000 × 1000 µm` Die, `6.8 ns` / `147 MHz` Clock)  
+**Last Updated:** `2026-11-29 05:08 IST`
+
+> This single ledger preserves **every numerical measurement** captured across all ORFS stages so nothing gets lost between logs and chapter markdowns.
+
+---
+
+## 1. Stage-by-Stage Summary Comparison Table
+
+| Step | DB / Artifact | Die / Core (`µm²`) | StdCells / Movable | Fixed / Macros | Design Area (`µm²`) | Util (`%`) | WNS (`ns`) | Runtime | Peak RAM |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1. Synth** | `1_synth.odb` | Logical netlist | `137,427` | `20` SRAMs (`187,191 µm²`) | `392,938` | — | — | `91.08s + 14.97s` | `773 MB` |
+| **2.1 FP Init** | `2_1_floorplan.odb` | `1,000,000` / `958,861.64` | `137,427` + `853` ties | `20` SRAMs | `393,380` | `41%` | **`0.000`** | `51.23 s` | `721 MB` |
+| **2.2 Macros** | `2_2_floorplan_macro.odb` | `958,861.64` core | `UNPLACED` | `20` SRAMs (`10 µm` halo) | `393,380` | `41%` | — | Manual GUI | — |
+| **2.3 Tapcell** | `2_3_floorplan_tapcell.odb` | `3,007` cut rows (`2,825,107` sites) | `UNPLACED` | `1,398` endcaps + `1,932` taps | `395,494` | `41%` | — | `4.54 s` | `293 MB` |
+| **2.4 PDN** | `2_4_floorplan_pdn.odb` | `M1`/`M4`/`M7` + `M5`/`M6` macro grids | `UNPLACED` | `PSM-0040` VDD/VSS 100% ok | `395,494` | `41%` | — | `13.89 s` (`pdn 2.08s`) | `448 MB` |
+| **3.1 GP Skip-IO** | `3_1_place_gp_skip_io.odb` | `749,364.83` free core | `138,258` movable | `7,966` fixed / `4,556` dummy | `395,494` *(virtual `226,719` std)* | `41%` *(`30.255%` std)* | — | `121 s` (`RePlAce 107s`) | `640 MB` |
+| **3.2 I/O Pins** | `3_2_place_iop.odb` | `left:50-950` (`900 µm` `M5`) | `1,272` pins / `1,607` slots | `1,228` w/sink + `44` w/o sink | `395,494` | `41%` | — | `4.85 s` | `384 MB` |
+| **3.3 GP w/ I/O** | `3_3_place_gp.odb` | `749,364.83` free core (`1,412` iters) | `130,031` start + net repairs (`236,625` GP) | `7,966` fixed / `4,556` dummy | **`395,873`** | **`41%`** | **`-0.070`** *(`GPL-0106`)* | **`622 s`** (`10:22.90`) | **`1,751 MB`** |
+
+---
+
+## 2. Detailed Stage Numerical Breakdown
+
+### Stage 1 — Synthesis (`1_synth`)
+* **Standard Cells:** `137,427` (`205,747 µm²`) | **Macros:** `20` (`187,191 µm²`)
+* **Nets:** `142,812` | **Top-Level I/O Pins:** `1,272` | **Target Clock:** `6.8 ns` (`6800 ps`, `147 MHz`)
+
+### Stage 2 — Floorplan (`2_1` $\rightarrow$ `2_4`, `1000 × 1000 µm`)
+* **Die BBox:** `(0.000, 0.000)` to `(1000.000, 1000.000) µm` (`DBU = 2000`, `1 µm = 2000` DBU)
+* **Core BBox:** `(10.070, 11.200)` to `(989.900, 989.800) µm` (`699` rows × `5,157` sites of `0.190 × 1.400 µm`)
+* **Tie Cells (`2_1`):** `847` `LOGIC0_X1` + `6` `LOGIC1_X1` = **`853` tie cells** (`repair_timing: 3.57 s`, `0.000 ns` setup WNS)
+* **SRAM Geometries (`2_2`):** `16×` `fakeram45_256x32` (`60.610 × 169.400 µm`) + `4×` `fakeram45_64x64` (`56.050 × 102.200 µm`), `10 µm` halo, `39.90 µm` pin channels, `20.14 µm` back-to-back channels, `94.43 µm` left I/O gutter
+* **Row Cutting & Well Taps (`2_3`):** `699` rows (`3,604,743` sites) $\rightarrow$ `3,007` segments (`2,825,107` sites); `1,398` endcaps + `1,932` `TAPCELL_X1` (`+2,114 µm²` $\rightarrow$ `395,494 µm²`)
+* **PDN Mesh (`2_4`):** `metal1` (`0.17 µm` followpins), `metal4` (`0.48 µm`, pitch `56.0`, offset `2`), `metal7` (`1.40 µm`, pitch `30.0`, offset `2`), `CORE_macro_grid_1` `metal5`/`metal6` (`0.93 µm`, pitch `10.0`, offset `2`); routing bounds `metal2..metal10` (`M2-M3` adjust `0.5`, `M4-M10` adjust `0.25`)
+
+### Stage 3.1 — Global Placement Skip I/O (`3_1_place_gp_skip_io.odb`)
+* **Density Settings:** Target **`0.4580`** (`LB 0.3100 + ADDON 0.20`, `-pad_left 0 -pad_right 0`)
+* **Areas (`µm²`):** Core `958,861.638` | Fixed `209,496.812` | Free `749,364.826` | Real Movable `206,189.368` + Pin-Density Adjust `20,529.633` = **`226,719.001`** (`+0.00%`)
+* **Counts:** `150,780` instances (`138,258` movable, `7,966` fixed, `4,556` dummy) | `143,643` nets | `453,878` pins
+* **Nesterov Convergence:** `512 × 512` (`262,144`) bins (`1.914 × 1.911 µm`, ideal bin `3.580 µm²`) | **`522` iterations** | Iter 0 HPWL `1.582e6 µm` $\rightarrow$ Iter 10 `1.358e6 µm` (`-14.15%`) $\rightarrow$ Iter 390 `2.924e6 µm` (`Overflow 0.4240`) $\rightarrow$ **Final `Overflow 0.0993`**, **Final HPWL `2,818,713 µm` (`2.82 m`)**
+* **GPL-1004..1009 Feasibility Guide:** Min feasible density `0.3100`; suggested `0.3362` (90% free), `0.3782` (80%), `0.6051` (50%)
+
+### Stage 3.2 — I/O Pin Placement (`3_2_place_iop.odb`)
+* **Window & Track Grid:** `left:50-950` (`900 µm` active) on `metal5` (`0.28 µm` track pitch, `2-track` = `0.56 µm` default spacing, `200` slots/section)
+* **Slot Accounting:** `1,607` available slots | `1,272` pins placed (`1,228` w/ sink + `44` w/o sink) | `79.2%` slot occupancy (`335` spare slots)
+* **Wirelength & Output:** **`I/O nets HPWL = 820,308.50 µm`** (`0.82 m`) | SHA1 `b7b36c153b9ecb3e672b`
+
+### Stage 3.3 — Global Placement w/ I/O (`3_3_place_gp.odb`)
+* **Pre-GP Port Buffering & Init:**
+  * `RSZ-0026`: Removed `9,376` old buffers | `RSZ-0027/28`: Inserted `525` input + `624` output `BUF_X1` port buffers (`1,149` total)
+  * Target density trajectory: **`0.4500`** (`LB 0.3000 + ADDON 0.20`, `pad=0`) $\rightarrow$ `0.4617` $\rightarrow$ **`0.4622`** | Flags: `-routability_driven -timing_driven -force_center_initial_place -min_phi_coef 0.95 -max_phi_coef 1.05`
+  * Init Counts: `142,553` instances (`130,031` movable, `7,966` fixed, `4,556` dummy) | `135,416` nets | `438,696` pins
+  * Init Areas (`µm²`): Real Movable `199,334.814` + Pin Adjust `20,662.682` = `219,997.496` | Fixed `209,496.812` | Init StdCell Util `29.358%`
+  * `InitialPlace` CG (`20` iters): HPWL `8,184,572,741` $\rightarrow$ `4,253,003,011` DBU | Grid: `256 × 256` (`65,536` bins, `3.827 × 3.823 µm`, ideal bin `3.760 µm²`, avg inst `1.692 µm²`)
+* **Timing-Driven `1/2` (`Iter 292`, `overflow 0.632`, `HPWL 5,918,817,444` DBU):**
+  * Found `600` slew, `1,615` fanout, `423` cap, `14` long-wire violations; resized `379` cells, inserted `4,828` buffers (`+1.2%`), then Pass 2 removed `4,828` & inserted `9,125` buffers (`+1.1%`); area delta `+8,760.468 µm²` (`+3.98%`), `+9,125` gcells (`+7.02%`), worst slack **`-7e-11 s` (`-0.070 ns`)**
+* **Routability Loop (`11` trial FastRoute iters, `1,020` GP iters):**
+  * Weighted congestion: `1.1571` (`2,876` tiles = `2.35%`, overflow `215.44`) $\rightarrow$ minimum at **Iter 8: `1.1072`** (`2,225` tiles = `1.82%`, overflow `128.83`) $\rightarrow$ reverted cleanly after 3 non-improvements $\rightarrow$ **Final weighted congestion `1.0676` (`GPL-1005`)**, top-5% `< 1.0` (`0.9905`); `[WARNING GRT-0281] clk_i 12368 terminals` (normal pre-CTS)
+* **Timing-Driven `2/2` (`Iter 1368`, `overflow 0.193`, `HPWL 6,446,386,108` DBU):**
+  * Violations reduced to **`7` slew, `1` fanout, `412` cap, `66` long wires**; resized `2`, inserted `440` buffers in `441` nets, then Pass 2 removed `9,565` & inserted `8,091` buffers (`-1,034` gcells / `-0.74%`, **`-1,821.30 µm²` / `-0.76%` area saved!**); worst slack held **`-7e-11 s` (`-0.070 ns`)**
+* **Final Convergence & Area (`GPL-1001..1014`):**
+  * Converged at **`Iter 1412`** (`Overflow = 0.0995 < 0.10`), **Final HPWL = `3,213,394 µm` (`3.21 m`)**
+  * GP Area Summary: Original `219,997.50` + Routability Inflation `9,688.57` (`+4.40%`) + Timing Delta `6,939.17` (`+3.15%`) = **`236,625.23 µm²`** (`+7.56%`); Min feasible density `0.3000`; suggested `0.3509` (90% free), `0.3947` (80%), `0.6315` (50%)
+  * **Real Design Area (`report_design_area`):** **`395,873 µm²` (`41%` util)** | **SHA1:** `2bf273385ce73abf343b` | **`622 s` (`10:22.90`, `RePlAce 567 s`, `estimate_parasitics 5 s`)**, **`1,751 MB` RAM**, **0 errors**
