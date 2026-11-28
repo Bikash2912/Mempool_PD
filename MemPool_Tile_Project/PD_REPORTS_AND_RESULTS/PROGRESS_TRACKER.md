@@ -48,7 +48,7 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
 
 ---
 
-### 🔄 Stage 2: Manual Floorplanning & Macro Placement (`IN PROGRESS`)
+### ✅ Stage 2: Manual Floorplanning & Macro Placement (`COMPLETE — 1000 × 1000 µm, 41% Utilization`)
 
 - [x] **Step 2.1: Die, Core, Tracks & Pre-Place Timing Check (`2_1_floorplan.odb`) — COMPLETE ✅ (Updated to `1000 × 1000 µm`)**
   - Command: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/2_1_floorplan.odb`
@@ -74,8 +74,13 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
   - ![Step 2.3 Tapcells & Endcaps Near Macro](reports/stage2_floorplan/images/step2_3_tapcell_macro_edge.png)
   - ![Step 2.3 Single Tapcell Close-Up](reports/stage2_floorplan/images/step2_3_tapcell_zoom.png)
 
-- [ ] **Step 2.4: Power Distribution Network (`2_4_floorplan_pdn.odb`)** — *Up Next*
-  - Generate VDD/VSS rings around the manually placed macros and core power grid stripes.
+- [x] **Step 2.4: Power Distribution Network (`2_4_floorplan_pdn.odb`) — COMPLETE ✅**
+  - Command: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/2_4_floorplan_pdn.odb`
+  - Runtime: **13.89 s** (`pdngen`: **2.08 s**) | Peak RAM: **448 MB** | Errors: **0**
+  - Grids Built (`PDN-0001`): `grid` (`metal1` follow-pins, `metal4` vert straps, `metal7` horiz highways) + **`CORE_macro_grid_1` on all 20 SRAMs** (`metal5`/`metal6` hooking to `metal4` macro power pins).
+  - Design Area: **$395,494\ \mu\text{m}^2$** | Effective Utilization: **41%**
+  - *(Routing bounds verified: `MIN_ROUTING_LAYER = metal2`, `MIN_CLK_ROUTING_LAYER = metal4`, `MAX_ROUTING_LAYER = metal10`)*
+  - ![Step 2.4 PDN Power Grid 1000x1000](reports/stage2_floorplan/images/step2_4_pdn_1000x1000.jpg)
 
 ---
 

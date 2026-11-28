@@ -2,7 +2,8 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-11-29 03:36 IST`
+> **Last Updated:** `2026-11-29 03:44 IST`
+> **Last Updated:** `2026-11-29 04:00 IST`
 
 ---
 
@@ -36,6 +37,7 @@
 3. `2026-11-29 01:16 IST` — [Stage 2 Floorplan Sequence & Step 2.1 (`2_1_floorplan`)](#concept-3-stage-2-floorplan-sequence--step-21-2_1_floorplan)
 4. `2026-11-29 02:36 IST` — [Step 2.2 Macro Placement GUI Verification (`MPL-0035` & `MPL-0002`)](#concept-4-step-22-macro-placement-gui-verification-mpl-0035--mpl-0002)
 5. `2026-11-29 03:20 IST` — [Step 2.3 Tapcell, Endcaps & Row Cutting (`tapcell.tcl`)](#concept-5-step-23-tapcell-endcaps--row-cutting-tapcelltcl)
+6. `2026-11-29 03:45 IST` — [Step 2.4 Power Distribution Network (`pdn.tcl` & `grid_strategy-M1-M4-M7.tcl`)](#concept-6-step-24-power-distribution-network-pdntcl--grid_strategy-m1-m4-m7tcl)
 
 ---
 
@@ -68,6 +70,12 @@
 | **Q23** | `2026-11-29 03:31 IST` | Are tapcells (`TAPCELL_X1`) used to give logic `1` (VDD) or logic `0` (VSS) to macros/standard cells? | Stage 2.3 — Tapcell vs. Tie Cell | [Go to Q23](#q23-tapcell-tapcell_x1-vs-tie-cell-logic0_x1logic1_x1) |
 | **Q24** | `2026-11-29 03:36 IST` | Why are SRAM `VDD`/`VSS` power pins on `metal4` (skipping `metal1–3`), and how does PDN share metal layers with signals? | Stage 2.4 — SRAM LEF & PDN | [Go to Q24](#q24-why-sram-power-pins-are-on-metal4--how-pdn-shares-metal-layers-with-signals) |
 | **Q25** | `2026-11-29 03:36 IST` | Where can we see the `853` tie cells (`LOGIC0_X1`/`LOGIC1_X1`) in the current `2_3` progress? | Stage 2.1 / Stage 3 — Placement Status | [Go to Q25](#q25-where-to-see-the-853-tie-cells-right-now) |
+| **Q26** | `2026-11-29 03:44 IST` | Is SRAM power delivered on M4 because M1–M3 are blocked, and who decides which metal layer carries what? | Stage 2.4 / Stage 5 — Layer Assignment | [Go to Q26](#q26-sram-m4-power--who-decides-what-each-metal-layer-does) |
+| **Q27** | `2026-11-29 03:44 IST` | Can we manually flip/rotate placed standard cells in OpenROAD (after placement) to reduce violations? | Stage 3 / Stage 5 — Cell Mirroring & ECO | [Go to Q27](#q27-can-you-manually-fliprotate-standard-cells-in-openroad-after-placement) |
+| **Q28** | `2026-11-29 03:48 IST` | Why does PDN specifically use `M1`/`M4`/`M7` (stdcells) and `M5`/`M6` (macros), and what is our max routing layer? | Stage 2.4 / Stage 5 — Layer Stack Strategy | [Go to Q28](#q28-why-pdn-uses-m1m4m7--m5m6-and-what-max-layer-we-are-on) |
+| **Q29** | `2026-11-29 03:52 IST` | After silicon substrate, does `M1` or `M10` come first, and which layers form the power grid? | Stage 2.4 / Physical Stack Order | [Go to Q29](#q29-physical-layer-order-from-silicon-substrate-to-m10--power-grid-layers) |
+| **Q30** | `2026-11-29 03:58 IST` | Is higher resistance in lower layers due to lower thickness/width (opposite at top), and does it cause IR voltage drop? | Stage 2.4 / Stage 6 — Resistance & IR Drop | [Go to Q30](#q30-layer-thicknesswidth-vs-resistance--ir-voltage-drop) |
+| **Q31** | `2026-11-29 04:00 IST` | Are the `metal4` channel/corner offsets & `MY`/`R0` macro-grid shifts seen in PDN zoom screenshots normal? | Stage 2.4 — PDN Visual Audit | [Go to Q31](#q31-pdn-visual-audit--why-offset-2-channel-straps--myr0-shifts-look-unaligned) |
 
 ---
 
@@ -601,10 +609,12 @@ ORFS separates **Flow Scripts** (`/ORFS/flow/scripts/*.tcl`, generic flow logic)
 ---
 
 ### Q20: Decoding Every Term in Macro Placement Tcl Files (`R0`, `MX`, `MY`, etc.)
+
 **Timestamp:** `2026-11-29 03:16 IST`  
 **Stage:** Stage 2.2 — Macro Placement Syntax & LEF Orientations
 
 #### 1. All 8 LEF/DEF Orientations (Assuming Pins on LEFT Edge in `R0`)
+
 *(Think of `MX` = Mirror across X-axis [vertical flip]; `MY` = Mirror across Y-axis [horizontal left-right flip]!)*
 
 | Orientation | Geometric Meaning | Where Pins Move (for `fakeram45`) | PDN Grid Group (`grid_strategy-M1-M4-M7.tcl`) |
@@ -619,16 +629,19 @@ ORFS separates **Flow Scripts** (`/ORFS/flow/scripts/*.tcl`, generic flow logic)
 | **`MYR90`** | Flip Y (`MY`), then rotate `90°` CCW | **BOTTOM edge** (mirrored) | `CORE_macro_grid_2` |
 
 #### 2. `place_macro` Flags & Path Terms
-* **`-macro_name "i_tile/gen_banks_0__mem_bank/genblk1_sram_instance"`**: Hierarchical OpenDB path (`/` = hierarchy divider; `gen_banks_0__mem_bank` = SystemVerilog `generate` block flattened by Yosys with `__`).
-* **`-location {X Y}`**: Always the **lower-left corner `(X_min, Y_min)`** in microns (even when mirrored!).
-* **`-exact`** *(optional)*: Forces exact `(X, Y)` coordinates without snapping pins onto track grid (skips the `+0.07 µm` `MPL-0035` auto-shift).
-* **`-allow_overlap`** *(optional)*: Allows overlapping macros/halos (debug only).
-* **`SYMMETRY X Y R90`** *(in `.lef`)*: Lists legal flips/rotations permitted by the foundry/PDK rules for that macro.
-* **`macro_place_util.tcl` RTLMP flags**: `MACRO_PLACE_HALO` (`-halo_width/height`: cell-free buffer around macros), `RTLMP_*_WT` (`area`, `wirelength`, `outline`, `boundary`, `notch` simulated-annealing weights), `place_density_with_lb_addon` (`-target_util`), and `swapMaster` (`MACRO_WRAPPERS`).
+
+- **`-macro_name "i_tile/gen_banks_0__mem_bank/genblk1_sram_instance"`**: Hierarchical OpenDB path (`/` = hierarchy divider; `gen_banks_0__mem_bank` = SystemVerilog `generate` block flattened by Yosys with `__`).
+
+- **`-location {X Y}`**: Always the **lower-left corner `(X_min, Y_min)`** in microns (even when mirrored!).
+- **`-exact`** *(optional)*: Forces exact `(X, Y)` coordinates without snapping pins onto track grid (skips the `+0.07 µm` `MPL-0035` auto-shift).
+- **`-allow_overlap`** *(optional)*: Allows overlapping macros/halos (debug only).
+- **`SYMMETRY X Y R90`** *(in `.lef`)*: Lists legal flips/rotations permitted by the foundry/PDK rules for that macro.
+- **`macro_place_util.tcl` RTLMP flags**: `MACRO_PLACE_HALO` (`-halo_width/height`: cell-free buffer around macros), `RTLMP_*_WT` (`area`, `wirelength`, `outline`, `boundary`, `notch` simulated-annealing weights), `place_density_with_lb_addon` (`-target_util`), and `swapMaster` (`MACRO_WRAPPERS`).
 
 ---
 
 ### Q21: Exact Math & Constraints Behind All 20 Macro `(X, Y)` Coordinates
+
 **Timestamp:** `2026-11-29 03:19 IST`  
 **Stage:** Stage 2.2 — Floorplan Geometry Calculation (`1000 × 1000 µm`)
 
@@ -636,15 +649,15 @@ Yes — every `(X, Y)` coordinate in [manual_macro_1000x1000.tcl](../ORFS_NANGAT
 
 1. **Grid Alignment:** Every `X` = multiple of `0.19 µm`, every `Y` = multiple of `1.40 µm` so `tapcell` row cuts leave zero fractional-site slivers.
 2. **Y Coordinates for Bottom (`30.80`) & Top (`800.80`) Data Banks (`H = 169.40 µm`):**
-   * Bottom: `11.20 (core) + 19.60 (halo + PDN ring margin) = 30.80 µm` (`22 × 1.40`) $\rightarrow$ ends at `200.20 µm` (**safely below `left:300-800` I/O pins**).
-   * Top: `989.80 (core) - 19.60 - 169.40 = 800.80 µm` (`572 × 1.40`) $\rightarrow$ starts **above `left:300-800` I/O pins**.
+   - Bottom: `11.20 (core) + 19.60 (halo + PDN ring margin) = 30.80 µm` (`22 × 1.40`) $\rightarrow$ ends at `200.20 µm` (**safely below `left:300-800` I/O pins**).
+   - Top: `989.80 (core) - 19.60 - 169.40 = 800.80 µm` (`572 × 1.40`) $\rightarrow$ starts **above `left:300-800` I/O pins**.
 3. **X Coordinates for the 8 Data Banks (`W = 60.61 µm`), Working Backwards From Core Right (`989.90 µm`):**
-   * Reserve `20.71 µm` right margin $\rightarrow$ Bank 7 right edge = `969.19` $\rightarrow$ `X7 = 908.58`.
-   * Step left alternating **`39.90 µm` Pin Channels** (where `MY` pins face `R0` pins) and **`20.14 µm` Back-to-Back Channels** (no signal pins; meets `MACRO_PLACE_CHANNEL = 20 20`):
+   - Reserve `20.71 µm` right margin $\rightarrow$ Bank 7 right edge = `969.19` $\rightarrow$ `X7 = 908.58`.
+   - Step left alternating **`39.90 µm` Pin Channels** (where `MY` pins face `R0` pins) and **`20.14 µm` Back-to-Back Channels** (no signal pins; meets `MACRO_PLACE_CHANNEL = 20 20`):
      `908.58` $\rightarrow$ `808.07` $\rightarrow$ `727.32` $\rightarrow$ `626.81` $\rightarrow$ `546.06` $\rightarrow$ `445.55` $\rightarrow$ `364.80` $\rightarrow$ **`264.29`** (leaving `254.22 µm` on the left!).
 4. **4 I-Cache Slices (`56.05 × 102.20 µm`) in That Left `254 µm` Pocket:**
-   * Reserve `94.43 µm` open gutter behind the `1,272` left-edge I/O pins $\rightarrow$ Col 1 `X = 104.50` (`550 × 0.19`) $\rightarrow$ `+ 39.90 µm` pin gap $\rightarrow$ Col 2 `X = 200.45` (`1055 × 0.19`, ends at `256.50`, clear of `264.29`).
-   * Vertically centered inside `[200.20 .. 800.80]`: `Y = 380.80` (`272 × 1.40`) and `Y = 511.00` (`365 × 1.40`, `28.00 µm` vertical gap).
+   - Reserve `94.43 µm` open gutter behind the `1,272` left-edge I/O pins $\rightarrow$ Col 1 `X = 104.50` (`550 × 0.19`) $\rightarrow$ `+ 39.90 µm` pin gap $\rightarrow$ Col 2 `X = 200.45` (`1055 × 0.19`, ends at `256.50`, clear of `264.29`).
+   - Vertically centered inside `[200.20 .. 800.80]`: `Y = 380.80` (`272 × 1.40`) and `Y = 511.00` (`365 × 1.40`, `28.00 µm` vertical gap).
 
 ---
 
@@ -662,19 +675,20 @@ tapcell \
   -endcap_master "TAPCELL_X1"
 ```
 
-* **What Tapcells (`TAPCELL_X1`) Do:** NanGate45 logic cells are *tapless* (they omit substrate/N-well contacts to stay compact). `tapcell` drops physical-only `TAPCELL_X1` cells every **`120 µm`** across rows (max `60 µm` to any transistor) to tie **N-well $\rightarrow$ VDD** and **P-substrate $\rightarrow$ VSS**, preventing **CMOS Latch-Up**.
-* **What Row Cutting & Endcaps (`-endcap_master`) Do:** Standard-cell rows initially span continuously across the core, even across macros. `tapcell` automatically cuts rows around all 20 macros (plus halo margins) so logic cells cannot land under SRAMs, and inserts `TAPCELL_X1` endcaps at every row start/end and macro edge to prevent N-well/poly DRC errors.
-* **Why `TAPCELL_X1` is in `DONT_USE_CELLS`:** It is a physical-only cell with no signal pins — synthesis/Resizer must never pick it as a logic gate.
-* **Make/Manual-Placement Safety Check:** Ensure `2_2_floorplan_macro.odb` has a newer timestamp than `2_1_floorplan.odb` before running `make ... 2_3_floorplan_tapcell.odb`, otherwise Make will trigger `macro_place.tcl` (`rtl_macro_placer`) and overwrite your manual macro placement!
+- **What Tapcells (`TAPCELL_X1`) Do:** NanGate45 logic cells are *tapless* (they omit substrate/N-well contacts to stay compact). `tapcell` drops physical-only `TAPCELL_X1` cells every **`120 µm`** across rows (max `60 µm` to any transistor) to tie **N-well $\rightarrow$ VDD** and **P-substrate $\rightarrow$ VSS**, preventing **CMOS Latch-Up**.
+- **What Row Cutting & Endcaps (`-endcap_master`) Do:** Standard-cell rows initially span continuously across the core, even across macros. `tapcell` automatically cuts rows around all 20 macros (plus halo margins) so logic cells cannot land under SRAMs, and inserts `TAPCELL_X1` endcaps at every row start/end and macro edge to prevent N-well/poly DRC errors.
+- **Why `TAPCELL_X1` is in `DONT_USE_CELLS`:** It is a physical-only cell with no signal pins — synthesis/Resizer must never pick it as a logic gate.
+- **Make/Manual-Placement Safety Check:** Ensure `2_2_floorplan_macro.odb` has a newer timestamp than `2_1_floorplan.odb` before running `make ... 2_3_floorplan_tapcell.odb`, otherwise Make will trigger `macro_place.tcl` (`rtl_macro_placer`) and overwrite your manual macro placement!
 
 ---
 
 ### Q22: What changes in `2_3_floorplan_tapcell.odb` & what `.odb` stands for
+
 **Timestamp:** `2026-11-29 03:26 IST`  
 **Stage:** Stage 2.3 — Visual Check & Database Format
 
-* **Full Form of `.odb`:** **OpenDB Database** — OpenROAD's unified binary physical+netlist database (stores cell placements, rows, macros, routing tracks, nets, and LEF physical geometry in one fast-loading file).
-* **What You See Differently in `2_3_floorplan_tapcell.odb` vs `2_2`:**
+- **Full Form of `.odb`:** **OpenDB Database** — OpenROAD's unified binary physical+netlist database (stores cell placements, rows, macros, routing tracks, nets, and LEF physical geometry in one fast-loading file).
+- **What You See Differently in `2_3_floorplan_tapcell.odb` vs `2_2`:**
   1. **Cut Rows (`ODB-0303`):** The initial `699` rows (`3,604,743` sites) were sliced around the `20` SRAM blocks into **`3,007` row segments** (`2,825,107` legal sites — `779,636` macro-covered sites removed).
   2. **Endcaps (`1,398` cells, `TAP-0004`):** Columns of boundary cells lining row edges.
   3. **Tapcell Columns (`1,932` cells, `TAP-0005`):** When you zoom in on the core area, you see vertical checkerboard columns of tiny `TAPCELL_X1` rectangles spaced every **`120 µm`** across the floorplan.
@@ -682,6 +696,7 @@ tapcell \
 ---
 
 ### Q23: Tapcell (`TAPCELL_X1`) vs. Tie Cell (`LOGIC0_X1`/`LOGIC1_X1`)
+
 **Timestamp:** `2026-11-29 03:31 IST`  
 **Stage:** Stage 2.3 — Silicon Physics vs. Logic Tie-Offs  
 **Screenshots:** [step2_3_tapcell_macro_edge.png](reports/stage2_floorplan/images/step2_3_tapcell_macro_edge.png) & [step2_3_tapcell_zoom.png](reports/stage2_floorplan/images/step2_3_tapcell_zoom.png)
@@ -698,24 +713,137 @@ tapcell \
 ---
 
 ### Q24: Why SRAM power pins are on `metal4` & how PDN shares metal layers with signals
+
 **Timestamp:** `2026-11-29 03:36 IST`  
 **Stage:** Stage 2.4 — SRAM Macro Pins & PDN Stack
 
 1. **Why SRAM `VDD`/`VSS` pins are on `metal4` (`fakeram45_256x32.lef` lines 971–1025):**
-   * Inside the SRAM macro, `metal1`, `metal2`, and `metal3` are **100% occupied (`OBS`)** by internal bitlines, wordlines, sense-amps, and peripheral decoders.
-   * Signal pins emerge along the left perimeter on `metal3`, while `PIN VDD` (`USE POWER`) and `PIN VSS` (`USE GROUND`) are exposed on **`metal4`** across the top roof of the SRAM (`17` vertical stripes per rail in `256x32`), allowing Step `2_4` PDN (`metal5`/`metal6`/`metal7`) to drop power straight down onto the SRAM without colliding with `M1–M3`.
+   - Inside the SRAM macro, `metal1`, `metal2`, and `metal3` are **100% occupied (`OBS`)** by internal bitlines, wordlines, sense-amps, and peripheral decoders.
+   - Signal pins emerge along the left perimeter on `metal3`, while `PIN VDD` (`USE POWER`) and `PIN VSS` (`USE GROUND`) are exposed on **`metal4`** across the top roof of the SRAM (`17` vertical stripes per rail in `256x32`), allowing Step `2_4` PDN (`metal5`/`metal6`/`metal7`) to drop power straight down onto the SRAM without colliding with `M1–M3`.
 2. **Does PDN use separate layers or the same 10 metal layers?**
-   * **Same 10 physical metal layers (`metal1`–`metal10`)!**
-   * **Step `2_4` (`pdngen`) routes Power (`VDD`, `1.1 V`) and Ground (`VSS` = `GND`, `0 V`) FIRST** on dedicated stripes (`metal1` rails, `metal4`/`5`/`6`/`7` grid).
-   * **Stage 5 (`TritonRoute`) routes Signals AFTER PDN**, treating all PDN metal/vias as keep-out obstacles so signal nets route around them cleanly.
+   - **Same 10 physical metal layers (`metal1`–`metal10`)!**
+   - **Step `2_4` (`pdngen`) routes Power (`VDD`, `1.1 V`) and Ground (`VSS` = `GND`, `0 V`) FIRST** on dedicated stripes (`metal1` rails, `metal4`/`5`/`6`/`7` grid).
+   - **Stage 5 (`TritonRoute`) routes Signals AFTER PDN**, treating all PDN metal/vias as keep-out obstacles so signal nets route around them cleanly.
 
 ---
 
 ### Q25: Where to see the `853` tie cells right now
+
 **Timestamp:** `2026-11-29 03:36 IST`  
 **Stage:** Stage 2.1 $\rightarrow$ Stage 3
 
-* Verified in [2_2_floorplan_macro.def](results/stage2_floorplan/2_2_floorplan_macro.def#L1442): tie cells (`LOGIC0_X1`, `LOGIC1_X1`) are currently **`+ UNPLACED`** in Stage 2 (just like the `137,427` logic gates!).
-* Right now (`2_3`), only the `20` SRAMs and `3,330` tapcells/endcaps have physical `(X, Y)` boxes on the canvas. You can **query tie cells in Tcl**, and you will **see them physically on the canvas starting in Stage 3 (`place`)**.
+- Verified in [2_2_floorplan_macro.def](results/stage2_floorplan/2_2_floorplan_macro.def#L1442): tie cells (`LOGIC0_X1`, `LOGIC1_X1`) are currently **`+ UNPLACED`** in Stage 2 (just like the `137,427` logic gates!).
+- Right now (`2_3`), only the `20` SRAMs and `3,330` tapcells/endcaps have physical `(X, Y)` boxes on the canvas. You can **query tie cells in Tcl**, and you will **see them physically on the canvas starting in Stage 3 (`place`)**.
+
+---
+
+### Q26: SRAM M4 power & who decides what each metal layer does
+
+**Timestamp:** `2026-11-29 03:44 IST`  
+**Stage:** Stage 2.4 / Stage 5 — Layer Governance
+
+1. **SRAM `M1–M3` vs `M4`:** **Yes, 100% correct!** Because `fakeram45` uses `M1–M3` internally (`OBS`), power (`PIN VDD`/`PIN VSS`) is exposed on `metal4`, and PDN delivers current down `M7 → M6 → M5 → M4`.
+2. **Who decides which metal layer does what?**
+   - **PDK Tech LEF (`NangateOpenCellLibrary.tech.lef`) — Fixed Foundry Rules:** Sets min width, spacing, pitch, and alternating H/V preferred directions.
+   - **PDN Strategy (`grid_strategy-M1-M4-M7.tcl`) — PD Engineer / Platform Tcl (Configurable):** Explicitly assigns `metal1` (follow-pins), `metal4`/`metal7` (core stripes), and `metal5`/`metal6` (macro stripes).
+   - **Signal & Clock Routers (`TritonCTS` / `FastRoute` / `TritonRoute`) — Automatic within Engineer Bounds (`fastroute.tcl`):** Engineer sets layer min/max & congestion adjustments; the router automatically assigns nets across layers by congestion, wirelength, and RC delay.
+
+---
+
+### Q27: Can you manually flip/rotate standard cells in OpenROAD after placement?
+
+**Timestamp:** `2026-11-29 03:44 IST`  
+**Stage:** Stage 3 / Stage 5 — Cell Mirroring & Physical ECO
+
+- **Yes — both automatically and manually!**
+- **Which flips are legal on standard cells:** Only **horizontal left $\leftrightarrow$ right flips** that preserve the row's `VDD`/`VSS` power-rail orientation (`R0` $\leftrightarrow$ `MY` on `N` rows; `MX` $\leftrightarrow$ `R180` on `FS` rows). `R90`/`R270` is **illegal** for standard cells because their VDD/VSS rails would short across rows.
+- **Why flipping helps:** Mirroring a cell swaps its left/right signal pins closer to its driver/receiver, reducing wire crossings, wirelength, and `M1/M2` pin-access DRC shorts.
+- **In OpenROAD:** `detailed_placement` (`optimize_mirroring`) runs this automatically; you can also do manual ECOs via OpenDB Tcl (`$inst setOrient MY`, followed by `check_placement`).
+
+---
+
+## Concept 6: Step 2.4 Power Distribution Network (`pdn.tcl` & `grid_strategy-M1-M4-M7.tcl`)
+
+**Timestamp:** `2026-11-29 03:45 IST`  
+**Stage:** Stage 2.4 — Power Grid Synthesis (`2_4_floorplan_pdn.odb`)  
+**Scripts:** [pdn.tcl](../RUN_LOGS_ORFS/ORFS_flow_files/pdn.tcl) + [grid_strategy-M1-M4-M7.tcl](../RUN_LOGS_ORFS/ORFS_flow_files/grid_strategy-M1-M4-M7.tcl)
+
+1. **`global_connect` (`VDD` / `VSS`):** Verilog cells don't carry power ports, so `add_global_connection` + `global_connect` links every instance's `VDD`/`VDDPE`/`VDDCE` pins to global `VDD` and `VSS`/`VSSE` pins to global `VSS` inside voltage domain `CORE`.
+2. **Standard-Cell Grid (`grid`: `M1` $\rightarrow$ `M4` $\rightarrow$ `M7`):**
+   - **`-pins {metal7}` (Why no outer core ring?):** Because MemPool Tile is a sub-chip tile macro (not a standalone pad-ring chip), `metal7` stripes act as the top power interface so full-chip integration hooks `metal8/9/10` cleanly from above.
+   - **`metal1 -width 0.17 -followpins`:** Draws the actual horizontal `VDD`/`VSS` follow-pin railings right along all **`699` alternating `N`/`FS` row borders** (`1.40 µm` apart)!
+   - **`metal4` (`width 0.48 µm`, `pitch 56.0 µm`, `offset 2`):** Vertical core straps feeding `metal1` rails via stacked `via1–via3`.
+   - **`metal7` (`width 1.40 µm`, `pitch 30.0 µm`, `offset 2`):** Thick low-resistance horizontal straps feeding `metal4` via stacked `via4–via6`.
+3. **Macro Power Grid (`CORE_macro_grid_1` for `{R0 R180 MX MY}`):**
+   - Matches all 20 of our `MY`/`R0` SRAM macros cleanly (`halo 2.0 µm`), adding `metal5` + `metal6` (`0.93 µm` wide, `10.0 µm` pitch) straps over each SRAM and dropping vias `metal7 → metal6 → metal5 → metal4` (SRAM power pins).
+
+---
+
+### Q28: Why PDN uses `M1/M4/M7` & `M5/M6`, and what max layer we are on
+**Timestamp:** `2026-11-29 03:48 IST`  
+**Stage:** Stage 2.4 / Stage 5 — Layer Stack Strategy
+
+1. **Why `M1` + `M4` + `M7` for standard cells (`grid`):**
+   * **`M1` (Horiz):** Standard cells have `VDD`/`VSS` pins on `metal1` along row borders.
+   * **Why skip `M2`–`M3`?** `M2`–`M3` are thin/high-resistance (`3.57e-3 kΩ/µm`) and are the busiest local gate-pin & SRAM-pin (`metal3`) routing layers — putting wide PDN straps on `M2`–`M3` would block local routing and cause DRC shorts.
+   * **`M4` (Vert):** First doubled-width layer (`0.14 µm` min width, `1.50e-3 kΩ/µm`), orthogonal to `M1`.
+   * **Why jump to `M7` (Horiz)?** Leaves `M5`–`M6` open across the core for medium/long signals & clocks, while `M7` drops resistance another ~8× (`1.88e-4 kΩ/µm`). Leaves `M8`–`M10` open above the tile for full-chip integration!
+2. **Why `M5` + `M6` for SRAM macros (`CORE_macro_grid_1`):**
+   * Preserves strict 90° orthogonal crossovers between vertical `M4` SRAM power pins and horizontal `M7` core stripes: **`M4` (Vert) $\rightarrow$ `M5` (Horiz) $\rightarrow$ `M6` (Vert) $\rightarrow$ `M7` (Horiz)**.
+3. **Exact Routing Layer Limits & Congestion Adjustments (verified in `platforms/nangate45/config.mk` + [fastroute.tcl](../RUN_LOGS_ORFS/ORFS_flow_files/fastroute.tcl)):**
+   * **Physical PDK Stack:** `10` metal layers (`metal1`–`metal10`). PDN stops at **`metal7`**.
+   * **`MIN_ROUTING_LAYER = metal2`:** Signal routing uses **`metal2`–`metal10`**, keeping `metal1` reserved for cell pins & `VDD`/`VSS` follow-pin rails.
+   * **`MIN_CLK_ROUTING_LAYER = metal4`:** Clock Tree (`TritonCTS`) routes strictly on **`metal4`–`metal10`** (never `M1–M3`, keeping clock slew sharp & low-R).
+   * **`MAX_ROUTING_LAYER = metal10`:** Standalone NanGate45 uses up to **`metal10`** (unlike chip-top-constrained tiles that cap at `M6`/`M8`).
+   * **Congestion Adjustments (`fastroute.tcl`):** Reserves **`50%` (`0.5`)** capacity on `metal2–metal3` for dense pin access and **`25%` (`0.25`)** on `metal4–metal10` for PDN & detours.
+
+---
+
+### Q29: Physical layer order from silicon substrate to `M10` & power grid layers
+**Timestamp:** `2026-11-29 03:52 IST`  
+**Stage:** Stage 2.4 / Physical Stack Order
+
+* **From Silicon Substrate UPWARD (Fabrication Order):**
+  1. **Silicon Substrate (`P-sub` / `N-well`)** *(bottom wafer)*
+  2. **Transistors (`Active` diffusion + `Poly` gate)**
+  3. **Contacts** *(connect transistors up to `M1`)*
+  4. **`metal1` (`M1`) comes FIRST!** *(Smallest, thinnest, closest to transistors — NOT `M10`!)*
+  5. **`M2` $\rightarrow$ `M3` $\rightarrow$ `M4` $\rightarrow$ `M5` $\rightarrow$ `M6` $\rightarrow$ `M7` $\rightarrow$ `M8` $\rightarrow$ `M9` $\rightarrow$ `metal10` (`M10`) at the VERY TOP** *(thickest, widest, facing package bumps/pads)*.
+* **How the Power Grid sits across that stack (Power flows TOP-DOWN):**
+  * *(Chip-Top Integration)* `M10` / `M9` / `M8` $\rightarrow$ **`M7`** (`1.40 µm` core power highways of our tile)
+  * **To Standard Cells:** `M7` $\xrightarrow{\text{via4–6}}$ **`M4`** (`0.48 µm` vertical straps) $\xrightarrow{\text{via1–3}}$ **`M1`** (`0.17 µm` horizontal follow-pin rails right above transistors!)
+  * **To SRAM Macros:** `M7` $\xrightarrow{\text{via6}}$ **`M6`** (`0.93 µm` vertical) $\xrightarrow{\text{via5}}$ **`M5`** (`0.93 µm` horizontal) $\xrightarrow{\text{via4}}$ **`M4`** SRAM power pins
+
+---
+
+### Q30: Layer thickness/width vs. resistance & IR voltage drop
+**Timestamp:** `2026-11-29 03:58 IST`  
+**Stage:** Stage 2.4 / Stage 6 — Resistance & IR Drop Physics
+
+1. **Yes — Resistance is inversely proportional to BOTH Width ($W$) and Thickness ($T$):**
+   $$R = \rho \cdot \frac{L}{W \times T}$$
+   * **Lower layers (`M1–M3`)** are thin and narrow (`0.07 µm` min width $\rightarrow$ `M1 = 5.43e-3 kΩ/µm`, `via1–3 = 5 Ω`).
+   * **Higher layers (`M7–M10`)** are thick and wide (`M7–8 = 1.88e-4 kΩ/µm`, `M9–10 = 3.75e-5 kΩ/µm` — **145× lower R than M1!**, `via9 = 0.5 Ω`).
+2. **Yes — Resistance directly causes IR Voltage Drop ($\Delta V = I \times R$):**
+   * Current cannot travel hundreds of microns across thin `M1` without collapsing the `1.1 V` supply!
+   * **How our `M7 → M4 → M1` grid prevents IR Drop:** Thick parallel `M7` (`30 µm` pitch) and `M4` (`56 µm` pitch) carry current across the `1000 µm` chip, so any transistor on `M1` (`0.17 µm` wide rail) only pulls current over **`≤ 28 µm`** to the nearest `M4` via drop.
+   * **Why IR Drop breaks chips if unchecked:** Reduced effective $V_{\text{DD}}$ (and raised ground bounce on $V_{\text{SS}}$) slows transistors $\rightarrow$ **setup violations & clock skew**, plus high current density on thin wires causes **Electromigration (EM)** failures over time.
+
+---
+
+### Q31: PDN Visual Audit — Why `offset 2`, channel straps & `MY`/`R0` shifts look unaligned
+**Timestamp:** `2026-11-29 04:00 IST`  
+**Stage:** Stage 2.4 — Visual Inspection (`step2_4_pdn_macro_channel_zoom.png`, `step2_4_pdn_core_corner_zoom.png`)
+
+**Yes — everything in both zoom-in screenshots is 100% normal and driven directly by `grid_strategy-M1-M4-M7.tcl`:**
+
+1. **Core Corner Offset ([step2_4_pdn_core_corner_zoom.png](reports/stage2_floorplan/images/step2_4_pdn_core_corner_zoom.png)):**
+   * `metal1` (`-offset {0}`) starts **flush** with the Core left/top boundary (`10.07, 989.80`).
+   * `metal4` & `metal7` (`-offset {2}`) intentionally start **`2.0 µm` inside** the Core boundary — so one blue `metal1` rail sits just above the top pink `metal7` strap, and the first vertical `metal4` strap sits `2 µm` inside the left edge!
+2. **Macro Channel Straps ([step2_4_pdn_macro_channel_zoom.png](reports/stage2_floorplan/images/step2_4_pdn_macro_channel_zoom.png)):**
+   * Core `metal4` straps stop cleanly outside SRAM `2 µm` halos, while narrow cut-row regions between/beside macros get localized `metal4` sub-straps extending slightly to hook onto the nearest horizontal `metal7` highway.
+3. **`MY` vs `R0` Macro Grid (`metal5`/`metal6`) Shift:**
+   * `-offset {2}` inside `CORE_macro_grid_1` is referenced to each SRAM macro's **local `(0, 0)` origin**, so mirroring `MY` flips which side shows the `2 µm` offset vs remainder — all straps still stay safely over the SRAM's `metal4` pins and hook cleanly into `metal7`.
+   * *(Optional electrical proof: `check_power_grid -net VDD` & `-net VSS` in OpenROAD verifies zero floating/disconnected power shapes!)*
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->

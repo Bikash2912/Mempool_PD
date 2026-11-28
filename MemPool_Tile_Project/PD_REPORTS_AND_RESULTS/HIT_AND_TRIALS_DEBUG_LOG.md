@@ -110,6 +110,14 @@ A chronological engineering log of every environment issue, tool error, config d
   * Updated area: **`395,494 µm²`** (**`41%` utilization**).
   * Visually inspected in `openroad -gui` (screenshots saved: [step2_3_tapcell_macro_edge.png](reports/stage2_floorplan/images/step2_3_tapcell_macro_edge.png) & [step2_3_tapcell_zoom.png](reports/stage2_floorplan/images/step2_3_tapcell_zoom.png)).
 
+### 16. `2026-11-29 03:54 IST` | Step 2.4 Power Distribution Network (`2_4_floorplan_pdn.odb`) & Routing Layer Config
+* **Command**: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/2_4_floorplan_pdn.odb`
+* **Result**: Completed in **13.89 s** (`pdngen`: **2.08 s**, Peak RAM: **448 MB**, **0 errors**).
+* **Details**:
+  * Inserted standard-cell power mesh (`grid`: `metal1` follow-pins + `metal4` + `metal7`) and `CORE_macro_grid_1` (`metal5`/`metal6` $\rightarrow$ `metal4` pins) on all **20 SRAM macros** cleanly.
+  * Confirmed NanGate45 routing layer bounds (`platforms/nangate45/config.mk` + `fastroute.tcl`): `MIN_ROUTING_LAYER = metal2`, `MIN_CLK_ROUTING_LAYER = metal4`, `MAX_ROUTING_LAYER = metal10`, layer adjustments `metal2-metal3 = 0.5`, `metal4-metal10 = 0.25`.
+  * **Stage 2 Floorplanning is 100% COMPLETE** (`41%` utilization on `1000 × 1000 µm` die). Screenshots saved: [step2_4_pdn_1000x1000.jpg](reports/stage2_floorplan/images/step2_4_pdn_1000x1000.jpg), [step2_4_pdn_macro_channel_zoom.png](reports/stage2_floorplan/images/step2_4_pdn_macro_channel_zoom.png), & [step2_4_pdn_core_corner_zoom.png](reports/stage2_floorplan/images/step2_4_pdn_core_corner_zoom.png).
+
 ---
 
 *Log maintained continuously alongside [PROGRESS_TRACKER.md](PROGRESS_TRACKER.md).*
