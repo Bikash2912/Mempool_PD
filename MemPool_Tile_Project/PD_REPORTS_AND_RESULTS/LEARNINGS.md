@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-11-29 03:16 IST`
+> **Last Updated:** `2026-11-29 03:31 IST`
 
 ---
 
@@ -35,6 +35,7 @@
 2. `2026-11-29 00:34 IST` — [SDC Timing Constraints (`mempool_tile_wrap.sdc` / `1_synth.sdc`)](#concept-2-sdc-timing-constraints-mempool_tile_wrapsdc--1_synthsdc)
 3. `2026-11-29 01:16 IST` — [Stage 2 Floorplan Sequence & Step 2.1 (`2_1_floorplan`)](#concept-3-stage-2-floorplan-sequence--step-21-2_1_floorplan)
 4. `2026-11-29 02:36 IST` — [Step 2.2 Macro Placement GUI Verification (`MPL-0035` & `MPL-0002`)](#concept-4-step-22-macro-placement-gui-verification-mpl-0035--mpl-0002)
+5. `2026-11-29 03:20 IST` — [Step 2.3 Tapcell, Endcaps & Row Cutting (`tapcell.tcl`)](#concept-5-step-23-tapcell-endcaps--row-cutting-tapcelltcl)
 
 ---
 
@@ -62,6 +63,9 @@
 | **Q18** | `2026-11-29 02:23 IST` | What is the exact math behind row count (`699`) and site count (`5,157`), and how does automatic `CORE_UTILIZATION` mode work? | Stage 2.1 — Site & Row Math | [Go to Q18](#q18-exact-math-behind-row-count-699--sites-per-row-5157) |
 | **Q19** | `2026-11-29 02:35 IST` | Which script runs Step `2_2` macro placement, and where & why were all 20 SRAM locations/orientations chosen? | Stage 2.2 — Macro Placement | [Go to Q19](#q19-macro-placement-scripts-where--why-every-location-was-chosen) |
 | **Q20** | `2026-11-29 03:16 IST` | Decode all terms in the macro placement `.tcl` files (`R0`, `MX`, `MY`, `R90`, `R180`, `-exact`, `halo`, instance paths, etc.). | Stage 2.2 — Tcl & Orientation Reference | [Go to Q20](#q20-decoding-every-term-in-macro-placement-tcl-files-r0-mx-my-etc) |
+| **Q21** | `2026-11-29 03:19 IST` | Were the 20 macro `(X, Y)` coordinates mathematically calculated, and why were those exact values chosen? | Stage 2.2 — Coordinate Math | [Go to Q21](#q21-exact-math--constraints-behind-all-20-macro-x-y-coordinates) |
+| **Q22** | `2026-11-29 03:26 IST` | What changes visually in `2_3_floorplan_tapcell.odb` in the GUI, and what is `.odb`'s full form? | Stage 2.3 — ODB & GUI Inspection | [Go to Q22](#q22-what-changes-in-2_3_floorplan_tapcellodb--what-odb-stands-for) |
+| **Q23** | `2026-11-29 03:31 IST` | Are tapcells (`TAPCELL_X1`) used to give logic `1` (VDD) or logic `0` (VSS) to macros/standard cells? | Stage 2.3 — Tapcell vs. Tie Cell | [Go to Q23](#q23-tapcell-tapcell_x1-vs-tie-cell-logic0_x1logic1_x1) |
 
 ---
 
@@ -619,5 +623,74 @@ ORFS separates **Flow Scripts** (`/ORFS/flow/scripts/*.tcl`, generic flow logic)
 * **`-allow_overlap`** *(optional)*: Allows overlapping macros/halos (debug only).
 * **`SYMMETRY X Y R90`** *(in `.lef`)*: Lists legal flips/rotations permitted by the foundry/PDK rules for that macro.
 * **`macro_place_util.tcl` RTLMP flags**: `MACRO_PLACE_HALO` (`-halo_width/height`: cell-free buffer around macros), `RTLMP_*_WT` (`area`, `wirelength`, `outline`, `boundary`, `notch` simulated-annealing weights), `place_density_with_lb_addon` (`-target_util`), and `swapMaster` (`MACRO_WRAPPERS`).
+
+---
+
+### Q21: Exact Math & Constraints Behind All 20 Macro `(X, Y)` Coordinates
+**Timestamp:** `2026-11-29 03:19 IST`  
+**Stage:** Stage 2.2 — Floorplan Geometry Calculation (`1000 × 1000 µm`)
+
+Yes — every `(X, Y)` coordinate in [manual_macro_1000x1000.tcl](../ORFS_NANGATE45/manual_macro_1000x1000.tcl) was solved **backwards from 5 hard PD constraints**:
+
+1. **Grid Alignment:** Every `X` = multiple of `0.19 µm`, every `Y` = multiple of `1.40 µm` so `tapcell` row cuts leave zero fractional-site slivers.
+2. **Y Coordinates for Bottom (`30.80`) & Top (`800.80`) Data Banks (`H = 169.40 µm`):**
+   * Bottom: `11.20 (core) + 19.60 (halo + PDN ring margin) = 30.80 µm` (`22 × 1.40`) $\rightarrow$ ends at `200.20 µm` (**safely below `left:300-800` I/O pins**).
+   * Top: `989.80 (core) - 19.60 - 169.40 = 800.80 µm` (`572 × 1.40`) $\rightarrow$ starts **above `left:300-800` I/O pins**.
+3. **X Coordinates for the 8 Data Banks (`W = 60.61 µm`), Working Backwards From Core Right (`989.90 µm`):**
+   * Reserve `20.71 µm` right margin $\rightarrow$ Bank 7 right edge = `969.19` $\rightarrow$ `X7 = 908.58`.
+   * Step left alternating **`39.90 µm` Pin Channels** (where `MY` pins face `R0` pins) and **`20.14 µm` Back-to-Back Channels** (no signal pins; meets `MACRO_PLACE_CHANNEL = 20 20`):
+     `908.58` $\rightarrow$ `808.07` $\rightarrow$ `727.32` $\rightarrow$ `626.81` $\rightarrow$ `546.06` $\rightarrow$ `445.55` $\rightarrow$ `364.80` $\rightarrow$ **`264.29`** (leaving `254.22 µm` on the left!).
+4. **4 I-Cache Slices (`56.05 × 102.20 µm`) in That Left `254 µm` Pocket:**
+   * Reserve `94.43 µm` open gutter behind the `1,272` left-edge I/O pins $\rightarrow$ Col 1 `X = 104.50` (`550 × 0.19`) $\rightarrow$ `+ 39.90 µm` pin gap $\rightarrow$ Col 2 `X = 200.45` (`1055 × 0.19`, ends at `256.50`, clear of `264.29`).
+   * Vertically centered inside `[200.20 .. 800.80]`: `Y = 380.80` (`272 × 1.40`) and `Y = 511.00` (`365 × 1.40`, `28.00 µm` vertical gap).
+
+---
+
+## Concept 5: Step 2.3 Tapcell, Endcaps & Row Cutting (`tapcell.tcl`)
+
+**Timestamp:** `2026-11-29 03:20 IST`  
+**Stage:** Stage 2.3 — Tapcell & Endcap Insertion (`2_3_floorplan_tapcell.odb`)  
+**Scripts:** [tapcell.tcl](../RUN_LOGS_ORFS/ORFS_flow_files/tapcell.tcl) + [nangate45_tapcell.tcl](../RUN_LOGS_ORFS/ORFS_flow_files/nangate45_tapcell.tcl)
+
+```tcl
+# /ORFS/flow/platforms/nangate45/tapcell.tcl
+tapcell \
+  -distance 120 \
+  -tapcell_master "TAPCELL_X1" \
+  -endcap_master "TAPCELL_X1"
+```
+
+* **What Tapcells (`TAPCELL_X1`) Do:** NanGate45 logic cells are *tapless* (they omit substrate/N-well contacts to stay compact). `tapcell` drops physical-only `TAPCELL_X1` cells every **`120 µm`** across rows (max `60 µm` to any transistor) to tie **N-well $\rightarrow$ VDD** and **P-substrate $\rightarrow$ VSS**, preventing **CMOS Latch-Up**.
+* **What Row Cutting & Endcaps (`-endcap_master`) Do:** Standard-cell rows initially span continuously across the core, even across macros. `tapcell` automatically cuts rows around all 20 macros (plus halo margins) so logic cells cannot land under SRAMs, and inserts `TAPCELL_X1` endcaps at every row start/end and macro edge to prevent N-well/poly DRC errors.
+* **Why `TAPCELL_X1` is in `DONT_USE_CELLS`:** It is a physical-only cell with no signal pins — synthesis/Resizer must never pick it as a logic gate.
+* **Make/Manual-Placement Safety Check:** Ensure `2_2_floorplan_macro.odb` has a newer timestamp than `2_1_floorplan.odb` before running `make ... 2_3_floorplan_tapcell.odb`, otherwise Make will trigger `macro_place.tcl` (`rtl_macro_placer`) and overwrite your manual macro placement!
+
+---
+
+### Q22: What changes in `2_3_floorplan_tapcell.odb` & what `.odb` stands for
+**Timestamp:** `2026-11-29 03:26 IST`  
+**Stage:** Stage 2.3 — Visual Check & Database Format
+
+* **Full Form of `.odb`:** **OpenDB Database** — OpenROAD's unified binary physical+netlist database (stores cell placements, rows, macros, routing tracks, nets, and LEF physical geometry in one fast-loading file).
+* **What You See Differently in `2_3_floorplan_tapcell.odb` vs `2_2`:**
+  1. **Cut Rows (`ODB-0303`):** The initial `699` rows (`3,604,743` sites) were sliced around the `20` SRAM blocks into **`3,007` row segments** (`2,825,107` legal sites — `779,636` macro-covered sites removed).
+  2. **Endcaps (`1,398` cells, `TAP-0004`):** Columns of boundary cells lining row edges.
+  3. **Tapcell Columns (`1,932` cells, `TAP-0005`):** When you zoom in on the core area, you see vertical checkerboard columns of tiny `TAPCELL_X1` rectangles spaced every **`120 µm`** across the floorplan.
+
+---
+
+### Q23: Tapcell (`TAPCELL_X1`) vs. Tie Cell (`LOGIC0_X1`/`LOGIC1_X1`)
+**Timestamp:** `2026-11-29 03:31 IST`  
+**Stage:** Stage 2.3 — Silicon Physics vs. Logic Tie-Offs  
+**Screenshots:** [step2_3_tapcell_macro_edge.png](reports/stage2_floorplan/images/step2_3_tapcell_macro_edge.png) & [step2_3_tapcell_zoom.png](reports/stage2_floorplan/images/step2_3_tapcell_zoom.png)
+
+**No — Tapcells do NOT give logic `1` or logic `0` to standard cells or macros!** That is the job of **Tie Cells (`LOGIC0_X1` / `LOGIC1_X1`)**, which were already inserted in Step `2_1`.
+
+| Feature | **Tie Cell** (`LOGIC0_X1`, `LOGIC1_X1`) | **Tapcell** (`TAPCELL_X1` in your GUI zoom) |
+| :--- | :--- | :--- |
+| **Stage Inserted** | Step `2_1` (`847` + `6` = `853` cells) | Step `2_3` (`1,932` taps + `1,398` endcaps) |
+| **Has Signal Pins?** | **Yes** — output pin (`Z`) wired to logic inputs | **No** — zero signal pins! Only `VDD` & `VSS` metal1 tabs |
+| **Connects To** | **Gate inputs** of standard cells / macros needing constant `0` or `1` | **Silicon substrate & N-well body** underneath transistors |
+| **Problem Solved** | Protects delicate gate oxides from ESD/antenna damage | Clamps N-well (`VDD`) & P-sub (`VSS`) every `120 µm` to prevent **CMOS Latch-Up** |
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->

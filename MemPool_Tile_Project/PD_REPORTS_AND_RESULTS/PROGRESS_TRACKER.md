@@ -65,9 +65,16 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
   - Earlier `2000×2000` manual placement kept archived in `results/stage2_floorplan/2_2_floorplan_macro.tcl` & `.def`.
   - ![Step 2.2 Macro Placement 1000x1000](reports/stage2_floorplan/images/step2_2_macro_placement_1000x1000.jpg)
 
-- [ ] **Step 2.3: Tapcell & Welltie Insertion (`2_3_floorplan_tapcell.odb`)** — *Up Next*
+- [x] **Step 2.3: Tapcell & Welltie Insertion (`2_3_floorplan_tapcell.odb`) — COMPLETE ✅**
+  - Command: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/2_3_floorplan_tapcell.odb`
+  - Runtime: **4.54 s** | Peak RAM: **293 MB** | Errors: **0**
+  - Row Cut (`ODB-0303`): `699` rows (`3,604,743` sites) cut around `20` macros $\rightarrow$ **`3,007` row segments (`2,825,107` sites)**
+  - Cells Inserted (`TAP-0004` / `TAP-0005`): **`1,398` endcaps** + **`1,932` tapcells** (`TAPCELL_X1` every `120 µm`)
+  - Design Area: **$395,494\ \mu\text{m}^2$** (`+2,114 µm²` from taps/endcaps) | Effective Utilization: **41%**
+  - ![Step 2.3 Tapcells & Endcaps Near Macro](reports/stage2_floorplan/images/step2_3_tapcell_macro_edge.png)
+  - ![Step 2.3 Single Tapcell Close-Up](reports/stage2_floorplan/images/step2_3_tapcell_zoom.png)
 
-- [ ] **Step 2.4: Power Distribution Network (`2_4_floorplan_pdn.odb`)** — *Planned*
+- [ ] **Step 2.4: Power Distribution Network (`2_4_floorplan_pdn.odb`)** — *Up Next*
   - Generate VDD/VSS rings around the manually placed macros and core power grid stripes.
 
 ---

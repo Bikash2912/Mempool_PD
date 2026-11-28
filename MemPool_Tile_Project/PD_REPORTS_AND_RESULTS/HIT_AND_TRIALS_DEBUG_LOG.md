@@ -101,6 +101,15 @@ A chronological engineering log of every environment issue, tool error, config d
   * **Executed `2_1_floorplan.odb` (`2026-11-29 02:19 IST`)**: Completed in **51.23 s** (Peak RAM: **721 MB**, `repair_timing`: **3.57 s**) with **0 warnings/errors on snapping** (`IFP-0028` eliminated), **699 rows × 5,157 sites**, **958,861.64 µm²** core area, **`41%` utilization** (`393,380 µm²`), and **`No setup violations found`** at `6.8 ns`.
   * **Executed `2_2_floorplan_macro.odb` (`2026-11-29 02:35 IST`)**: Sourced `manual_macro_1000x1000.tcl` in `openroad -gui`. All 20 SRAMs verified visually in clean mirrored `MY`/`R0` rows + `2×2` I-cache grid with `94.43 µm` left gutter (`MPL-0035` auto-snapped Y `+0.07 µm` onto track grid; expected `MPL-0002` on 53 half-track pins inside `fakeram45` LEF). Screenshot saved: [step2_2_macro_placement_1000x1000.jpg](reports/stage2_floorplan/images/step2_2_macro_placement_1000x1000.jpg).
 
+### 15. `2026-11-29 03:25 IST` | Step 2.3 Tapcell & Endcap Insertion (`2_3_floorplan_tapcell.odb`)
+* **Command**: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/2_3_floorplan_tapcell.odb`
+* **Result**: Completed in **4.54 s** (Peak RAM: **293 MB**, **0 errors**).
+* **Details**:
+  * `ODB-0303`: Cut `699` initial rows (`3,604,743` sites) with `20` macro shapes $\rightarrow$ **`3,007` row segments** (`2,825,107` active sites).
+  * `TAP-0004` / `TAP-0005`: Inserted **`1,398` endcaps** + **`1,932` tapcells** (`TAPCELL_X1`).
+  * Updated area: **`395,494 µm²`** (**`41%` utilization**).
+  * Visually inspected in `openroad -gui` (screenshots saved: [step2_3_tapcell_macro_edge.png](reports/stage2_floorplan/images/step2_3_tapcell_macro_edge.png) & [step2_3_tapcell_zoom.png](reports/stage2_floorplan/images/step2_3_tapcell_zoom.png)).
+
 ---
 
 *Log maintained continuously alongside [PROGRESS_TRACKER.md](PROGRESS_TRACKER.md).*
