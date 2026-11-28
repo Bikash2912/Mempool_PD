@@ -98,7 +98,8 @@ A chronological engineering log of every environment issue, tool error, config d
 * **Files Prepared on Windows**:
   * Updated [config_hier.mk](../ORFS_NANGATE45/config_hier.mk) (`DIE_AREA = 0 0 1000 1000`, `CORE_AREA = 10.07 11.20 989.90 989.80`, `PLACE_PINS_ARGS` left:300-800, `HALO = 10 10`, `CHANNEL = 20 20`).
   * Created [manual_macro_1000x1000.tcl](../ORFS_NANGATE45/manual_macro_1000x1000.tcl) with site-aligned `MY`/`R0` mirrored macro coordinates (`39.90 µm` pin channels, `20.14 µm` back-to-back channels, `94.43 µm` left I/O gutter).
-  * *(Pending execution in Ubuntu/Docker ORFS container for `2_1_floorplan` + `2_2_floorplan_macro` re-run).*
+  * **Executed `2_1_floorplan.odb` (`2026-11-29 02:19 IST`)**: Completed in **51.23 s** (Peak RAM: **721 MB**, `repair_timing`: **3.57 s**) with **0 warnings/errors on snapping** (`IFP-0028` eliminated), **699 rows × 5,157 sites**, **958,861.64 µm²** core area, **`41%` utilization** (`393,380 µm²`), and **`No setup violations found`** at `6.8 ns`.
+  * **Executed `2_2_floorplan_macro.odb` (`2026-11-29 02:35 IST`)**: Sourced `manual_macro_1000x1000.tcl` in `openroad -gui`. All 20 SRAMs verified visually in clean mirrored `MY`/`R0` rows + `2×2` I-cache grid with `94.43 µm` left gutter (`MPL-0035` auto-snapped Y `+0.07 µm` onto track grid; expected `MPL-0002` on 53 half-track pins inside `fakeram45` LEF). Screenshot saved: [step2_2_macro_placement_1000x1000.jpg](reports/stage2_floorplan/images/step2_2_macro_placement_1000x1000.jpg).
 
 ---
 

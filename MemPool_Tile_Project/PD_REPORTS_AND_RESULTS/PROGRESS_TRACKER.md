@@ -50,19 +50,20 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
 
 ### 🔄 Stage 2: Manual Floorplanning & Macro Placement (`IN PROGRESS`)
 
-- [x] **Step 2.1: Die, Core, Tracks & Pre-Place Timing Check (`2_1_floorplan.odb`) — COMPLETE ✅**
+- [x] **Step 2.1: Die, Core, Tracks & Pre-Place Timing Check (`2_1_floorplan.odb`) — COMPLETE ✅ (Updated to `1000 × 1000 µm`)**
   - Command: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/2_1_floorplan.odb`
-  - Runtime: **40.85 s** | Peak RAM: **715 MB** | Errors: **0**
-  - Die BBox: `(0, 0)` to `(2000, 2000) um` ($4.0\text{ mm}^2$)
-  - Core BBox: `(10.070, 11.200)` to `(1989.870, 1989.400) um` ($3,916,440\ \mu\text{m}^2$, 1,413 placement rows)
-  - Tie Cells Inserted: `847 LOGIC0_X1`, `6 LOGIC1_X1` (Total instances: **138,278**)
-  - Design Area: **$393,380\ \mu\text{m}^2$** | Effective Utilization: **10.04%**
-  - Setup WNS / TNS: **0.000 ns / 0.000 ns** (`[INFO RSZ-0098] No setup violations found`)
-  - Est. Power: **77.94 mW** | Est. $F_{\max}$: **320.47 MHz**
+  - Runtime: **51.23 s** | Peak RAM: **721 MB** | Errors: **0** | Zero site-snapping warnings (`IFP-0028` resolved)
+  - Die BBox: `(0, 0)` to `(1000, 1000) um` ($1.0\text{ mm}^2$)
+  - Core BBox: `(10.070, 11.200)` to `(989.900, 989.800) um` ($958,861.64\ \mu\text{m}^2$, **699 rows × 5,157 sites**)
+  - Tie Cells Inserted: `847 LOGIC0_X1`, `6 LOGIC1_X1`
+  - Design Area: **$393,380\ \mu\text{m}^2$** | Effective Utilization: **41%**
+  - Setup WNS: **0.000 ns** (`[INFO RSZ-0098] No setup violations found`, `repair_timing`: 3.57 s)
 
-- [ ] **Step 2.2: Manual Macro Placement (`2_2_floorplan_macro.odb`)** — *Resizing Die from `2000×2000` (`10%`) $\rightarrow$ Practical `1000×1000 µm` (`~41%`)*
-  - Earlier `2000×2000` manual placement saved as baseline (`results/stage2_floorplan/2_2_floorplan_macro.tcl` & `.def`).
-  - **2026-11-29 (`1000×1000` Practical Target):** Updated [config_hier.mk](../ORFS_NANGATE45/config_hier.mk) + generated site-aligned 20-macro script [manual_macro_1000x1000.tcl](../ORFS_NANGATE45/manual_macro_1000x1000.tcl) (`MY`/`R0` mirrored pairs, `39.90 µm` pin channels, `20.14 µm` back-to-back channels, `94.43 µm` left I/O gutter for `left:300-800`). Pending re-run of `2_1` & `2_2` in Docker.
+- [x] **Step 2.2: Manual Macro Placement (`2_2_floorplan_macro.odb`) — COMPLETE ✅ (`1000 × 1000 µm` Compact Practical Die)**
+  - Script executed in GUI: [manual_macro_1000x1000.tcl](../ORFS_NANGATE45/manual_macro_1000x1000.tcl) (`MY`/`R0` mirrored pairs, `39.90 µm` pin channels, `20.14 µm` back-to-back channels, `94.43 µm` left I/O gutter for `left:300-800`).
+  - Visually verified all 20 macros placed cleanly inside `CORE_AREA` (`MPL-0035` auto-snapped Y by `+0.07 µm` to half-track `30.870`/`800.870 µm`; normal `MPL-0002` on 53 off-track `fakeram45` pins).
+  - Earlier `2000×2000` manual placement kept archived in `results/stage2_floorplan/2_2_floorplan_macro.tcl` & `.def`.
+  - ![Step 2.2 Macro Placement 1000x1000](reports/stage2_floorplan/images/step2_2_macro_placement_1000x1000.jpg)
 
 - [ ] **Step 2.3: Tapcell & Welltie Insertion (`2_3_floorplan_tapcell.odb`)** — *Up Next*
 

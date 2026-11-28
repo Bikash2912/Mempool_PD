@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-11-29 01:46 IST`
+> **Last Updated:** `2026-11-29 03:16 IST`
 
 ---
 
@@ -34,6 +34,7 @@
 1. `2026-11-28 23:24 IST` — [Hierarchical Synthesis — Keep Size Threshold (`SYNTH_MINIMUM_KEEP_SIZE` / `MAX_UNGROUP_SIZE`)](#concept-1-hierarchical-synthesis--keep-size-threshold)
 2. `2026-11-29 00:34 IST` — [SDC Timing Constraints (`mempool_tile_wrap.sdc` / `1_synth.sdc`)](#concept-2-sdc-timing-constraints-mempool_tile_wrapsdc--1_synthsdc)
 3. `2026-11-29 01:16 IST` — [Stage 2 Floorplan Sequence & Step 2.1 (`2_1_floorplan`)](#concept-3-stage-2-floorplan-sequence--step-21-2_1_floorplan)
+4. `2026-11-29 02:36 IST` — [Step 2.2 Macro Placement GUI Verification (`MPL-0035` & `MPL-0002`)](#concept-4-step-22-macro-placement-gui-verification-mpl-0035--mpl-0002)
 
 ---
 
@@ -55,6 +56,12 @@
 | **Q12** | `2026-11-29 01:24 IST` | Will we revisit Step `2_2_floorplan_macro` if placement/PDN fails, and where is `make_tracks.tcl`? | Stage 2.1 / 2.2 — Flow & Collateral | [Go to Q12](#q12-revisiting-2_2-on-failure--where-to-read-make_trackstcl) |
 | **Q13** | `2026-11-29 01:43 IST` | How should we shrink die area from `2000×2000 µm` to a practical, industry-standard size for our design? | Stage 2.1 — Die Sizing & Utilization | [Go to Q13](#q13-practical-die-area-sizing-for-mempool-tile) |
 | **Q14** | `2026-11-29 01:46 IST` | How do `make_tracks.tcl` metal pitches (`0.19 × 0.14 µm`) relate to the `0.19 × 1.40 µm` standard-cell grid? | Stage 2.1 — Routing Tracks | [Go to Q14](#q14-make_trackstcl-metal-pitches-vs-standard-cell-grid) |
+| **Q15** | `2026-11-29 02:10 IST` | What is pitch, standard-cell dimensions, each layer's track/RC size, how rails differ per layer, and why widths grow upward? | Stage 2.1 / 2.4 — Physical Stack & PDN | [Go to Q15](#q15-pitch-stdcell-dimensions-metal110-stack--why-widths-grow-upward) |
+| **Q16** | `2026-11-29 02:18 IST` | Which exact `.tcl` files are used in each Stage 2 Floorplan step (`2_1` through `2_4`)? | Stage 2 — Tcl Script Map | [Go to Q16](#q16-which-tcl-file-runs-in-each-floorplan-step) |
+| **Q17** | `2026-11-29 02:22 IST` | Does Step `2_1` draw VDD/VSS railings or only rows, what else happens in `2_1`, and when does PDN (`2_4`) run? | Stage 2.1 / 2.4 — Rows vs. PDN Order | [Go to Q17](#q17-does-2_1-draw-railings-or-only-rows-and-when-does-pdn-run) |
+| **Q18** | `2026-11-29 02:23 IST` | What is the exact math behind row count (`699`) and site count (`5,157`), and how does automatic `CORE_UTILIZATION` mode work? | Stage 2.1 — Site & Row Math | [Go to Q18](#q18-exact-math-behind-row-count-699--sites-per-row-5157) |
+| **Q19** | `2026-11-29 02:35 IST` | Which script runs Step `2_2` macro placement, and where & why were all 20 SRAM locations/orientations chosen? | Stage 2.2 — Macro Placement | [Go to Q19](#q19-macro-placement-scripts-where--why-every-location-was-chosen) |
+| **Q20** | `2026-11-29 03:16 IST` | Decode all terms in the macro placement `.tcl` files (`R0`, `MX`, `MY`, `R90`, `R180`, `-exact`, `halo`, instance paths, etc.). | Stage 2.2 — Tcl & Orientation Reference | [Go to Q20](#q20-decoding-every-term-in-macro-placement-tcl-files-r0-mx-my-etc) |
 
 ---
 
@@ -77,7 +84,7 @@ When `SYNTH_HIERARCHICAL = 1`, Yosys preserves module hierarchy instead of flatt
 ### Trade-off Table
 
 | Threshold Value | What Happens | Pros | Cons | Good For |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | **Small (100)** | Almost every module stays hierarchical. Many tiny blocks preserved. | Easy to debug, hierarchy readable in reports. | Optimizer can't see across module boundaries $\rightarrow$ **worse timing QoR**. | Early debug, readability. |
 | **Medium (1000–5000)** | Only meaningful functional blocks survive. Small glue logic merges up. | **Best balance** — optimizer flattens trivial modules, major blocks (core, cache, crossbar) stay for placement. | Some medium modules may lose identity. | **Production flows with macro placement.** |
 | **Large / ORFS Default (10000)** | Only large functional blocks ($\ge 10,000$ gate eq.) survive; small/medium modules merge up. | Strong cross-module timing optimization inside major blocks while still keeping top-level macro groupings. | Sub-modules below 10k get merged into parent. | Large multi-core tiles (`mempool_tile` kept **26 major modules**). |
@@ -86,6 +93,7 @@ When `SYNTH_HIERARCHICAL = 1`, Yosys preserves module hierarchy instead of flatt
 ### How It Actually Executed in Our Run
 
 In `/ORFS/flow/scripts/synth.tcl` (captured in [synth_tcl_snippet.tcl](RUN_LOGS_ORFS/ORFS_flow_files/synth_tcl_snippet.tcl)):
+
 ```tcl
 if { [env_var_exists_and_non_empty SYNTH_MINIMUM_KEEP_SIZE] } {
   set ungroup_threshold $::env(SYNTH_MINIMUM_KEEP_SIZE)
@@ -96,7 +104,9 @@ if { [env_var_exists_and_non_empty SYNTH_MINIMUM_KEEP_SIZE] } {
   keep_hierarchy
 }
 ```
+
 Verified directly in [1_2_yosys.log](reports/stage1_synthesis/1_2_yosys.log#L4710-L4723):
+
 ```text
 Keep modules above estimated size of
       10000 gate equivalents
@@ -104,6 +114,7 @@ Keep modules above estimated size of
 ...
 5. Executing KEEP_HIERARCHY pass.
 ```
+
 Even though `MAX_UNGROUP_SIZE` was commented out in `config.mk`/`config_hier.mk`, ORFS's internal flow default set `SYNTH_MINIMUM_KEEP_SIZE = 10000`. That kept **26 major hierarchical modules** (the tile top, I-cache lookup/array, 4 Snitch regfiles, `stream_xbar`, and all 16 SRAM wrappers) while flattening tiny glue blocks.
 
 ---
@@ -111,12 +122,14 @@ Even though `MAX_UNGROUP_SIZE` was commented out in `config.mk`/`config_hier.mk`
 ## Detailed Q&A Log
 
 ### Q1: Does skipping `RTLMP` cause unconnected macro ports?
+
 **Timestamp:** `2026-11-29 00:15 IST`  
 **Stage:** Stage 2.2 — Macro Placement
 
 **Short Answer:** **No!** Skipping `RTLMP` does **not** leave macro ports unconnected. Netlist connectivity is already finished in Stage 1 Synthesis.
 
 **Senior PD Explanation:**
+
 1. **Connectivity vs. Physical Placement are two completely separate things:**
    - During Stage 1 (`Yosys`), the 20 SRAMs (`16x fakeram45_256x32` + `4x fakeram45_64x64`) are instantiated as **blackboxes** in Verilog and wired up in `1_2_yosys.v` and `1_synth.odb`. Every address, data, clock, and write-enable port is already electrically connected in the netlist.
    - Stage 2.2 (`2_2_floorplan_macro` / `RTLMP`) only decides **physical `(X, Y)` coordinates and orientations (`R0`, `MY`, etc.)** for those 20 big SRAM rectangles on the silicon floorplan.
@@ -130,6 +143,7 @@ Even though `MAX_UNGROUP_SIZE` was commented out in `config.mk`/`config_hier.mk`
 ---
 
 ### Q2: Does `#export FLOORPLAN_DEF` auto-calculate die and core area?
+
 **Timestamp:** `2026-11-29 00:15 IST`  
 **Stage:** Stage 2.1 — Floorplan Initialization
 
@@ -145,20 +159,24 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 | **3. Pre-made DEF File** | `FLOORPLAN_DEF = path/to/file.def` | **Frozen import.** Skips coordinate/row creation and directly reads the `DIEAREA`, `ROW`s, and pins from a saved `.def` file. |
 
 **Why `#export FLOORPLAN_DEF` was commented out in our `config.mk` / `config_hier.mk`:**
+
 1. OpenROAD `26Q2` throws a fatal error if both `FLOORPLAN_DEF` and `DIE_AREA`/`CORE_AREA` are active (`Error: Floorplan initialization methods are mutually exclusive, pick one.` — see [HIT_AND_TRIALS_DEBUG_LOG.md](HIT_AND_TRIALS_DEBUG_LOG.md) Entry #10).
 2. The old path `./results/.../2_2_floorplan_io.def` came from an older 2022 ORFS flow where Stage 2.2 created an I/O DEF.
 
 ---
 
 ### Q3: Do we have the `.sdc` file, and does it contain die/core area?
+
 **Timestamp:** `2026-11-29 00:15 IST`  
 **Stage:** Stage 1 & Stage 2 — Timing Constraints
 
 **Short Answer:**
+
 - **Do we have the `.sdc` file?** **Yes** — multiple versions are in the repo!
 - **Does `.sdc` contain die and core area?** **No, never.**
 
 **Senior PD Explanation:**
+
 1. **What `.sdc` actually is (Synopsys Design Constraints):**
    - `.sdc` is **100% about timing, clocks, and electrical design rules** — zero physical `(X, Y)` coordinates!
    - It defines: `create_clock` (`clk_i` and virtual clock `vclk_i`), `set_clock_latency`, `set_clock_uncertainty`, `set_input_delay` / `set_output_delay`, `set_false_path` (`tile_id_i`), `set_case_analysis` (`scan_enable_i = 0`), `set_max_transition`, and `set_max_fanout`.
@@ -174,6 +192,7 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 ---
 
 ### Q4: What inputs flow from Synthesis (Stage 1) into Floorplan (Stage 2)?
+
 **Timestamp:** `2026-11-29 00:15 IST`  
 **Stage:** Stage 1 $\rightarrow$ Stage 2 Handoff
 
@@ -212,6 +231,7 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 ---
 
 ### Q5: Why is `PLACE_DENSITY_LB_ADDON` `0.20` (20%) while standard utilization is 75–80%?
+
 **Timestamp:** `2026-11-29 00:15 IST`  
 **Stage:** Stage 2 / Stage 3 — Core Utilization vs. Placement Density
 
@@ -253,14 +273,17 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 **Full Guide:** [SDC_EXPLAINED.md](reports/stage1_synthesis/SDC_EXPLAINED.md)
 
 ### Key Takeaways
-* **Zero geometry in `.sdc`:** Contains timing, clocks, slews, fanout limits, and mode tie-offs — never `DIE_AREA` or `CORE_AREA`.
-* **Clock (`clk_i`) & Virtual Clock (`vclk_i`):** `6.8000 ns` (`147 MHz`), `80 ps` uncertainty, `70 ps` pre-CTS latency, `40 ps` max clock transition. `vclk_i` has no port because it models external neighboring clocks.
-* **Mode & Static Exclusions:** `set_case_analysis 0 [get_ports scan_enable_i]` selects functional mode; `set_false_path -from tile_id_i_*` ignores static tie-off tile ID pins; `set_max_fanout 16` forces buffer trees on high-fanout nets.
-* **Senior PD Observation:** Our active ORFS bundle SDC uses `1.2 ns` input delay on `rst_ni` (`vclk_i`) and `0.0 ns` on TCDM/AXI ports (whereas original `DESIGN_SOURCE/constraints/mempool_tile_wrap.sdc` budgeted `0.65T`–`0.85T` for multi-tile boundary links).
+
+- **Zero geometry in `.sdc`:** Contains timing, clocks, slews, fanout limits, and mode tie-offs — never `DIE_AREA` or `CORE_AREA`.
+
+- **Clock (`clk_i`) & Virtual Clock (`vclk_i`):** `6.8000 ns` (`147 MHz`), `80 ps` uncertainty, `70 ps` pre-CTS latency, `40 ps` max clock transition. `vclk_i` has no port because it models external neighboring clocks.
+- **Mode & Static Exclusions:** `set_case_analysis 0 [get_ports scan_enable_i]` selects functional mode; `set_false_path -from tile_id_i_*` ignores static tie-off tile ID pins; `set_max_fanout 16` forces buffer trees on high-fanout nets.
+- **Senior PD Observation:** Our active ORFS bundle SDC uses `1.2 ns` input delay on `rst_ni` (`vclk_i`) and `0.0 ns` on TCDM/AXI ports (whereas original `DESIGN_SOURCE/constraints/mempool_tile_wrap.sdc` budgeted `0.65T`–`0.85T` for multi-tile boundary links).
 
 ---
 
 ### Q6: Is there a JSON file in synthesis (`1_synth.json` explained)?
+
 **Timestamp:** `2026-11-29 01:05 IST`  
 **Stage:** Stage 1 — Synthesis (`reports/stage1_synthesis/1_synth.json`)
 
@@ -282,19 +305,22 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 ---
 
 ### Q7: Is `1_synth.json` given to Floorplan, and what exact files go from Synthesis to Floorplan?
+
 **Timestamp:** `2026-11-29 01:14 IST`  
 **Stage:** Stage 1 $\rightarrow$ Stage 2 Handoff
 
 **Short Answer:**
+
 1. **Is `1_synth.json` given to Floorplan?** **No!** `1_synth.json` is strictly a human/dashboard QoR scorecard report. OpenROAD never reads it back as an input.
 2. **Which exact files go FROM Synthesis INTO Floorplan (`2_1_floorplan`)?** **Only two files** (verified from [2_1_floorplan.log](reports/stage2_floorplan/2_1_floorplan.log#L9-L10)):
-   * **`1_synth.odb`** — binary OpenDB database (already holds the linked `1_2_yosys.v` netlist + Tech LEF + NanGate45 cell LEFs + `fakeram45` macro LEFs)
-   * **`1_synth.sdc`** — timing constraints
+   - **`1_synth.odb`** — binary OpenDB database (already holds the linked `1_2_yosys.v` netlist + Tech LEF + NanGate45 cell LEFs + `fakeram45` macro LEFs)
+   - **`1_synth.sdc`** — timing constraints
 
 **Why `.v` and `.json` are NOT read directly by Floorplan:**
-* `1_2_yosys.v` and `1_2_yosys.sdc` were consumed inside Stage 1's OpenROAD link step (`1_synth`) to build `1_synth.odb` and `1_synth.sdc`.
-* `1_synth.json` is output-only (for reporting).
-* **What else Floorplan reads alongside those 2 Synthesis outputs:** `.lib` timing libraries (not stored inside `.odb`), `setRC.tcl`, `make_tracks.tcl`, `fastroute.tcl`, and `DIE_AREA`/`CORE_AREA` from `config_hier.mk`.
+
+- `1_2_yosys.v` and `1_2_yosys.sdc` were consumed inside Stage 1's OpenROAD link step (`1_synth`) to build `1_synth.odb` and `1_synth.sdc`.
+- `1_synth.json` is output-only (for reporting).
+- **What else Floorplan reads alongside those 2 Synthesis outputs:** `.lib` timing libraries (not stored inside `.odb`), `setRC.tcl`, `make_tracks.tcl`, `fastroute.tcl`, and `DIE_AREA`/`CORE_AREA` from `config_hier.mk`.
 
 ---
 
@@ -304,6 +330,7 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 **Stage:** Stage 2 — Floorplan (`2_1` $\rightarrow$ `2_4`)
 
 ### Full Stage 2 Sub-Stage Sequence in ORFS `26Q2`
+
 1. **Step 2.1 (`2_1_floorplan`)** — Die/Core box, standard-cell rows, metal tracks, tie cells, pre-place timing check. *(Done ✅)*
 2. **Step 2.2 (`2_2_floorplan_macro`)** — Macro placement (`RTLMP` or manual `place_macro`) with halos/channels/orientation. *(Placed in GUI ✅)*
 3. **Step 2.3 (`2_3_floorplan_tapcell`)** — Well-tap (`TAPCELL_X1`) & endcap cell insertion for latch-up/well-continuity rules. *(Up Next ⏳)*
@@ -311,14 +338,17 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 *(Note: In ORFS `26Q2`, I/O pin placement moved to Stage 3.2 `3_2_place_iop`!)*
 
 ### Key Takeaways from Step 2.1 ([2_1_floorplan.log](reports/stage2_floorplan/2_1_floorplan.log))
-* **Site Snapping (`IFP-0028`):** Core `(10.0, 10.0)` snapped to `(10.070, 11.200)` because NanGate45 sites are `0.19 × 1.40 µm` (`53 × 0.19 = 10.070`, `8 × 1.40 = 11.200`). Rows alternate `N` and `FS` (flipped) to share VDD/VSS rails.
-* **Routing Tracks (`make_tracks.tcl`):** Lays down legal grid lines on `metal1`–`metal10` before any routing begins.
-* **Tie Cells (`LOGIC0_X1` / `LOGIC1_X1`):** Inserted `847 + 6 = 853` tie cells so `1'b0`/`1'b1` pins never connect directly to raw VDD/VSS rails (prevents gate-oxide breakdown/ESD damage).
-* **Pre-Place Timing (`EST-0027`):** Uses wire-load model estimates (`0.000 ns` setup WNS at `6.8 ns`) since cells are not placed yet.
+
+- **Site Snapping (`IFP-0028`):** Core `(10.0, 10.0)` snapped to `(10.070, 11.200)` because NanGate45 sites are `0.19 × 1.40 µm` (`53 × 0.19 = 10.070`, `8 × 1.40 = 11.200`). Rows alternate `N` and `FS` (flipped) to share VDD/VSS rails.
+
+- **Routing Tracks (`make_tracks.tcl`):** Lays down legal grid lines on `metal1`–`metal10` before any routing begins.
+- **Tie Cells (`LOGIC0_X1` / `LOGIC1_X1`):** Inserted `847 + 6 = 853` tie cells so `1'b0`/`1'b1` pins never connect directly to raw VDD/VSS rails (prevents gate-oxide breakdown/ESD damage).
+- **Pre-Place Timing (`EST-0027`):** Uses wire-load model estimates (`0.000 ns` setup WNS at `6.8 ns`) since cells are not placed yet.
 
 ---
 
 ### Q8: 3D Chip Stack (Substrate, Transistors, VDD/GND Rails & Metal Layers)
+
 **Timestamp:** `2026-11-29 01:24 IST`  
 **Stage:** Overview across Stages 2–6
 
@@ -347,67 +377,74 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 ```
 
 **When you will see each layer in OpenROAD GUI / KLayout:**
-* **Stage 2.1:** Die/Core box & empty `N`/`FS` placement rows (`1,413` rows).
-* **Stage 2.2:** 20 SRAM macro footprints + `metal3` pins.
-* **Stage 2.3:** `TAPCELL_X1` & endcaps placed in the rows (substrate/N-well body ties).
-* **Stage 2.4 (`pdn`):** `metal1` VDD/VSS rails + upper `metal4/7/8/9/10` rings & stripes appear!
-* **Stage 3 (`place`):** All 138k standard cells snap into the rows between the rails.
-* **Stage 5 (`route`):** `metal1`–`metal10` signal wires & vias connect everything.
-* **Stage 6 (`finish` / `KLayout`):** Full GDSII 3D polygon stack.
+
+- **Stage 2.1:** Die/Core box & empty `N`/`FS` placement rows (`1,413` rows).
+- **Stage 2.2:** 20 SRAM macro footprints + `metal3` pins.
+- **Stage 2.3:** `TAPCELL_X1` & endcaps placed in the rows (substrate/N-well body ties).
+- **Stage 2.4 (`pdn`):** `metal1` VDD/VSS rails + upper `metal4/7/8/9/10` rings & stripes appear!
+- **Stage 3 (`place`):** All 138k standard cells snap into the rows between the rails.
+- **Stage 5 (`route`):** `metal1`–`metal10` signal wires & vias connect everything.
+- **Stage 6 (`finish` / `KLayout`):** Full GDSII 3D polygon stack.
 
 ---
 
 ### Q9: Why is utilization 10%, and will the whole design stay 10%?
+
 **Timestamp:** `2026-11-29 01:24 IST`  
 **Stage:** Stage 2.1 — Die Size & Utilization
 
-* **Why 10.04% right now?** In [2_1_floorplan.json](reports/stage2_floorplan/2_1_floorplan.json), `config_hier.mk` sets a massive **`2000 × 2000 µm` (`4 mm²`)** exploratory die:
+- **Why 10.04% right now?** In [2_1_floorplan.json](reports/stage2_floorplan/2_1_floorplan.json), `config_hier.mk` sets a massive **`2000 × 2000 µm` (`4 mm²`)** exploratory die:
   $$\frac{206,189\text{ µm}^2\text{ (stdcells)} + 187,191\text{ µm}^2\text{ (20 SRAMs)}}{3,916,440\text{ µm}^2\text{ (Core Area)}} = \mathbf{10.04\%}$$
-* **Not just PDN — it's the ENTIRE design!** If we keep `2000 × 2000 µm` through Stage 6, the finished chip will remain around **~11–13% utilization** (rising slightly only from tapcells, CTS buffers, and hold/setup fixes; PDN metal sits *above* rows and doesn't consume stdcell site area).
-* **Why we did this & industry standard:** We start on the big `2000 × 2000 µm` canvas so macro placement, PDN, CTS, and routing converge cleanly with zero congestion while learning Stages 2–6. Once clean, you shrink the die toward `config.mk`'s **`1000 × 1000 µm` (`~39.3%`)** or **`~800–850 µm` (`~55–65%`)** for industry silicon-area efficiency!
+- **Not just PDN — it's the ENTIRE design!** If we keep `2000 × 2000 µm` through Stage 6, the finished chip will remain around **~11–13% utilization** (rising slightly only from tapcells, CTS buffers, and hold/setup fixes; PDN metal sits *above* rows and doesn't consume stdcell site area).
+- **Why we did this & industry standard:** We start on the big `2000 × 2000 µm` canvas so macro placement, PDN, CTS, and routing converge cleanly with zero congestion while learning Stages 2–6. Once clean, you shrink the die toward `config.mk`'s **`1000 × 1000 µm` (`~39.3%`)** or **`~800–850 µm` (`~55–65%`)** for industry silicon-area efficiency!
 
 ---
 
 ### Q10: Standard-cell height/width, alternating `N`/`FS` rows & VDD/GND rails
+
 **Timestamp:** `2026-11-29 01:24 IST`  
 **Stage:** Stage 2.1 / 2.4 — Site Grid & Power Rails
 
-* **NanGate45 Site Size (verified in `2_1_floorplan.log` & `2_2_floorplan_macro.def`):**
-  * **Width (1 site):** `0.19 µm` (`380` DBU at `2000 DBU/µm`). Every cell width is an integer multiple of `0.19 µm`.
-  * **Height (1 row):** `1.40 µm` (`2800` DBU). **Every standard cell has the exact same `1.40 µm` height!**
-* **How height relates to VDD/GND rails:**
-  * Every standard cell has a **`VDD` metal1 edge on one side** and a **`VSS (GND)` metal1 edge on the opposite side**.
-  * Because all cells share the exact `1.40 µm` height, snapping them into rows aligns all their power edges into continuous horizontal rails.
-  * **Why rows alternate `N` (Normal) and `FS` (Flipped South):** `ROW_0 (N)` has `VSS` on bottom / `VDD` on top; `ROW_1 (FS)` flips upside-down so `VDD` is on bottom / `VSS` on top. Adjacent rows **share the same `VDD` or `VSS` metal1 rail**, saving area!
+- **NanGate45 Site Size (verified in `2_1_floorplan.log` & `2_2_floorplan_macro.def`):**
+  - **Width (1 site):** `0.19 µm` (`380` DBU at `2000 DBU/µm`). Every cell width is an integer multiple of `0.19 µm`.
+  - **Height (1 row):** `1.40 µm` (`2800` DBU). **Every standard cell has the exact same `1.40 µm` height!**
+- **How height relates to VDD/GND rails:**
+  - Every standard cell has a **`VDD` metal1 edge on one side** and a **`VSS (GND)` metal1 edge on the opposite side**.
+  - Because all cells share the exact `1.40 µm` height, snapping them into rows aligns all their power edges into continuous horizontal rails.
+  - **Why rows alternate `N` (Normal) and `FS` (Flipped South):** `ROW_0 (N)` has `VSS` on bottom / `VDD` on top; `ROW_1 (FS)` flips upside-down so `VDD` is on bottom / `VSS` on top. Adjacent rows **share the same `VDD` or `VSS` metal1 rail**, saving area!
 
 ---
 
 ### Q11: What is a tie cell (`LOGIC0_X1` / `LOGIC1_X1`)?
+
 **Timestamp:** `2026-11-29 01:24 IST`  
 **Stage:** Stage 2.1 — Reliability
 
-* Whenever RTL ties an input pin permanently to constant `0` or `1`, Stage 2.1 inserts protective **`LOGIC0_X1`** (`847` instances) and **`LOGIC1_X1`** (`6` instances) cells instead of shorting transistor gates straight to raw VDD/VSS rails.
-* **Why?** Connecting a delicate MOSFET gate oxide directly to the huge VDD/VSS metal grid causes **ESD / plasma-etching antenna damage and oxide breakdown** during fabrication. Tie cells act as safe clamped buffers near the logic.
+- Whenever RTL ties an input pin permanently to constant `0` or `1`, Stage 2.1 inserts protective **`LOGIC0_X1`** (`847` instances) and **`LOGIC1_X1`** (`6` instances) cells instead of shorting transistor gates straight to raw VDD/VSS rails.
+- **Why?** Connecting a delicate MOSFET gate oxide directly to the huge VDD/VSS metal grid causes **ESD / plasma-etching antenna damage and oxide breakdown** during fabrication. Tie cells act as safe clamped buffers near the logic.
 
 ---
 
 ### Q12: Revisiting `2_2` on failure & where to read `make_tracks.tcl`
+
 **Timestamp:** `2026-11-29 01:24 IST`  
 **Stage:** Stage 2.1 / 2.2
 
-* **Revisiting `2_2`:** Yes! First we will walk through Step `2_2` (`macro_place.tcl`, `2_2_floorplan_macro.tcl`) right next. And if PDN (`2_4`), Placement (`3`), or Routing (`5`) later hits congestion or DRC errors near SRAMs, we just edit the `(X, Y)` coordinates in `2_2_floorplan_macro.tcl` and re-run from Step `2_2` onward without re-running synthesis.
-* **Where `make_tracks.tcl` lives:** Inside the Ubuntu/Docker ORFS container at `/ORFS/flow/platforms/nangate45/make_tracks.tcl` (and `~/ORFS/flow/platforms/nangate45/make_tracks.tcl` on Ubuntu host — not yet copied to Windows).
+- **Revisiting `2_2`:** Yes! First we will walk through Step `2_2` (`macro_place.tcl`, `2_2_floorplan_macro.tcl`) right next. And if PDN (`2_4`), Placement (`3`), or Routing (`5`) later hits congestion or DRC errors near SRAMs, we just edit the `(X, Y)` coordinates in `2_2_floorplan_macro.tcl` and re-run from Step `2_2` onward without re-running synthesis.
+- **Where `make_tracks.tcl` lives:** Inside the Ubuntu/Docker ORFS container at `/ORFS/flow/platforms/nangate45/make_tracks.tcl` (and `~/ORFS/flow/platforms/nangate45/make_tracks.tcl` on Ubuntu host — not yet copied to Windows).
 
 ---
 
 ### Q13: Practical Die Area Sizing for MemPool Tile
+
 **Timestamp:** `2026-11-29 01:43 IST`  
 **Stage:** Stage 2.1 — Die Sizing & Macro Fit Analysis
 
 **Baseline Active Silicon (`2_1_floorplan.json` + `.lef`):**
-* **Stdcells:** `206,189 µm²` (`138,258` instances)
-* **20 SRAM Macros:** `187,191 µm²` (`16 × 60.61×169.40 µm` + `4 × 56.05×102.20 µm`)
-* **Total Instance Area:** **`393,380 µm²`** ($\approx 0.393\text{ mm}^2$) | **I/O Pins:** `1,272` (left edge only)
+
+- **Stdcells:** `206,189 µm²` (`138,258` instances)
+- **20 SRAM Macros:** `187,191 µm²` (`16 × 60.61×169.40 µm` + `4 × 56.05×102.20 µm`)
+- **Total Instance Area:** **`393,380 µm²`** ($\approx 0.393\text{ mm}^2$) | **I/O Pins:** `1,272` (left edge only)
 
 **Practical Die Options Compared:**
 
@@ -419,23 +456,168 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 | **Aggressive Compact** | `850 × 850` | `~687k` | `~57.2%` | `~41.2%` | Very tight around 20 SRAMs + 1,272 left-edge pins; high DRC risk |
 
 **Why ~41% starting (`1000 × 1000 µm`) is practical here (instead of 70–75%):**
+
 1. Nearly **half (`47.6%`) of active area is 20 hard SRAM macros** requiring `10 µm` halos and `20–40 µm` routing channels.
 2. **All `1,272` I/O pins** sit on **one edge (`left:300-800`)**, concentrating heavy crossbar routing near the left edge.
 3. **No re-synthesis needed:** Changing `DIE_AREA`/`CORE_AREA` only re-runs Stage 2.1 (`~41 s`) and macro placement (`2_2`) using existing `1_synth.odb`.
 
-<!-- NEW ENTRIES GO BELOW THIS LINE -->
-
 ---
 
 ### Q14: `make_tracks.tcl` Metal Pitches vs. Standard-Cell Grid
+
 **Timestamp:** `2026-11-29 01:46 IST`  
 **Stage:** Stage 2.1 — Routing Track Geometry ([make_tracks.tcl](../RUN_LOGS_ORFS/ORFS_flow_files/make_tracks.tcl))
 
-* **Bottom routing layers (`metal1`–`metal3`) match the cell grid 1:1:**
-  * `-x_pitch 0.19` (`-x_offset 0.095`) = **exact 1× NanGate45 site width (`0.19 µm`)**, centered in the middle of each site!
-  * `-y_pitch 0.14` (`-y_offset 0.07`) = **exact `1/10` of cell height (`1.40 µm / 10 = 0.14 µm`)**, which is why the NanGate45 site is literally named `FreePDK45_38x28_10R...` (`10R` = **10 horizontal routing tracks per row**)!
-* **Middle routing layers (`metal4`–`metal6`):** `0.28 µm` pitch (`2×` vertical track pitch) — wider wires, lower resistance for medium/long signal buses.
-* **Upper power/clock layers (`metal7`–`metal8`: `0.8 µm` pitch; `metal9`–`metal10`: `1.6 µm` pitch):** Coarse wide tracks reserved for PDN power rings, straps, and global clock distribution.
+- **Bottom routing layers (`metal1`–`metal3`) match the cell grid 1:1:**
+  - `-x_pitch 0.19` (`-x_offset 0.095`) = **exact 1× NanGate45 site width (`0.19 µm`)**, centered in the middle of each site!
+  - `-y_pitch 0.14` (`-y_offset 0.07`) = **exact `1/10` of cell height (`1.40 µm / 10 = 0.14 µm`)**, which is why the NanGate45 site is literally named `FreePDK45_38x28_10R...` (`10R` = **10 horizontal routing tracks per row**)!
+- **Middle routing layers (`metal4`–`metal6`):** `0.28 µm` pitch (`2×` vertical track pitch) — wider wires, lower resistance for medium/long signal buses.
+- **Upper power/clock layers (`metal7`–`metal8`: `0.8 µm` pitch; `metal9`–`metal10`: `1.6 µm` pitch):** Coarse wide tracks reserved for PDN power rings, straps, and global clock distribution.
+
+---
+
+### Q15: Pitch, StdCell Dimensions, Metal1–10 Stack & Why Widths Grow Upward
+
+**Timestamp:** `2026-11-29 02:10 IST`  
+**Stage:** Stage 2.1 / Stage 2.4 — Physical Geometry & Metal Stack
+
+1. **What is Pitch?**
+   - **Pitch = center-to-center distance between adjacent parallel wires (or sites)** (`Pitch = Min Width + Min Spacing`). Keeping pins/wires on pitch prevents DRC spacing shorts and ensures vias land cleanly on track intersections.
+2. **Standard-Cell Dimensions (`FreePDK45_38x28_10R_NP_162NW_34O`):**
+   - **Height = `1.40 µm`** (`2800` DBU) — identical for all single-height standard cells (`10` horizontal `metal1–3` tracks fit per cell height: `10 × 0.14 = 1.40 µm`, hence `10R`).
+   - **Width = integer multiple of `0.19 µm`** (`380` DBU site width) depending on logic complexity & drive strength (`X1`, `X2`, `X4`).
+3. **Every Metal Layer's Track Pitch, Tech LEF Width & Unit Resistance (`make_tracks.tcl`, `NangateOpenCellLibrary.tech.lef` saved in [nangate45_tech_lef_metals.txt](../RUN_LOGS_ORFS/ORFS_flow_files/nangate45_tech_lef_metals.txt), & `2_1_floorplan.log`):**
+
+   | Layer | Tech LEF Min Width (`µm`) | Tech LEF Min Spacing (`µm`) | X Pitch (`µm`) | Y Pitch (`µm`) | Unit R (`kΩ/µm`) | Primary Role |
+   | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+   | **`metal1`** | `0.07` | `0.065` | `0.19` | `0.14` | `5.43e-3` | Stdcell VDD/VSS horizontal follow-pin rails & internal cell pins |
+   | **`metal2`** | `0.07` | `0.07` | `0.19` | `0.14` | `3.57e-3` | Short local cell-to-cell signal routing |
+   | **`metal3`** | `0.07` | `0.07` | `0.19` | `0.14` | `3.57e-3` | Local signal routing & SRAM macro signal pins (`metal3`) |
+   | **`metal4–6`** | `0.14` | `0.14` | `0.28` | `0.28` | `1.50e-3` | Medium/long signal buses + intermediate power straps (`metal4`) |
+   | **`metal7–8`** | *(coarse)* | *(coarse)* | `0.80` | `0.80` | `1.88e-4` | Thick vertical/horizontal power straps (`metal7`) & global clock spine |
+   | **`metal9–10`** | *(coarse)* | *(coarse)* | `1.60` | `1.60` | `3.75e-5` | Top core VDD/VSS power rings & main power grid (~145× lower R than M1!) |
+
+4. **Are Power Railings Different Per Layer, and Why Do Widths Increase Upward?**
+   - **Railings vs. Mesh:** Standard-cell **`VDD`/`VSS` follow-pin rails exist ONLY on `metal1`** along every `1.40 µm` `N`/`FS` row boundary. Upper layers (`metal4`, `metal7`–`metal10`) instead carry wide **Power Straps / Rings** spaced tens of microns apart, dropping vertical via stacks down to feed `metal1`.
+   - **Why widths grow upward (`M1` $\rightarrow$ `M10`):**
+     1. **IR Drop & Electromigration:** Narrow `M1` (`5.43e-3 kΩ/µm`) cannot carry chip-wide current across `1000 µm` without huge voltage drop or electromigration failure; wide thick `M9–M10` (`3.75e-5 kΩ/µm`) carry global current cleanly.
+     2. **Pin Density vs. Speed:** `M1–M3` must stay skinny (`0.19/0.14 µm` pitch) to squeeze into dense transistor pins; `M4–M6` widen to cut `RC` delay on long cross-chip signal wires.
+
+---
+
+### Q16: Which `.tcl` File Runs in Each Floorplan Step?
+
+**Timestamp:** `2026-11-29 02:18 IST`  
+**Stage:** Stage 2 — Complete Tcl Execution Map
+
+ORFS separates **Flow Scripts** (`/ORFS/flow/scripts/*.tcl`, generic flow logic) from **Platform Scripts** (`/ORFS/flow/platforms/nangate45/*.tcl`, NanGate45-specific PDK rules) and **Design Scripts** (`./designs/nangate45/mempool_tile/*.tcl`, our custom overrides):
+
+| Step | Target | Flow Script (`/ORFS/flow/scripts/`) | Platform / Design Tcl Used | Purpose |
+| :---: | :--- | :--- | :--- | :--- |
+| **2.1** | `2_1_floorplan.odb` | `floorplan.tcl` *(ORFS Stage 2.1)* | `platforms/nangate45/setRC.tcl`, `make_tracks.tcl`, `fastroute.tcl` *(verified in `2_1_floorplan.log`)* | Die/Core box, rows, tracks, RC table, tie cells, pre-place timing |
+| **2.2** | `2_2_floorplan_macro.odb` | `macro_place.tcl` + `macro_place_util.tcl` *(auto default)* | **`designs/nangate45/mempool_tile/manual_macro_1000x1000.tcl`** *(our manual override)* | Places all 20 SRAM macros (`MY`/`R0`) cleanly without `rtl_macro_placer` overriding us |
+| **2.3** | `2_3_floorplan_tapcell.odb` | `tapcell.tcl` | `platforms/nangate45/tapcell.tcl` (`TAPCELL_TCL`, *verified in `platforms/nangate45/config.mk`*) | Inserts `TAPCELL_X1` well-ties and endcaps across core rows |
+| **2.4** | `2_4_floorplan_pdn.odb` | `pdn.tcl` | `platforms/nangate45/grid_strategy-M1-M4-M7.tcl` (`PDN_TCL`, *verified in `platforms/nangate45/config.mk`*) | Builds VDD/VSS rings, power stripes, and `metal1` stdcell rails |
+
+*(Note: `platforms/nangate45/fakeram.tcl` is just a helper/reference script in the PDK folder and is not executed during `make`.)*
+
+---
+
+### Q17: Does `2_1` draw railings or only rows, and when does PDN run?
+
+**Timestamp:** `2026-11-29 02:22 IST`  
+**Stage:** Stage 2.1 $\rightarrow$ Stage 2.4 Ordering
+
+1. **No physical metal VDD/VSS railings are drawn in Step `2_1`!**
+   - Step `2_1` only lays down the **empty Placement Row Grid (`699` alternating `N`/`FS` rows)** + **invisible Routing Tracks (`make_tracks.tcl`)** — i.e., the *blueprint* showing where cells and future rails will sit.
+   - The **actual metal VDD/VSS rails (`metal1` follow-pins) and `metal4/5/6/7` power mesh** are drawn later in **Step `2_4` (`2_4_floorplan_pdn`)** by `pdngen`.
+2. **Complete checklist of everything Step `2_1` actually did:**
+   - Loaded `.lib` timing files, `1_synth.odb`, `1_synth.sdc`, and `setRC.tcl` wire RC tables.
+   - Built `DIE_AREA` (`1000 × 1000 µm`) & `CORE_AREA` (`10.07, 11.20` to `989.90, 989.80`), creating `699 × 5,157` alternating `N`/`FS` sites.
+   - Created `metal1`–`metal10` track grids (`make_tracks.tcl`) & Global Route layer rules (`fastroute.tcl`).
+   - Inserted **`853` tie cells** (`847 LOGIC0_X1` + `6 LOGIC1_X1`).
+   - Ran `repair_timing` pre-place sanity check using wire-load models (`No setup violations found` at `6.8 ns`).
+3. **Where PDN (`2_4`) sits in the flow:**
+   - PDN is the **final sub-step inside Stage 2 (`2_1` Die/Rows $\rightarrow$ `2_2` Macros $\rightarrow$ `2_3` Tapcells $\rightarrow$ `2_4` PDN)**, right **before** Stage 3 (Standard-Cell Placement).
+   - **Why this exact order?** `pdngen` needs macro locations (`2_2`) to build macro power straps (`metal5`/`metal6`) and cut rows (`2_3`) to lay `metal1` rails — and Placement (`Stage 3`) / Routing (`Stage 5`) must see the fixed power grid beforehand so signal wires don't short into VDD/VSS.
+
+---
+
+### Q18: Exact Math Behind Row Count (`699`) & Sites Per Row (`5,157`)
+
+**Timestamp:** `2026-11-29 02:23 IST` *(Updated `2026-11-29 02:35 IST` with Automatic `CORE_UTILIZATION` Mode)*  
+**Stage:** Stage 2.1 — Geometry & Site Grid Math
+
+- **Manual Mode (`DIE_AREA` + `CORE_AREA` — what we used):**
+  - Row and site counts come **strictly from `CORE_AREA` geometry $\div$ PDK site size** (`0.19 × 1.40 µm`), NOT synthesis directly. Synthesis only guides *you* on how big to choose `DIE_AREA`/`CORE_AREA`.
+- **Automatic Mode (`CORE_UTILIZATION` + optional `CORE_ASPECT_RATIO`, `CORE_MARGIN`):**
+  - If you do **not** hardcode `DIE_AREA`/`CORE_AREA`, OpenROAD reads the synthesized active silicon area (`393,380 µm²` from `1_synth.odb` + tie cells) and automatically calculates:
+    $$\text{CORE\_AREA} = \frac{\text{Total Synthesized Instance Area}}{\text{CORE\_UTILIZATION}}$$
+    *(e.g., setting `CORE_UTILIZATION = 50` $\rightarrow$ `CORE_AREA ≈ 786,760 µm²`), adds `CORE_MARGIN` around it for `DIE_AREA`, and **then** divides that auto-generated `CORE_AREA` into rows (`÷ 1.40 µm`) and sites (`÷ 0.19 µm`).*
+- **Exact Verified Math (`1000 × 1000 µm`, Core BBox `(10.070, 11.200)` to `(989.900, 989.800)`):**
+  - **1 Site Size:** $0.19\text{ µm (W)} \times 1.40\text{ µm (H)} = \mathbf{0.266\ \mu\text{m}^2}$
+  - **Rows (Y):** $(989.800 - 11.200) / 1.400 = 978.600 / 1.400 = \mathbf{699\ \text{rows}}$
+  - **Sites/Row (X):** $(989.900 - 10.070) / 0.190 = 979.830 / 0.190 = \mathbf{5,157\ \text{sites}}$
+  - **Total Sites:** $699 \times 5,157 = \mathbf{3,604,743\ \text{sites}}$
+  - **Core Area Check:** $3,604,743 \times 0.266\ \mu\text{m}^2 = \mathbf{958,861.638\ \mu\text{m}^2}$ (matches `IFP-0102` to the exact thousandth of a $\mu\text{m}^2$!)
+
+---
+
+### Q19: Macro Placement Scripts — Where & Why Every Location Was Chosen
+
+**Timestamp:** `2026-11-29 02:35 IST`  
+**Stage:** Stage 2.2 — Macro Placement (`2_2_floorplan_macro`)
+
+1. **Which Scripts Are Involved:**
+   - **ORFS Automatic Default:** `/ORFS/flow/scripts/macro_place.tcl` $\rightarrow$ `/ORFS/flow/scripts/macro_place_util.tcl` (runs `rtl_macro_placer` even if `MACRO_PLACEMENT_TCL` is set).
+   - **Our Manual Override Script (`1000 × 1000 µm`):** [manual_macro_1000x1000.tcl](../ORFS_NANGATE45/manual_macro_1000x1000.tcl) (executed inside `openroad -gui` to generate `2_2_floorplan_macro.odb`, `.tcl`, `.def`).
+2. **Where & Why Every Macro Location & Orientation Was Chosen:**
+   - **Why `MY` & `R0` Mirroring (`fakeram45_*.lef` discovery):** In `R0`, all `metal3` signal pins of both `fakeram45_256x32` (`60.61 × 169.40 µm`) and `fakeram45_64x64` (`56.05 × 102.20 µm`) sit strictly on the **LEFT edge (`X = 0.000`)**. Pairing **`MY`** (pins on Right) facing **`R0`** (pins on Left) creates shared **`39.90 µm` pin-access highways**, while pinless backs sit **`20.14 µm`** apart (`>= MACRO_PLACE_CHANNEL = 20 20`). Both `MY` and `R0` also match `grid_strategy-M1-M4-M7.tcl`'s `CORE_macro_grid_1` (`metal4→5→6→7` PDN).
+   - **16 Data Banks (`gen_banks_0..7` at `Y = 30.80`, `gen_banks_8..15` at `Y = 800.80`):**
+     - **Perimeter Top/Bottom Layout:** Keeps the entire central **`~733 × 600 µm`** core wide open for the 4 Snitch cores + `stream_xbar` interconnect.
+     - **Clear of `left:300-800` I/O Pins:** Bottom banks end at `Y = 200.20` (`< 300`); Top banks start at `Y = 800.80` (`> 800`).
+     - **`19.60 µm` Core Margins & Site Alignment:** Leaves `10 µm` halo + PDN ring space (`30.80 = 22 × 1.40`, `800.80 = 572 × 1.40`, all X coordinates exact multiples of `0.19 µm`).
+   - **4 I-Cache Slices (`X = 104.50, 200.45`, `Y = 380.80, 511.00`, `MY`):**
+     - **Close to Core Instruction Fetch:** Placed in a tight `2×2` cluster right beside the center cores with **`MY`** pointing pins **Right** directly toward the cores (`39.90 µm` X channel, `28.00 µm` Y gap).
+     - **`94.43 µm` Left Gutter (`104.50 - 10.07`):** Keeps a wide open routing highway behind all `1,272` left-edge I/O pins (`left:300-800`) so boundary wires never slam into macro `metal1–metal4` blockages.
+
+---
+
+## Concept 4: Step 2.2 Macro Placement GUI Verification (`MPL-0035` & `MPL-0002`)
+
+**Timestamp:** `2026-11-29 02:36 IST`  
+**Stage:** Stage 2.2 — Macro Placement (`2_2_floorplan_macro`)  
+**Screenshot:** [step2_2_macro_placement_1000x1000.jpg](reports/stage2_floorplan/images/step2_2_macro_placement_1000x1000.jpg)
+
+- **`[INFO MPL-0035]` Half-Track Snapping (`30.80` $\rightarrow$ `30.870 µm`):** OpenROAD's `place_macro` shifted Y by `+0.07 µm` (`0.070 = metal3 -y_offset` from `make_tracks.tcl`) so even-numbered SRAM pins align squarely onto `0.14 µm` `metal3` tracks.
+- **`[WARNING MPL-0002]` (`53 out of ... pins` off-track):** In `fakeram45_256x32.lef`, consecutive pins sit `1.47 µm` apart (`10.5 × 0.14 µm`). That means **half the pins** sit on-grid (`k × 0.14`) while **half** sit at half-grid (`(k + 0.5) × 0.14`). No macro shift can put both halves on `0.14` pitch simultaneously, so `MPL-0002` is completely normal for FakeRAM45 LEFs; Detailed Route (`TritonRoute`) connects them cleanly with short jogs/vias.
+
+---
+
+### Q20: Decoding Every Term in Macro Placement Tcl Files (`R0`, `MX`, `MY`, etc.)
+**Timestamp:** `2026-11-29 03:16 IST`  
+**Stage:** Stage 2.2 — Macro Placement Syntax & LEF Orientations
+
+#### 1. All 8 LEF/DEF Orientations (Assuming Pins on LEFT Edge in `R0`)
+*(Think of `MX` = Mirror across X-axis [vertical flip]; `MY` = Mirror across Y-axis [horizontal left-right flip]!)*
+
+| Orientation | Geometric Meaning | Where Pins Move (for `fakeram45`) | PDN Grid Group (`grid_strategy-M1-M4-M7.tcl`) |
+| :---: | :--- | :--- | :--- |
+| **`R0`** | Rotate `0°` (default) | **LEFT edge** | `CORE_macro_grid_1` (`M4→M5→M6→M7`) |
+| **`MY`** | Mirror across Y-axis (flip Left $\leftrightarrow$ Right) | **RIGHT edge** | `CORE_macro_grid_1` |
+| **`MX`** | Mirror across X-axis (flip Top $\leftrightarrow$ Bottom) | **LEFT edge** (upside-down) | `CORE_macro_grid_1` |
+| **`R180`** | Rotate `180°` (same as `MX` + `MY`) | **RIGHT edge** (upside-down) | `CORE_macro_grid_1` |
+| **`R90`** | Rotate `90°` CCW (`W`/`H` swap!) | **BOTTOM edge** | `CORE_macro_grid_2` (`M4→M6→M7`) |
+| **`R270`** | Rotate `270°` CCW (`W`/`H` swap!) | **TOP edge** | `CORE_macro_grid_2` |
+| **`MXR90`** | Flip X (`MX`), then rotate `90°` CCW | **TOP edge** (mirrored) | `CORE_macro_grid_2` |
+| **`MYR90`** | Flip Y (`MY`), then rotate `90°` CCW | **BOTTOM edge** (mirrored) | `CORE_macro_grid_2` |
+
+#### 2. `place_macro` Flags & Path Terms
+* **`-macro_name "i_tile/gen_banks_0__mem_bank/genblk1_sram_instance"`**: Hierarchical OpenDB path (`/` = hierarchy divider; `gen_banks_0__mem_bank` = SystemVerilog `generate` block flattened by Yosys with `__`).
+* **`-location {X Y}`**: Always the **lower-left corner `(X_min, Y_min)`** in microns (even when mirrored!).
+* **`-exact`** *(optional)*: Forces exact `(X, Y)` coordinates without snapping pins onto track grid (skips the `+0.07 µm` `MPL-0035` auto-shift).
+* **`-allow_overlap`** *(optional)*: Allows overlapping macros/halos (debug only).
+* **`SYMMETRY X Y R90`** *(in `.lef`)*: Lists legal flips/rotations permitted by the foundry/PDK rules for that macro.
+* **`macro_place_util.tcl` RTLMP flags**: `MACRO_PLACE_HALO` (`-halo_width/height`: cell-free buffer around macros), `RTLMP_*_WT` (`area`, `wirelength`, `outline`, `boundary`, `notch` simulated-annealing weights), `place_density_with_lb_addon` (`-target_util`), and `swapMaster` (`MACRO_WRAPPERS`).
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
-
