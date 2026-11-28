@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-11-29 01:43 IST`
+> **Last Updated:** `2026-11-29 01:46 IST`
 
 ---
 
@@ -54,6 +54,7 @@
 | **Q11** | `2026-11-29 01:24 IST` | What is a tie cell (`LOGIC0_X1` / `LOGIC1_X1`) and why not wire straight to VDD/GND? | Stage 2.1 — Reliability | [Go to Q11](#q11-what-is-a-tie-cell-logic0_x1--logic1_x1) |
 | **Q12** | `2026-11-29 01:24 IST` | Will we revisit Step `2_2_floorplan_macro` if placement/PDN fails, and where is `make_tracks.tcl`? | Stage 2.1 / 2.2 — Flow & Collateral | [Go to Q12](#q12-revisiting-2_2-on-failure--where-to-read-make_trackstcl) |
 | **Q13** | `2026-11-29 01:43 IST` | How should we shrink die area from `2000×2000 µm` to a practical, industry-standard size for our design? | Stage 2.1 — Die Sizing & Utilization | [Go to Q13](#q13-practical-die-area-sizing-for-mempool-tile) |
+| **Q14** | `2026-11-29 01:46 IST` | How do `make_tracks.tcl` metal pitches (`0.19 × 0.14 µm`) relate to the `0.19 × 1.40 µm` standard-cell grid? | Stage 2.1 — Routing Tracks | [Go to Q14](#q14-make_trackstcl-metal-pitches-vs-standard-cell-grid) |
 
 ---
 
@@ -421,6 +422,20 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 1. Nearly **half (`47.6%`) of active area is 20 hard SRAM macros** requiring `10 µm` halos and `20–40 µm` routing channels.
 2. **All `1,272` I/O pins** sit on **one edge (`left:300-800`)**, concentrating heavy crossbar routing near the left edge.
 3. **No re-synthesis needed:** Changing `DIE_AREA`/`CORE_AREA` only re-runs Stage 2.1 (`~41 s`) and macro placement (`2_2`) using existing `1_synth.odb`.
+
+<!-- NEW ENTRIES GO BELOW THIS LINE -->
+
+---
+
+### Q14: `make_tracks.tcl` Metal Pitches vs. Standard-Cell Grid
+**Timestamp:** `2026-11-29 01:46 IST`  
+**Stage:** Stage 2.1 — Routing Track Geometry ([make_tracks.tcl](../RUN_LOGS_ORFS/ORFS_flow_files/make_tracks.tcl))
+
+* **Bottom routing layers (`metal1`–`metal3`) match the cell grid 1:1:**
+  * `-x_pitch 0.19` (`-x_offset 0.095`) = **exact 1× NanGate45 site width (`0.19 µm`)**, centered in the middle of each site!
+  * `-y_pitch 0.14` (`-y_offset 0.07`) = **exact `1/10` of cell height (`1.40 µm / 10 = 0.14 µm`)**, which is why the NanGate45 site is literally named `FreePDK45_38x28_10R...` (`10R` = **10 horizontal routing tracks per row**)!
+* **Middle routing layers (`metal4`–`metal6`):** `0.28 µm` pitch (`2×` vertical track pitch) — wider wires, lower resistance for medium/long signal buses.
+* **Upper power/clock layers (`metal7`–`metal8`: `0.8 µm` pitch; `metal9`–`metal10`: `1.6 µm` pitch):** Coarse wide tracks reserved for PDN power rings, straps, and global clock distribution.
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 

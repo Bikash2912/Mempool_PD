@@ -16,10 +16,10 @@ export RTLMP_MIN_INST = 1000
 export RTLMP_MAX_MACRO = 12
 export RTLMP_MIN_MACRO = 4
 
-# These values must be multiples of placement site
-export DIE_AREA    = 0 0 2000 2000
-export CORE_AREA   = 10 10 1990 1990
-export PLACE_PINS_ARGS = -exclude left:0-600 -exclude left:1400-2000 -exclude right:* -exclude top:* -exclude bottom:*
+# Practical 1000x1000 um Die (~41% starting util), snapped to 0.19 x 1.40 um site grid
+export DIE_AREA    = 0 0 1000 1000
+export CORE_AREA   = 10.07 11.20 989.90 989.80
+export PLACE_PINS_ARGS = -exclude left:0-300 -exclude left:800-1000 -exclude right:* -exclude top:* -exclude bottom:*
 
-export MACRO_PLACE_HALO = 5 5
-export MACRO_PLACE_CHANNEL = 10 10
+export MACRO_PLACE_HALO = 10 10
+export MACRO_PLACE_CHANNEL = 20 20

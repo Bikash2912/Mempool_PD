@@ -60,11 +60,9 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
   - Setup WNS / TNS: **0.000 ns / 0.000 ns** (`[INFO RSZ-0098] No setup violations found`)
   - Est. Power: **77.94 mW** | Est. $F_{\max}$: **320.47 MHz**
 
-- [ ] **Step 2.2: Manual Macro Placement (`2_2_floorplan_macro.odb`)** — *Placed in GUI; pending save*
-  - Strategy: Mirrored pin-facing pairs along Top/Bottom + I-Cache on Left-Center (keeping `left:600-1400` clear for 1,272 I/O pins).
-  - **4 I-Cache Slices (`fakeram45_64x64`, `MY` orient -> pins face Right/Inward)**: `{160,820}`, `{160,980}`, `{280,820}`, `{280,980}`.
-  - **Banks 0–7 Bottom Row (`Y = 50`, alternating `MY`/`R0`)**: `X = 450, 590, 690, 830, 930, 1070, 1170, 1310` ($79.4\ \mu\text{m}$ pin channels, $39.4\ \mu\text{m}$ back-to-back).
-  - **Banks 8–15 Top Row (`Y = 1780`, alternating `MY`/`R0`)**: `X = 450, 590, 690, 830, 930, 1070, 1170, 1310`.
+- [ ] **Step 2.2: Manual Macro Placement (`2_2_floorplan_macro.odb`)** — *Resizing Die from `2000×2000` (`10%`) $\rightarrow$ Practical `1000×1000 µm` (`~41%`)*
+  - Earlier `2000×2000` manual placement saved as baseline (`results/stage2_floorplan/2_2_floorplan_macro.tcl` & `.def`).
+  - **2026-11-29 (`1000×1000` Practical Target):** Updated [config_hier.mk](../ORFS_NANGATE45/config_hier.mk) + generated site-aligned 20-macro script [manual_macro_1000x1000.tcl](../ORFS_NANGATE45/manual_macro_1000x1000.tcl) (`MY`/`R0` mirrored pairs, `39.90 µm` pin channels, `20.14 µm` back-to-back channels, `94.43 µm` left I/O gutter for `left:300-800`). Pending re-run of `2_1` & `2_2` in Docker.
 
 - [ ] **Step 2.3: Tapcell & Welltie Insertion (`2_3_floorplan_tapcell.odb`)** — *Up Next*
 

@@ -90,4 +90,16 @@ A chronological engineering log of every environment issue, tool error, config d
 
 ---
 
+## 📅 2026-11-29 (Day 5): Practical Die Shrink (`2000×2000` $\rightarrow$ `1000×1000 µm`) & Flow Audit
+
+### 14. `2026-11-29 01:46 IST` | Shrinking Die Area From `2000×2000 µm` (`10%`) to `1000×1000 µm` (`~41%`)
+* **Reason**: `config_hier.mk`'s exploratory `2000 × 2000 µm` (`4.0 mm²`) floorplan gave only **`10.04%` total utilization** (`5.53%` stdcell utilization), wasting ~85–90% silicon.
+* **Engineering Choice**: Selected **`1000 × 1000 µm` (`1.0 mm²`)** with exact site-aligned `CORE_AREA = 10.07 11.20 989.90 989.80` (`958,862 µm²`, **`~41.0%` starting utilization** $\rightarrow$ `~45–48%` after CTS/opt), matching industry density for a 20-SRAM, 1,272-pin compute tile.
+* **Files Prepared on Windows**:
+  * Updated [config_hier.mk](../ORFS_NANGATE45/config_hier.mk) (`DIE_AREA = 0 0 1000 1000`, `CORE_AREA = 10.07 11.20 989.90 989.80`, `PLACE_PINS_ARGS` left:300-800, `HALO = 10 10`, `CHANNEL = 20 20`).
+  * Created [manual_macro_1000x1000.tcl](../ORFS_NANGATE45/manual_macro_1000x1000.tcl) with site-aligned `MY`/`R0` mirrored macro coordinates (`39.90 µm` pin channels, `20.14 µm` back-to-back channels, `94.43 µm` left I/O gutter).
+  * *(Pending execution in Ubuntu/Docker ORFS container for `2_1_floorplan` + `2_2_floorplan_macro` re-run).*
+
+---
+
 *Log maintained continuously alongside [PROGRESS_TRACKER.md](PROGRESS_TRACKER.md).*
