@@ -85,8 +85,14 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
 ---
 
 ### 🔄 Stage 3: Standard-Cell & I/O Pin Placement (`IN PROGRESS`)
-- [ ] **Step 3.1: Global Placement Skip I/O (`3_1_place_gp_skip_io.odb`)** — *Up Next* ([Chapter 3.1 Guide](reports/stage3_placement/CHAPTER_3_1_GLOBAL_PLACE_SKIP_IO.md))
-- [ ] **Step 3.2: I/O Pin Placement (`3_2_place_iop.odb`)** — *Pending*
+- [x] **Step 3.1: Global Placement Skip I/O (`3_1_place_gp_skip_io.odb`) — COMPLETE ✅** ([Chapter 3.1 Guide](reports/stage3_placement/CHAPTER_3_1_GLOBAL_PLACE_SKIP_IO.md))
+  - Command: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_1_place_gp_skip_io.odb`
+  - Runtime: **121 s** (`RePlAce`: **107 s**, `522` Nesterov iterations) | Peak RAM: **640 MB** | Errors: **0**
+  - Target Density: **`0.4580`** (from lower bound `0.31` + `ADDON 0.20`, `pad=0`) | StdCell Core Util: **`30.255%`**
+  - Final Convergence: `Overflow = 0.0993` (`< 0.10`), `HPWL = 2,818,713 µm` (`2.82 m`), `Movable = 138,258`
+  - ![Step 3.1 Global Placement Skip I/O 1000x1000](reports/stage3_placement/images/step3_1_global_place_skip_io_1000x1000.jpg)
+  - ![Step 3.1 Placement Density Heatmap 1000x1000](reports/stage3_placement/images/step3_1_density_heatmap_1000x1000.jpg)
+- [ ] **Step 3.2: I/O Pin Placement (`3_2_place_iop.odb`)** — *Up Next* ([Chapter 3.2 Guide](reports/stage3_placement/CHAPTER_3_2_IO_PLACEMENT.md))
 - [ ] **Step 3.3: Global Placement w/ I/O (`3_3_place_gp.odb`)** — *Pending*
 - [ ] **Step 3.4: Timing Repair & Resizing (`3_4_place_resized.odb`)** — *Pending*
 - [ ] **Step 3.5: Detailed Placement / Legalization (`3_5_place_dp.odb`)** — *Pending*

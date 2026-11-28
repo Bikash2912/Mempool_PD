@@ -2,8 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-11-29 03:44 IST`
-> **Last Updated:** `2026-11-29 04:09 IST`
+> **Last Updated:** `2026-11-29 04:45 IST`
 
 ---
 
@@ -40,6 +39,7 @@
 6. `2026-11-29 03:45 IST` — [Step 2.4 Power Distribution Network (`pdn.tcl` & `grid_strategy-M1-M4-M7.tcl`)](#concept-6-step-24-power-distribution-network-pdntcl--grid_strategy-m1-m4-m7tcl)
 7. `2026-11-29 04:05 IST` — [Stage 3 Placement Sequence (`3_1` $\rightarrow$ `3_5`) & Why Global Placement Runs Twice](#concept-7-stage-3-placement-sequence-3_1--3_5--why-global-placement-runs-twice)
 8. `2026-11-29 04:09 IST` — [Chapter 3.1: Initial Global Placement (`global_place_skip_io.tcl`)](reports/stage3_placement/CHAPTER_3_1_GLOBAL_PLACE_SKIP_IO.md)
+9. `2026-11-29 04:45 IST` — [Chapter 3.2: I/O Pin Placement (`io_placement.tcl`)](reports/stage3_placement/CHAPTER_3_2_IO_PLACEMENT.md)
 
 ---
 
@@ -78,6 +78,11 @@
 | **Q29** | `2026-11-29 03:52 IST` | After silicon substrate, does `M1` or `M10` come first, and which layers form the power grid? | Stage 2.4 / Physical Stack Order | [Go to Q29](#q29-physical-layer-order-from-silicon-substrate-to-m10--power-grid-layers) |
 | **Q30** | `2026-11-29 03:58 IST` | Is higher resistance in lower layers due to lower thickness/width (opposite at top), and does it cause IR voltage drop? | Stage 2.4 / Stage 6 — Resistance & IR Drop | [Go to Q30](#q30-layer-thicknesswidth-vs-resistance--ir-voltage-drop) |
 | **Q31** | `2026-11-29 04:00 IST` | Are the `metal4` channel/corner offsets & `MY`/`R0` macro-grid shifts seen in PDN zoom screenshots normal? | Stage 2.4 — PDN Visual Audit | [Go to Q31](#q31-pdn-visual-audit--why-offset-2-channel-straps--myr0-shifts-look-unaligned) |
+| **Q32** | `2026-11-29 04:22 IST` | What do `Bins (262144)`, `Overflow`, `HPWL (um)`, and `Penalty` mean in the `RePlAce` Global Placement log? | Stage 3.1 — Global Placement Logs | [Go to Q32](#q32-decoding-replace-global-placement-logs-bins-overflow-hpwl-penalty) |
+| **Q33** | `2026-11-29 04:23 IST` | What do `GPL-0035` pin-density inflation, `0.458` target density, `30.255%` util, `Fixed/Dummy` instances & `512×512` FFT bins mean? | Stage 3.1 — RePlAce Init Numbers | [Go to Q33](#q33-decoding-replace-initialization-metrics-0458-density-30255-util--512512-fft-bins) |
+| **Q34** | `2026-11-29 04:38 IST` | What should we inspect in the Step `3.1` (`3_1_place_gp_skip_io.odb`) GUI before running Step `3.2`? | Stage 3.1 — Visual Audit & Next Check | [Go to Q34](#q34-what-to-check-in-the-step-31-gui-before-moving-to-step-32) |
+| **Q35** | `2026-11-29 04:45 IST` | Why did toggling `Timing Path` in the GUI throw `exception occurred during rendering: STA-2141`? | GUI / OpenSTA Debugging | [Go to Q35](#q35-why-toggling-timing-path-in-gui-throws-sta-2141-after-read_db) |
+| **Q36** | `2026-11-29 04:49 IST` | Why did Step `3.2` fail with `[ERROR PPL-0024]` (`1272` pins vs `893` positions, `712.32 µm`)? | Stage 3.2 — I/O Track Spacing Math | [Go to Q36](#q36-decoding-ppl-0024--why-500-m-only-held-893-pin-slots-instead-of-1785) |
 
 ---
 
@@ -860,5 +865,80 @@ tapcell \
 3. **`3_3_place_gp.odb` (`global_place.tcl`):** Second `RePlAce` pass **with fixed I/O pins** + `PLACE_DENSITY_LB_ADDON = 0.20` + timing/routability weights.
 4. **`3_4_place_resized.odb` (`resize.tcl`):** `Resizer` buffers long nets, fixes `max_fanout 16`/slew/cap, and sizes cells for `6.8 ns` timing using estimated wire parasitics.
 5. **`3_5_place_dp.odb` (`detail_place.tcl`) $\rightarrow$ `3_place.odb`:** `OpenDP` snaps every cell cleanly onto legal `0.19 × 1.40 µm` sites inside the `3,007` cut rows (`0` overlaps) and optimizes `R0`/`MY` cell mirroring.
+
+---
+
+### Q32: Decoding `RePlAce` Global Placement Logs (`Bins`, `Overflow`, `HPWL`, `Penalty`)
+**Timestamp:** `2026-11-29 04:22 IST`  
+**Stage:** Stage 3.1 / 3.3 — Global Placement Convergence Metrics
+
+* **`Number of bins: 262144` (`1.914 × 1.911 µm`):** OpenROAD splits the `979.83 × 978.60 µm` core into a **$512 \times 512$ grid** (`979.83/512 = 1.914 µm`) to measure local cell density in every tiny square.
+* **`Iteration`:** Nesterov gradient-descent optimization steps (typically converges in `~350–550` iterations).
+* **`Overflow` (`0.9947` $\rightarrow$ `~0.10`):** Fraction of cell area piled over the target density limit inside bins. Starts near `1.0` (cells clustered together) and must drop steadily toward `< 0.10` as cells spread smoothly.
+* **`HPWL (um)` (Half-Perimeter Wirelength):** Sum of `(bounding_box_width + height)` across all ~`142,812` nets (e.g., `1.58e6 µm` = `1.58 m` total wire!). Drops first while connected cells attract, then rises gently as `Penalty` forces cells apart out of overlaps.
+* **`Penalty` (`1.16e-16` $\rightarrow$ grows exponentially):** Electrostatic repulsion weight balancing wirelength (`HPWL`) vs. spreading (`Overflow`).
+
+---
+
+### Q33: Decoding `RePlAce` initialization metrics (`0.458` density, `30.255%` util & `512×512` FFT bins)
+**Timestamp:** `2026-11-29 04:23 IST`  
+**Stage:** Stage 3.1 — Global Placement Initialization (`GPL-0001`..`GPL-0051`)
+
+* **`Placement density 0.458` (from `LB 0.31` + `ADDON 0.20`, `-pad_left 0 -pad_right 0`):** Target clustering density is **`45.8%`** (`CELL_PAD_IN_SITES_GLOBAL_PLACEMENT = 0`).
+* **`GPL-0035 Pin density area adjust (+20,529.6 µm²)`:** Instead of fixed padding, `RePlAce` virtually inflates pin-heavy cells (`206,189` $\rightarrow$ `226,719 µm²`, ~`+10%`) so dense gates keep routing breathing room.
+* **`GPL-0019 Utilization: 30.255%`:** Stdcell-only utilization inside non-macro/non-fixed core space (`226,719 / (958,862 - 209,497) = 30.255%`, whereas `41%` includes the 20 SRAMs).
+* **`Movable (138,258)` vs `Fixed (7,966)` vs `Dummy (4,556)`:** Movables = logic + 853 tie cells; Fixed/Dummy = 20 SRAMs + 3,330 taps/endcaps + internal grid-blockage/density tiles representing halos & macro cutouts.
+* **`Core center = 138258` + `Conjugate Gradient`:** Drops all 138k cells at core center `(500, 500)` first, solves linear wire-springs (`CG`), then spreads across a power-of-2 **`512 × 512` (`262,144`) 2D FFT** density grid (`ideal_bin_area = 1.640 / 0.458 = 3.580 µm²`).
+* **Final Convergence (`GPL-1001..1014`, `107 s` RePlAce / `121 s` total, `640 MB` RAM):**
+  * **3-Phase Trajectory:** (1) Iter `0–10` attraction (`HPWL` `-14.15%` to `1.36 m`), (2) Iter `180–390` repulsion expansion (`Overflow` `0.93 -> 0.42`, `HPWL` peaks `2.92 m`), (3) Iter `400–522` clean settling (**`Overflow = 0.0993` `< 0.10`**, `HPWL` relaxes `-3.6%` down to **`2.82 m`**!).
+  * **`GPL-1006..1009` Suggested Target Densities:** `0.3362` (90% free area), `0.3782` (80%), `0.6051` (50%) — our `0.4580` sits cleanly in the middle without congestion. (`Final placement area = 226,719 (+0.00%)`; real `Design area = 395,494 µm²`, `41%` util.)
+
+---
+
+### Q34: What to check in the Step 3.1 GUI before moving to Step 3.2
+**Timestamp:** `2026-11-29 04:38 IST`  
+**Stage:** Stage 3.1 — `3_1_place_gp_skip_io.odb` Visual Signoff
+
+From the full-die screenshot (`step3_1_global_place_skip_io_1000x1000.jpg`):
+* **Natural Organic Cloud:** The 138,258 standard cells wrap cleanly around all 4 I-cache SRAMs (`left`) and stream between the top/bottom data-bank channels, leaving deliberate black outer breathing margin (confirming `0.458` clustering rather than sparse edge scattering).
+* **GUI Checks Before Step 3.2:**
+  1. **Placement Density Heatmap:** Turn on `Heat Maps -> Placement Density` to verify no dark-red hotspots (`>80–90%`) formed in narrow SRAM pin channels.
+  2. **Macro Halo & Left I/O Gutter:** Zoom into the `10 µm` halo around any SRAM (especially `MY`/`R0` pin channels and the `...tance0..3` I-cache) to confirm zero cells invade SRAM bodies, and verify standard-cell logic naturally sits near the left edge (`Y ≈ 300–800 µm`) ready to meet incoming I/O pins in Step `3.2`.
+  3. **Macro Channel Fill & Overlaps (`Normal` at 3.1):** Notice slight dark-grey density variations (local core/crossbar clustering) and tiny micro-overlaps — overlaps resolve in Step `3.5`, and left-edge pins are placed next in Step `3.2`.
+
+---
+
+### Q35: Why toggling Timing Path in GUI throws STA-2141 after read_db
+**Timestamp:** `2026-11-29 04:45 IST`  
+**Stage:** Stage 3.1 GUI (`Timing Path` overlay + Density Heatmap Audit)
+
+* **Cause (`STA-2141`):** Running `openroad -gui` followed by only `read_db 3_1_place_gp_skip_io.odb` loads physical geometry and connectivity (`.odb`), **not** Liberty timing libraries (`.lib`), `.sdc` constraints, or parasitics (`setRC.tcl`). Without `.lib` + `.sdc`, OpenSTA cannot compute path arrival/required times, so turning on **Timing Path** in the GUI throws `STA-2141`.
+* **Fix (whenever you want Timing Paths or Timing Report in GUI):** Load the `.lib` files, `.odb`, `.sdc`, and `setRC.tcl` together (exact same sequence ORFS scripts run):
+  ```tcl
+  read_liberty /ORFS/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+  read_liberty ./designs/nangate45/mempool_tile/fakeram45_256x32.lib
+  read_liberty ./designs/nangate45/mempool_tile/fakeram45_64x64.lib
+  read_db ./results/nangate45/mempool_tile/hier/3_1_place_gp_skip_io.odb
+  read_sdc ./results/nangate45/mempool_tile/hier/2_floorplan.sdc
+  source /ORFS/flow/platforms/nangate45/setRC.tcl
+  ```
+* **Placement Density Heatmap Audit (`step3_1_density_heatmap_1000x1000.jpg`):**
+  * Standard cells show calm uniform **cyan/light-green (`~45%`)** across the core and inside the `39.9 µm` SRAM pin channels; narrow `20.14 µm` back-to-back channels stay cool blue (`<30%`); **zero stdcell red hotspots**. (The 20 SRAM rectangles themselves appear dark red purely because hard macros occupy `100%` of their physical silicon footprint.)
+
+---
+
+### Q36: Decoding PPL-0024 — why 500 µm only held 893 pin slots instead of 1785
+**Timestamp:** `2026-11-29 04:49 IST`  
+**Stage:** Stage 3.2 — `io_placement.tcl` (`place_pins`)
+
+* **The Log Message:**
+  * `Using 2 tracks default min distance between IO pins.`
+  * `[ERROR PPL-0024] Number of IO pins (1272) exceeds maximum number of available positions (893). Increase the die perimeter from 4000.00um to 712.32um.`
+* **Exact Math Behind Every Number:**
+  1. `metal5` horizontal track pitch = **`0.28 µm`**.
+  2. Our active `left:300-800` window = **`500 µm`** (`1,785` raw tracks).
+  3. OpenROAD enforces **`2 tracks` default spacing** between adjacent pins (`2 × 0.28 = 0.56 µm` center-to-center) so signal vias (`via4`/`via5`) and wires don't short at the chip wall $\rightarrow$ $500 / 0.56 \approx \mathbf{893\ \text{legal positions}}$.
+  4. Exact boundary length required for `1,272` pins at `0.56 µm` spacing: $1,272 \times 0.56 = \mathbf{712.32\ \mu\text{m}}$ (literally the `712.32um` printed in `PPL-0024`!).
+* **Why `2000×2000` didn't hit this vs `1000×1000`:** On `0..2000`, excluding `left:0-300` and `left:800-1000` left `300..800` AND `1000..2000` (`1,500 µm` open). Shrinking to `1000×1000` cut off `1000..2000`, leaving only `500 µm`. Widening our left window to `left:50-950` (`900 µm`) restores **`1,607` legal positions** (`79.2%` slot occupancy) while keeping `50 µm` corner safety margins and leaving top/right/bottom 100% free!
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->

@@ -120,4 +120,28 @@ A chronological engineering log of every environment issue, tool error, config d
 
 ---
 
+## 📅 Stage 3: Standard-Cell & I/O Pin Placement (`1000 × 1000 µm`)
+
+### 17. `2026-11-29 04:26 IST` | Step 3.1 Initial Global Placement (`3_1_place_gp_skip_io.odb`)
+* **Command**: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_1_place_gp_skip_io.odb`
+* **Note**: Initial paste had bracketed-paste escape chars (`[200~...~`), fixed by clean single-line command.
+* **Result**: Completed in **2:01.03 (`121 s`)**, `RePlAce` runtime **`107 s` (`522` iterations)**, Peak RAM **`640 MB`**, **0 errors**.
+* **Metrics**:
+  * Target Density = **`0.4580`** (`LB 0.31`, `ADDON 0.20`, `pad=0`) | StdCell Core Util = **`30.255%`**
+  * Virtual Area (`GPL-0018`): `226,719 µm²` (`206,189.37` real + `20,529.63` pin-density adjust) over `749,364.83 µm²` free area
+  * Final Overflow = **`0.0993`** | Final HPWL = **`2,818,713 µm`** (`2.82 m` — peaked at `2.92 m` at iter 390 and relaxed cleanly!)
+  * Design Area = **`395,494 µm²`** (**`41%`** total utilization)
+
+### 18. `2026-11-29 04:48 IST` | Step 3.2 `PPL-0024` I/O Pin Overflow (`1,272` pins vs `893` slots)
+* **Command**: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_2_place_iop.odb`
+* **Symptom**:
+  ```text
+  Using 2 tracks default min distance between IO pins.
+  [ERROR PPL-0024] Number of IO pins (1272) exceeds maximum number of available positions (893). Increase the die perimeter from 4000.00um to 712.32um.
+  ```
+* **Root Cause**: `PLACE_PINS_ARGS` left only a `500 µm` active window (`left:300-800`), which holds `1,785` raw `metal5` tracks (`0.28 µm` pitch), **but** OpenROAD `place_pins` defaults to **`2 tracks` minimum pin-to-pin spacing** (`0.56 µm` center-to-center) for DRC-safe via access $\rightarrow$ yielding only `500 / 0.56 = 893` available slots. Fitting `1,272` pins at `0.56 µm` spacing requires at least `1,272 × 0.56 = 712.32 µm` of active boundary.
+* **Status**: Pending user selection — recommended widening left active window in `config_hier.mk` (`left:0-50 -exclude left:950-1000` $\rightarrow$ `900 µm` window = `1,607` legal slots).
+
+---
+
 *Log maintained continuously alongside [PROGRESS_TRACKER.md](PROGRESS_TRACKER.md).*

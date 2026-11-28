@@ -57,3 +57,22 @@ Why? So the 4 Snitch cores, crossbar (`stream_xbar`), and register files arrange
 4. **Q: What happens if `-density` is set too high (e.g., `0.90`) vs too low (`0.20`)?**
    * **Too high:** Cells pack into tight blobs $\rightarrow$ severe routing congestion & DRC shorts + no room for Stage 3.4/4 buffers.
    * **Too low:** Cells spread far apart $\rightarrow$ long wires $\rightarrow$ higher RC delay & timing violations.
+
+---
+
+## 5. Actual Verified Run Results (`2026-11-29 04:26 IST`)
+
+| Metric | Measured Value | Notes |
+| :--- | :---: | :--- |
+| **Total Runtime / RePlAce** | `121 s` (`107 s`) | Peak RAM: `640 MB`, **0 errors** |
+| **Iterations to Converge** | **`522`** | Stopped cleanly when `Overflow` crossed `< 0.10` (**`0.0993`**) |
+| **Target Density / Padding** | **`0.4580`** / `pad = 0` | From lower bound `0.3100` + `ADDON 0.20` |
+| **Virtual Movable Area** | `226,719.00 µm²` | `206,189.37` real + `20,529.63` pin-density adjust (`GPL-0035`) |
+| **Free Core Area / StdCell Util** | `749,364.83 µm²` / **`30.255%`** | `138,258` movable + `7,966` fixed + `4,556` dummy tiles |
+| **Final HPWL** | **`2,818,713 µm`** (`2.82 m`) | Dropped `-3.6%` from iter 390 peak (`2.92 m`) as cells settled |
+| **Suggested Densities (`GPL-1006`)** | `0.3362` (90% free) / `0.3782` (80%) / `0.6051` (50%) | Our `0.4580` sits cleanly in the sweet spot |
+| **Final Reported Design Area** | `395,494 µm²` (**`41%` util**) | Same real silicon area; `RePlAce` inflation is temporary |
+
+![Step 3.1 Global Placement Skip I/O Layout](images/step3_1_global_place_skip_io_1000x1000.jpg)
+
+![Step 3.1 Placement Density Heatmap](images/step3_1_density_heatmap_1000x1000.jpg)
