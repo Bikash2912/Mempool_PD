@@ -79,14 +79,16 @@ def f01():
         d.arrow([(x + 115, 578), (x + 115, 503)], color=BLUE)
     d.text(1284, 384, 'fetch address up,', 13, fill=SUB, anchor='start')
     d.text(1284, 402, '32-bit instruction down', 13, fill=SUB, anchor='start')
-    d.arrow([(965, 278), (965, 227)], 'L0 miss', (975, 258), 'start', color=ORANGE)
-    d.arrow([(735, 227), (735, 278)], '256-bit line', (745, 258), 'start', color=ORANGE)
+    d.line([(577, 262), (1163, 262)], ORANGE, 3)  # shared by all four L0 caches
+    for x in X:
+        d.line([(x + 87, 262), (x + 87, 278)], ORANGE, 3)
+    d.arrow([(935, 262), (935, 227)], 'L0 miss (4 to 1)', (945, 250), 'start', color=ORANGE)
+    d.arrow([(735, 227), (735, 262)], '256-bit line', (745, 250), 'start', color=ORANGE)
     # shims
     d.group(470, 545, 800, 115, 'net', None)
     for i, x in enumerate(X):
         d.box(x, 578, 175, 68, 'net', f'TCDM shim {i}', ['+ address scrambler'], 15, 13)
-    d.text(612, 566, 'Per-core route select:', 14, True, fill=VIOLET, anchor='start', halo=True)
-    d.text(815, 566, 'local bank, remote tile, or SoC', 14, True, fill=VIOLET, anchor='start', halo=True)
+    d.text(905, 688, 'each shim picks: local bank, remote tile or SoC', 14, True, fill=VIOLET)
     # local crossbars
     d.box(470, 770, 440, 84, 'net', 'Local request crossbar  8 x 16', ['round-robin arbiter per bank', '4 cores + 4 remote ports in'], 17, 14)
     d.box(950, 770, 320, 84, 'net', 'Local response crossbar', ['16 x 8'], 17, 14)
@@ -418,7 +420,7 @@ def f08():
             'Loads and stores pass straight through; an atomic holds the bank for one extra cycle to write the result back.',
             'HEAD RTL tcdm_adapter.sv (not matched to the 2022 netlist); widths from the net trace. Module suffix _1_0 read as LrScEnable=1, RegisterAmo=0.')
     d.group(260, 130, 800, 380, 'plain', None, op='0')
-    d.text(276, 498, 'tcdm_adapter  -  about 830 cells, 115 flip-flops', 15, True, anchor='start', fill=SUB)
+    d.text(276, 504, 'tcdm_adapter  -  about 830 cells, 115 flip-flops', 15, True, anchor='start', fill=SUB)
     d.box(40, 175, 150, 70, 'net', ['Local req', 'xbar'], (), 16); d.box(40, 385, 150, 70, 'net', ['Local resp', 'xbar'], (), 16)
     d.box(300, 175, 200, 70, 'plain', 'Request mux', ['core or AMO write-back'], 16, 14)
     d.box(560, 175, 200, 70, 'plain', 'LR/SC reservation', ['1 address + core ID'], 16, 14)
@@ -433,7 +435,8 @@ def f08():
     d.arrow([(940, 345), (940, 245)], 'old value', (950, 278), 'start', color=TEAL)
     d.arrow([(912, 175), (912, 155), (345, 155), (345, 175)], color=RED)
     d.text(640, 150, 'AMO result written back', 14, halo=True)
-    d.arrow([(560, 420), (500, 420)]); d.arrow([(300, 420), (190, 420)], '42 b', (228, 410))
+    d.arrow([(300, 410), (190, 410)], 'metadata', (226, 401))
+    d.arrow([(660, 455), (660, 482), (115, 482), (115, 455)], 'read data  (42 b together with metadata)', (420, 473), color=TEAL)
     d.text(40, 570, 'State machine', 18, True, anchor='start')
     d.box(260, 590, 180, 76, 'good', 'Idle', ['loads, stores, LR, SC'], 17, 13.5); d.box(700, 590, 220, 76, 'warn', 'DoAMO', ['ready = 0, write back'], 17, 14)
     d.arrow([(440, 612), (700, 612)], 'accepted AMO: read old value', (570, 602)); d.arrow([(700, 645), (440, 645)], 'next cycle', (570, 667))
@@ -497,7 +500,7 @@ def f10():
             d.text(x + 16, 470 + j * 27, q, 15, anchor='start')
         if i < 5:
             d.arrow([(x + w, 390), (x + w + g, 390)], sw=2.4)
-    d.text(40, 648, 'Each arrow hands over one .odb database and one .sdc file (figure 11).', 14, fill=SUB, anchor='start')
+    d.text(800, 650, 'Each arrow hands over one .odb database and one .sdc file (figure 11).', 14, fill=SUB, anchor='start')
     d.box(40, 730, 540, 90, 'plain', 'Inputs', ['gate netlist (Synopsys DC, 2022), SDC 6.8 ns,', 'NanGate45 LEF/LIB, 2 fakeram LEF/LIB pairs, config_hier.mk'], 16, 14)
     d.arrow([(540, 730), (540, 690), (175, 690), (175, 610)], color=GREY)
     d.box(630, 730, 540, 90, 'plain', 'Manual step in this project', ['2_2: macros placed by hand in openroad -gui', 'instead of the automatic rtl_macro_placer'], 16, 14)
@@ -704,7 +707,7 @@ def f15():
                      'Delay floor = 4.000 + 0.193 = 4.193 ns, so a 4.0 ns clock could not be met.',
                      'Stopped by hand (Ctrl+C).'], 16)
     d.group(1110, 120, 550, 600, 'good', 'Trial 2 - 6.8 ns (147 MHz)', 18, op='0.35', pad=32)
-    d.box(1150, 180, 470, 100, 'plain', 'Period relaxed in every SDC and config', ['6.8 ns is the original MemPool target', 'Stage 1 outputs kept, no re-synthesis'], 17, 15)
+    d.box(1150, 180, 470, 100, 'plain', 'Period relaxed in SDCs and configs on the VM', ['6.8 ns is the original MemPool target', 'Stage 1 outputs kept, no re-synthesis'], 17, 15)
     d.arrow([(1385, 280), (1385, 340)])
     d.box(1150, 340, 470, 100, 'plain', 'repair_timing, 2.40 s', ['"No setup violations found"'], 17, 15)
     d.arrow([(1385, 440), (1385, 500)])
@@ -788,7 +791,7 @@ def f18():
     hbars(d, 900, 420, list(zip(st, [1265, 773, 702, 715])), 1265, 400, lambda v: f'{v:,} MB', lab=200)
     d.text(900, 610, 'VM has 5.1 GB RAM + 8 GB swap.', 14, fill=SUB, anchor='start')
     d.text(60, 395, 'State after 2_1 floorplan', 18, True, anchor='start')
-    for i, (a, b, c, role) in enumerate([('Setup WNS / TNS', '0.000 / 0.000 ns', 'met', 'good'), ('Hold WNS / TNS', '-0.035 / -4.000 ns', 'repair after CTS', 'warn'), ('Errors / warnings', '0 / 2', 'clean', 'good')]):
+    for i, (a, b, c, role) in enumerate([('Setup WNS / TNS', '0.000 / 0.000 ns', 'met', 'good'), ('Hold WNS / TNS', '-0.035 / -4.000 ns', 'repair after CTS', 'warn'), ('Errors / warnings', '0 / 2', 'no errors', 'good')]):
         y = 415 + i * 62
         d.box(60, y, 640, 50, role, None, ())
         d.text(80, y + 31, a, 16, True, anchor='start'); d.text(330, y + 31, b, 16, anchor='start'); d.text(680, y + 31, c, 15, anchor='end')

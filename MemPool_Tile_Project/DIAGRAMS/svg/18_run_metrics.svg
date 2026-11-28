@@ -54,4 +54,4 @@
 <rect x="60.00" y="539.00" width="640.00" height="50.00" rx="6" fill="#e2f5e5" stroke="#17802a" stroke-width="1.8"/>
 <text x="80.0" y="570.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">Errors / warnings</text>
 <text x="330.0" y="570.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="start">0 / 2</text>
-<text x="680.0" y="570.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">clean</text></svg>
+<text x="680.0" y="570.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#191919" text-anchor="end">no errors</text></svg>

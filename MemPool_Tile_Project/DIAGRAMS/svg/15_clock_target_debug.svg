@@ -31,7 +31,7 @@
 <rect x="1110.00" y="120.00" width="550.00" height="600.00" rx="10" fill="#e2f5e5" stroke="#17802a" stroke-width="1.6" fill-opacity="0.35"/>
 <text x="1124.0" y="152.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" fill="#17802a" text-anchor="start" font-weight="700">Trial 2 - 6.8 ns (147 MHz)</text>
 <rect x="1150.00" y="180.00" width="470.00" height="100.00" rx="6" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.8"/>
-<text x="1385.0" y="214.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Period relaxed in every SDC and config</text>
+<text x="1385.0" y="214.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Period relaxed in SDCs and configs on the VM</text>
 <text x="1385.0" y="234.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">6.8 ns is the original MemPool target</text>
 <text x="1385.0" y="255.9" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#333333" text-anchor="middle">Stage 1 outputs kept, no re-synthesis</text>
 <path d="M1385.0 280.0 L1385.0 340.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>

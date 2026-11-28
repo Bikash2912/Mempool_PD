@@ -2,7 +2,7 @@
 <text x="40.0" y="78.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#555555" text-anchor="start">Loads and stores pass straight through; an atomic holds the bank for one extra cycle to write the result back.</text>
 <text x="40.0" y="780.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#555555" text-anchor="start">Source: HEAD RTL tcdm_adapter.sv (not matched to the 2022 netlist); widths from the net trace. Module suffix _1_0 read as LrScEnable=1, RegisterAmo=0.</text>
 <rect x="260.00" y="130.00" width="800.00" height="380.00" rx="10" fill="#ffffff" stroke="#5c5c5c" stroke-width="1.6" fill-opacity="0"/>
-<text x="276.0" y="498.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start" font-weight="700">tcdm_adapter  -  about 830 cells, 115 flip-flops</text>
+<text x="276.0" y="504.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" fill="#555555" text-anchor="start" font-weight="700">tcdm_adapter  -  about 830 cells, 115 flip-flops</text>
 <rect x="40.00" y="175.00" width="150.00" height="70.00" rx="6" fill="#ece8fb" stroke="#5a3dcf" stroke-width="1.8"/>
 <text x="115.0" y="205.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">Local req</text>
 <text x="115.0" y="225.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">xbar</text>
@@ -43,9 +43,10 @@
 <text x="950.0" y="278.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">old value</text>
 <path d="M912.0 175.0 L912.0 155.0 L345.0 155.0 L345.0 175.0" fill="none" stroke="#c22f30" stroke-width="2" marker-end="url(#ac22f30)"/>
 <text x="640.0" y="150.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">AMO result written back</text>
-<path d="M560.0 420.0 L500.0 420.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
-<path d="M300.0 420.0 L190.0 420.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
-<text x="228.0" y="410.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">42 b</text>
+<path d="M300.0 410.0 L190.0 410.0" fill="none" stroke="#3d3d3d" stroke-width="2" marker-end="url(#a3d3d3d)"/>
+<text x="226.0" y="401.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">metadata</text>
+<path d="M660.0 455.0 L660.0 482.0 L115.0 482.0 L115.0 455.0" fill="none" stroke="#00806a" stroke-width="2" marker-end="url(#a00806a)"/>
+<text x="420.0" y="473.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">read data  (42 b together with metadata)</text>
 <text x="40.0" y="570.0" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">State machine</text>
 <rect x="260.00" y="590.00" width="180.00" height="76.00" rx="6" fill="#e2f5e5" stroke="#17802a" stroke-width="1.8"/>
 <text x="350.0" y="624.4" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">Idle</text>
