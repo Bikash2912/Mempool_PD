@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-11-29 04:45 IST`
+> **Last Updated:** `2026-11-29 04:53 IST`
 
 ---
 
@@ -939,6 +939,10 @@ From the full-die screenshot (`step3_1_global_place_skip_io_1000x1000.jpg`):
   2. Our active `left:300-800` window = **`500 µm`** (`1,785` raw tracks).
   3. OpenROAD enforces **`2 tracks` default spacing** between adjacent pins (`2 × 0.28 = 0.56 µm` center-to-center) so signal vias (`via4`/`via5`) and wires don't short at the chip wall $\rightarrow$ $500 / 0.56 \approx \mathbf{893\ \text{legal positions}}$.
   4. Exact boundary length required for `1,272` pins at `0.56 µm` spacing: $1,272 \times 0.56 = \mathbf{712.32\ \mu\text{m}}$ (literally the `712.32um` printed in `PPL-0024`!).
-* **Why `2000×2000` didn't hit this vs `1000×1000`:** On `0..2000`, excluding `left:0-300` and `left:800-1000` left `300..800` AND `1000..2000` (`1,500 µm` open). Shrinking to `1000×1000` cut off `1000..2000`, leaving only `500 µm`. Widening our left window to `left:50-950` (`900 µm`) restores **`1,607` legal positions** (`79.2%` slot occupancy) while keeping `50 µm` corner safety margins and leaving top/right/bottom 100% free!
+* **Why `2000×2000` didn't hit this vs `1000×1000`:** On `0..2000`, excluding `left:0-300` and `left:800-1000` left `300..800` AND `1000..2000` (`1,500 µm` open). Shrinking to `1000×1000` cut off `1000..2000`, leaving only `500 µm`.
+* **Decision — Option 1 (`left:50-950`) Chosen & Why We Rejected Option 2 (2nd Edge) & Option 3 (`1-track` spacing):**
+  * **Chose Option 1 (`-exclude left:0-50 -exclude left:950-1000`):** Gives **`900 µm`** of active left wall = $900 / 0.56 \approx \mathbf{1,607\ \text{legal 2-track positions}}$ for `1,272` pins (**`79.2%` occupancy**, **335 spare slots**), preserves `50 µm` corner safety margins, and fits our full `94.43 µm` left gutter cleanly.
+  * **Rejected Option 2 (Opening top/bottom/right edges):** `mempool_tile` is a **hierarchical tiled block** meant to be abutted edge-to-edge alongside sibling MemPool tiles inside a larger Group/Cluster! Keeping **top, right, and bottom 100% pin-free** allows multiple tiles to be stacked/tiled tightly together (sharing PDN boundaries cleanly without pin-to-pin collisions or routing detours between adjacent tiles) while routing all `1,272` tile ports cleanly out the dedicated **left** interconnect wall.
+  * **Rejected Option 3 (Forcing `1-track` `0.28 µm` spacing):** Packing pins on every adjacent track crowds `via4`/`via5` access and invites DRC spacing shorts along the die wall in Stage 5 routing.
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->

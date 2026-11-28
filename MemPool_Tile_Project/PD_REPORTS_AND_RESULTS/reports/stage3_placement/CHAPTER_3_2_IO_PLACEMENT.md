@@ -23,7 +23,7 @@ Now Step **3.2 (`place_pins`)** freezes the **1,272 top-level module ports** (`t
 | **Input DB** | `results/.../hier/3_1_place_gp_skip_io.odb` | Roughly placed logic clusters + 20 SRAMs + PDN grid |
 | **Input SDC** | `results/.../hier/2_floorplan.sdc` | `6.8 ns` timing constraints (loaded for design context) |
 | **Config (`platform`)** | `/ORFS/flow/platforms/nangate45/config.mk` | Supplies `IO_PLACER_H ?= metal5` and `IO_PLACER_V ?= metal6` |
-| **Config (`design`)** | [config_hier.mk](../../../ORFS_NANGATE45/config_hier.mk) | Supplies `PLACE_PINS_ARGS` (`left:300-800` active window) |
+| **Config (`design`)** | [config_hier.mk](../../../ORFS_NANGATE45/config_hier.mk) | Supplies `PLACE_PINS_ARGS` (`left:50-950` active window) |
 | **Script** | `/ORFS/flow/scripts/io_placement.tcl` | Places top-level pins and exports pin locations |
 | **Outputs** | `results/.../hier/3_2_place_iop.odb` <br> `results/.../hier/3_2_place_iop.tcl` | DB with snapped I/O pins + standalone reproducible pin-placement Tcl |
 
@@ -37,7 +37,7 @@ Now Step **3.2 (`place_pins`)** freezes the **1,272 top-level module ports** (`t
 | **4–8** | `if { ![FLOORPLAN_DEF] && ![FOOTPRINT] && ![FOOTPRINT_TCL] }` | Guard: if a fixed floorplan DEF/footprint already froze pins externally, skip pin placement and just copy `3_1` $\rightarrow$ `3_2` (line 20). Here none are set, so it runs `place_pins`. |
 | **9–10** | `load_design 3_1_place_gp_skip_io.odb 2_floorplan.sdc` <br> `source_step_tcl PRE IO_PLACEMENT` | Opens Step `3.1` placed database + SDC constraints and runs any optional user hook. |
 | **11–13** | `log_cmd place_pins -hor_layers $::env(IO_PLACER_H) -ver_layers $::env(IO_PLACER_V)` | Assigns pin metal layers:<br>• **`metal5` (`IO_PLACER_H`)** for pins on **LEFT / RIGHT** walls (pins point horizontally inward)<br>• **`metal6` (`IO_PLACER_V`)** for pins on **TOP / BOTTOM** walls (pins point vertically inward) |
-| **14** | `{*}[env_var_or_empty PLACE_PINS_ARGS]` | Injects our hierarchical abutment rules from `config_hier.mk`:<br>`-exclude left:0-300 -exclude left:800-1000 -exclude right:* -exclude top:* -exclude bottom:*`<br>Forces all **1,272** pins onto the **left wall (`Y = 300..800 µm`)** on **`metal5`**, leaving `0-300`, `800-1000`, top, right, and bottom completely clean for multi-tile abutment! |
+| **14** | `{*}[env_var_or_empty PLACE_PINS_ARGS]` | Injects our hierarchical abutment rules from `config_hier.mk`:<br>`-exclude left:0-50 -exclude left:950-1000 -exclude right:* -exclude top:* -exclude bottom:*`<br>Forces all **1,272** pins onto the **left wall (`Y = 50..950 µm`)** on **`metal5`**, keeping `50 µm` corner keep-outs and leaving top, right, and bottom completely clean for multi-tile abutment! |
 | **15–18** | `report_design_area` <br> `orfs_write_db .../3_2_place_iop.odb` <br> `write_pin_placement .../3_2_place_iop.tcl` | Reports area, saves the `3_2` ODB, and dumps **`3_2_place_iop.tcl`** (a standalone `place_pin` Tcl file for reuse/auditing). |
 | **23** | `source_step_tcl POST IO_PLACEMENT` | Optional post-step hook. |
 
@@ -45,12 +45,14 @@ Now Step **3.2 (`place_pins`)** freezes the **1,272 top-level module ports** (`t
 
 ## 4. Interview Preparation Deep Dive
 
-### Track Capacity Math for Our `left:300-800` Window
-* **Active boundary length:** `800 - 300 = 500 µm` on the **left** edge (`metal5`, horizontal direction).
+### Track Capacity Math for Our `left:50-950` Window (Why `left:300-800` Hit `PPL-0024`!)
+* **Previous (`500 µm`) vs Updated (`900 µm`) Active Left Boundary:** `950 - 50 = 900 µm` on the **left** edge (`metal5`, horizontal direction).
 * **`metal5` track pitch** (NanGate45): **`0.28 µm`**.
-* **Total available `metal5` tracks:** $500 / 0.28 \approx \mathbf{1,785\ \text{tracks}}$.
-* **Pins to place (`1_synth.json`):** **`1,272` I/O pins**.
-* **Occupancy:** $1,272 / 1,785 \approx \mathbf{71.3\%}$ (**~`513` spare tracks** left open for spacing/shielding — guarantees every pin snaps onto a unique legal `metal5` track without overflowing onto blocked edges!).
+* **Default OpenROAD Pin Spacing:** `place_pins` enforces **`2 tracks` minimum distance** between adjacent pins ($2 \times 0.28 = \mathbf{0.56\ \mu\text{m}}$ center-to-center) so neighboring `via4`/`via5` drops don't trigger DRC spacing shorts.
+* **Why `left:300-800` failed with `[ERROR PPL-0024]`:** $500 / 0.56 = \mathbf{893}$ **legal slots** $< \mathbf{1,272}$ pins (which require at least $1,272 \times 0.56 = \mathbf{712.32\ \mu\text{m}}$).
+* **Total Legal Slots with `left:50-950` (`900 µm`):** $900 / 0.56 \approx \mathbf{1,607\ \text{legal positions}}$ (**`3,214`** raw `metal5` tracks).
+* **Occupancy:** $1,272 / 1,607 \approx \mathbf{79.2\%}$ (**335 spare legal slots** + `50 µm` corner safety margins!).
+* **Why We Kept Single-Edge Left Pins (Rejected Opening Top/Bottom/Right Edges):** `mempool_tile` is a **hierarchical tiled block** meant to be abutted edge-to-edge alongside sibling tiles inside a MemPool Group cluster. Leaving top, right, and bottom edges 100% pin-free allows tiles to butt cleanly against each other without boundary pin collisions, routing all `1,272` tile interface signals cleanly out the dedicated left wall.
 
 ### Common Interview Questions
 1. **Q: Why does OpenROAD assign `IO_PLACER_H` (`metal5`) to the LEFT/RIGHT die edges and `IO_PLACER_V` (`metal6`) to TOP/BOTTOM?**

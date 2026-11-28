@@ -140,7 +140,7 @@ A chronological engineering log of every environment issue, tool error, config d
   [ERROR PPL-0024] Number of IO pins (1272) exceeds maximum number of available positions (893). Increase the die perimeter from 4000.00um to 712.32um.
   ```
 * **Root Cause**: `PLACE_PINS_ARGS` left only a `500 µm` active window (`left:300-800`), which holds `1,785` raw `metal5` tracks (`0.28 µm` pitch), **but** OpenROAD `place_pins` defaults to **`2 tracks` minimum pin-to-pin spacing** (`0.56 µm` center-to-center) for DRC-safe via access $\rightarrow$ yielding only `500 / 0.56 = 893` available slots. Fitting `1,272` pins at `0.56 µm` spacing requires at least `1,272 × 0.56 = 712.32 µm` of active boundary.
-* **Status**: Pending user selection — recommended widening left active window in `config_hier.mk` (`left:0-50 -exclude left:950-1000` $\rightarrow$ `900 µm` window = `1,607` legal slots).
+* **Status**: **Resolved via Option 1 (`left:0-50 -exclude left:950-1000`)** $\rightarrow$ `900 µm` active left window gives `1,607` legal `2-track` positions (`79.2%` occupancy). Rejected Option 2 (opening 2nd edge) because `mempool_tile` must abut cleanly with sibling tiles along top/right/bottom edges in top-level Group integration.
 
 ---
 

@@ -19,7 +19,7 @@ export RTLMP_MIN_MACRO = 4
 # Practical 1000x1000 um Die (~41% starting util), snapped to 0.19 x 1.40 um site grid
 export DIE_AREA    = 0 0 1000 1000
 export CORE_AREA   = 10.07 11.20 989.90 989.80
-export PLACE_PINS_ARGS = -exclude left:0-300 -exclude left:800-1000 -exclude right:* -exclude top:* -exclude bottom:*
+export PLACE_PINS_ARGS = -exclude left:0-50 -exclude left:950-1000 -exclude right:* -exclude top:* -exclude bottom:*
 
 export MACRO_PLACE_HALO = 10 10
 export MACRO_PLACE_CHANNEL = 20 20
