@@ -7,8 +7,8 @@ export SYNTH_HIERARCHICAL = 1
 #export MAX_UNGROUP_SIZE = 1000
 export RTLMP_FLOW = True
 #
-export FLOORPLAN_DEF = ./results/$(PLATFORM)/$(DESIGN_NICKNAME)/$(FLOW_VARIANT)/2_2_floorplan_io.def
-export ABC_CLOCK_PERIOD_IN_PS = 4000
+#export FLOORPLAN_DEF = ./results/$(PLATFORM)/$(DESIGN_NICKNAME)/$(FLOW_VARIANT)/2_2_floorplan_io.def
+export ABC_CLOCK_PERIOD_IN_PS = 6800
 #
 # RTL_MP Settings
 export RTLMP_MAX_INST = 10000
@@ -20,7 +20,7 @@ export RTLMP_MIN_MACRO = 4
 export VERILOG_FILES = ./designs/$(PLATFORM)/$(DESIGN_NICKNAME)/mempool_tile_wrap.v
 
 export SDC_FILE      = ./designs/$(PLATFORM)/$(DESIGN_NICKNAME)/mempool_tile_wrap.sdc
-export ABC_CLOCK_PERIOD_IN_PS = 4000
+export ABC_CLOCK_PERIOD_IN_PS = 6800
 
 export ADDITIONAL_LEFS = ./designs/$(PLATFORM)/$(DESIGN_NICKNAME)/fakeram45_256x32.lef \
                          ./designs/$(PLATFORM)/$(DESIGN_NICKNAME)/fakeram45_64x64.lef

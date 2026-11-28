@@ -7,8 +7,8 @@ export RTLMP_FLOW = True
 
 export SDC_FILE      = ./designs/$(PLATFORM)/$(DESIGN_NICKNAME)/mempool_tile_wrap.sdc
 
-export FLOORPLAN_DEF = ./results/$(PLATFORM)/$(DESIGN_NICKNAME)/$(FLOW_VARIANT)/2_2_floorplan_io.def
-export ABC_CLOCK_PERIOD_IN_PS = 4000
+#export FLOORPLAN_DEF = ./results/$(PLATFORM)/$(DESIGN_NICKNAME)/$(FLOW_VARIANT)/2_2_floorplan_io.def
+export ABC_CLOCK_PERIOD_IN_PS = 6800
 #
 # RTL_MP Settings
 export RTLMP_MAX_INST = 10000

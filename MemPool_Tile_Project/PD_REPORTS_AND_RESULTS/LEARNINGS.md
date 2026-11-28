@@ -52,16 +52,59 @@ mempool_tile_wrap                       ← TOP (always preserved)
         └── tiny_adder / mux glue       ← ~50 cells → FLATTENED (always, too small)
 ```
 
+### The Actual Code (from `/ORFS/flow/scripts/synth.tcl`, lines 120–145)
+
+```tcl
+} else {
+  # SYNTH_HIERARCHICAL = 1 path
+  # Perform standard coarse-level synthesis, defer flattening
+  synth -run :fine
+
+  if { [env_var_exists_and_non_empty SYNTH_MINIMUM_KEEP_SIZE] } {
+    set ungroup_threshold $::env(SYNTH_MINIMUM_KEEP_SIZE)
+    puts "Keep modules above estimated size of
+      $ungroup_threshold gate equivalents"
+    convert_liberty_areas
+    keep_hierarchy -min_cost $ungroup_threshold    ;# ← explicit threshold
+  } else {
+    keep_hierarchy                                  ;# ← Yosys auto-heuristic
+  }
+
+  # Re-run coarse-level script, this time pass -flatten
+  synth -flatten -run coarse:fine {*}$synth_full_args
+}
+```
+
+### Two Modes of `keep_hierarchy`
+
+| Mode | When | What Yosys does |
+|---|---|---|
+| `keep_hierarchy -min_cost <N>` | `SYNTH_MINIMUM_KEEP_SIZE` is set | Modules with estimated gate-equivalent cost **< N** are flattened. You pick the cutoff. |
+| `keep_hierarchy` (no args) | `SYNTH_MINIMUM_KEEP_SIZE` is **not** set (our case) | Yosys uses its **own internal cost heuristic** — it analyzes each module's contribution to area and connectivity and decides automatically which to keep vs flatten. |
+
 ### Our Config
 
 ```makefile
 # In config.mk & config_hier.mk:
 export SYNTH_HIERARCHICAL = 1
-#export MAX_UNGROUP_SIZE = 1000      ← COMMENTED OUT → uses ORFS default
+#export MAX_UNGROUP_SIZE = 1000      ← COMMENTED OUT
+# SYNTH_MINIMUM_KEEP_SIZE           ← NOT SET ANYWHERE
 ```
 
-**What we're using:** The ORFS default (typically ~10000 in recent builds).  
-**Why it works for us:** It preserves the major blocks (`snitch_core`, `i_snitch_icache`, bank wrappers that contain SRAMs) while flattening tiny glue modules. This is exactly what RTLMP needs — it uses the preserved hierarchy to understand which SRAM macros belong to which functional group, and places them together.
+**What we're using:** `keep_hierarchy` with **no arguments** — Yosys's automatic heuristic decides.  
+**This is NOT a fixed number like 10000.** Yosys internally computes a cost for each module and keeps the ones it deems significant.  
+
+**Why it works for us:** The auto-heuristic preserves the major blocks (`snitch_core`, `i_snitch_icache`, bank wrappers containing SRAMs) while flattening tiny glue modules — which is exactly what we need.
+
+### What if we wanted explicit control?
+
+```makefile
+# Option A: Set in config.mk to force a specific threshold
+export SYNTH_MINIMUM_KEEP_SIZE = 5000   # Keep modules ≥ 5000 gate-equivalents
+
+# Option B: Uncomment the old variable (may not work in newer ORFS)
+export MAX_UNGROUP_SIZE = 1000          # Older variable, same concept
+```
 
 ### Why does RTLMP need hierarchy?
 
@@ -74,7 +117,7 @@ If you flatten everything → RTLMP sees 20 macros floating with no grouping →
 
 ### Key Takeaway
 
-> **Keep the threshold at a level that preserves modules containing macros.** For MemPool, the default (~10000) is fine — all SRAM-containing modules are preserved, and tiny glue logic gets optimized across boundaries.
+> **We rely on Yosys's auto-heuristic `keep_hierarchy` (no threshold set).** It correctly preserves all SRAM-containing modules. If we ever needed finer control, we'd set `SYNTH_MINIMUM_KEEP_SIZE` explicitly.
 
 ---
 
