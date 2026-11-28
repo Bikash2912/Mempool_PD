@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-11-29 03:31 IST`
+> **Last Updated:** `2026-11-29 03:36 IST`
 
 ---
 
@@ -66,6 +66,8 @@
 | **Q21** | `2026-11-29 03:19 IST` | Were the 20 macro `(X, Y)` coordinates mathematically calculated, and why were those exact values chosen? | Stage 2.2 — Coordinate Math | [Go to Q21](#q21-exact-math--constraints-behind-all-20-macro-x-y-coordinates) |
 | **Q22** | `2026-11-29 03:26 IST` | What changes visually in `2_3_floorplan_tapcell.odb` in the GUI, and what is `.odb`'s full form? | Stage 2.3 — ODB & GUI Inspection | [Go to Q22](#q22-what-changes-in-2_3_floorplan_tapcellodb--what-odb-stands-for) |
 | **Q23** | `2026-11-29 03:31 IST` | Are tapcells (`TAPCELL_X1`) used to give logic `1` (VDD) or logic `0` (VSS) to macros/standard cells? | Stage 2.3 — Tapcell vs. Tie Cell | [Go to Q23](#q23-tapcell-tapcell_x1-vs-tie-cell-logic0_x1logic1_x1) |
+| **Q24** | `2026-11-29 03:36 IST` | Why are SRAM `VDD`/`VSS` power pins on `metal4` (skipping `metal1–3`), and how does PDN share metal layers with signals? | Stage 2.4 — SRAM LEF & PDN | [Go to Q24](#q24-why-sram-power-pins-are-on-metal4--how-pdn-shares-metal-layers-with-signals) |
+| **Q25** | `2026-11-29 03:36 IST` | Where can we see the `853` tie cells (`LOGIC0_X1`/`LOGIC1_X1`) in the current `2_3` progress? | Stage 2.1 / Stage 3 — Placement Status | [Go to Q25](#q25-where-to-see-the-853-tie-cells-right-now) |
 
 ---
 
@@ -692,5 +694,28 @@ tapcell \
 | **Has Signal Pins?** | **Yes** — output pin (`Z`) wired to logic inputs | **No** — zero signal pins! Only `VDD` & `VSS` metal1 tabs |
 | **Connects To** | **Gate inputs** of standard cells / macros needing constant `0` or `1` | **Silicon substrate & N-well body** underneath transistors |
 | **Problem Solved** | Protects delicate gate oxides from ESD/antenna damage | Clamps N-well (`VDD`) & P-sub (`VSS`) every `120 µm` to prevent **CMOS Latch-Up** |
+
+---
+
+### Q24: Why SRAM power pins are on `metal4` & how PDN shares metal layers with signals
+**Timestamp:** `2026-11-29 03:36 IST`  
+**Stage:** Stage 2.4 — SRAM Macro Pins & PDN Stack
+
+1. **Why SRAM `VDD`/`VSS` pins are on `metal4` (`fakeram45_256x32.lef` lines 971–1025):**
+   * Inside the SRAM macro, `metal1`, `metal2`, and `metal3` are **100% occupied (`OBS`)** by internal bitlines, wordlines, sense-amps, and peripheral decoders.
+   * Signal pins emerge along the left perimeter on `metal3`, while `PIN VDD` (`USE POWER`) and `PIN VSS` (`USE GROUND`) are exposed on **`metal4`** across the top roof of the SRAM (`17` vertical stripes per rail in `256x32`), allowing Step `2_4` PDN (`metal5`/`metal6`/`metal7`) to drop power straight down onto the SRAM without colliding with `M1–M3`.
+2. **Does PDN use separate layers or the same 10 metal layers?**
+   * **Same 10 physical metal layers (`metal1`–`metal10`)!**
+   * **Step `2_4` (`pdngen`) routes Power (`VDD`, `1.1 V`) and Ground (`VSS` = `GND`, `0 V`) FIRST** on dedicated stripes (`metal1` rails, `metal4`/`5`/`6`/`7` grid).
+   * **Stage 5 (`TritonRoute`) routes Signals AFTER PDN**, treating all PDN metal/vias as keep-out obstacles so signal nets route around them cleanly.
+
+---
+
+### Q25: Where to see the `853` tie cells right now
+**Timestamp:** `2026-11-29 03:36 IST`  
+**Stage:** Stage 2.1 $\rightarrow$ Stage 3
+
+* Verified in [2_2_floorplan_macro.def](results/stage2_floorplan/2_2_floorplan_macro.def#L1442): tie cells (`LOGIC0_X1`, `LOGIC1_X1`) are currently **`+ UNPLACED`** in Stage 2 (just like the `137,427` logic gates!).
+* Right now (`2_3`), only the `20` SRAMs and `3,330` tapcells/endcaps have physical `(X, Y)` boxes on the canvas. You can **query tie cells in Tcl**, and you will **see them physically on the canvas starting in Stage 3 (`place`)**.
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
