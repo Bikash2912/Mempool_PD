@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-11-29 00:16 IST`
+> **Last Updated:** `2026-11-29 00:34 IST`
 
 ---
 
@@ -32,6 +32,7 @@
 ## 📚 Concepts & Trade-offs Index
 
 1. `2026-11-28 23:24 IST` — [Hierarchical Synthesis — Keep Size Threshold (`SYNTH_MINIMUM_KEEP_SIZE` / `MAX_UNGROUP_SIZE`)](#concept-1-hierarchical-synthesis--keep-size-threshold)
+2. `2026-11-29 00:34 IST` — [SDC Timing Constraints (`mempool_tile_wrap.sdc` / `1_synth.sdc`)](#concept-2-sdc-timing-constraints-mempool_tile_wrapsdc--1_synthsdc)
 
 ---
 
@@ -236,3 +237,22 @@ In ORFS, there are **3 mutually exclusive ways** to initialize the floorplan in 
 ---
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
+
+---
+
+## Concept 2: SDC Timing Constraints (`mempool_tile_wrap.sdc` / `1_synth.sdc`)
+
+**Timestamp:** `2026-11-29 00:34 IST`  
+**Stage:** Stage 1 & Stage 2–6 — Timing Contract  
+**Full Guide:** [SDC_EXPLAINED.md](reports/stage1_synthesis/SDC_EXPLAINED.md)
+
+### Key Takeaways
+* **Zero geometry in `.sdc`:** Contains timing, clocks, slews, fanout limits, and mode tie-offs — never `DIE_AREA` or `CORE_AREA`.
+* **Clock (`clk_i`) & Virtual Clock (`vclk_i`):** `6.8000 ns` (`147 MHz`), `80 ps` uncertainty, `70 ps` pre-CTS latency, `40 ps` max clock transition. `vclk_i` has no port because it models external neighboring clocks.
+* **Mode & Static Exclusions:** `set_case_analysis 0 [get_ports scan_enable_i]` selects functional mode; `set_false_path -from tile_id_i_*` ignores static tie-off tile ID pins; `set_max_fanout 16` forces buffer trees on high-fanout nets.
+* **Senior PD Observation:** Our active ORFS bundle SDC uses `1.2 ns` input delay on `rst_ni` (`vclk_i`) and `0.0 ns` on TCDM/AXI ports (whereas original `DESIGN_SOURCE/constraints/mempool_tile_wrap.sdc` budgeted `0.65T`–`0.85T` for multi-tile boundary links).
+
+---
+
+<!-- NEW ENTRIES GO BELOW THIS LINE -->
+
