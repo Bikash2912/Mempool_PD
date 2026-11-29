@@ -55,6 +55,17 @@ Step **`3.4` (`resize.tcl`)** is **Timing & Electrical Surgery** before legaliza
 
 ---
 
-## 5. Actual Run Results
+## 5. Actual Verified Run Results (`2026-11-29 05:27 IST`)
 
-*Run pending — execute `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_4_place_resized.odb` and paste the log output here to populate!*
+| Metric | Measured Value | Notes |
+| :--- | :---: | :--- |
+| **Total Runtime / Peak RAM** | **`2:36.45` (`156 s`)** / **`848 MB`** | `869,040 KB` peak, `187%` CPU, **0 errors** |
+| **`estimate_parasitics -placement`** | `16 s` | Extracted `153,447` nets on `3_3` placement |
+| **`repair_design -verbose`** | **`37.55 s`** (`38 s` logged) | **Found only `1` slew + `18` cap violations** (`0` fanout, `0` long wires!) |
+| **Repairs Applied** | **`1` instance resized, `18` buffers in `18` nets** | `+0.0%` area (`99%` of DRVs were already solved inside `3_3`!) |
+| **`ENABLE_PLACE_REPAIR_TIMING`** | `0` *(skipped `repair_timing_helper`)* | Default ORFS setting; setup/hold timing closure runs post-CTS in Stage 4 |
+| **Instance Count (`before -> after`)** | `146,088` $\rightarrow$ **`146,106`** (`+18`) | Matches exact `18` inserted buffers |
+| **Pin Count (`before -> after`)** | `463,546` $\rightarrow$ **`463,582`** (`+36`) | `18 buffers × 2 pins/buffer` |
+| **Floating Nets Audit** | **`0`** *(empty `report_floating_nets`)* | Clean netlist connectivity |
+| **Final Reported Design Area** | **`395,902 µm²` (`41%` util)** | `+29 µm²` (`+0.007%`) vs `3_3` (`395,873 µm²`) |
+| **Output DB SHA1** | `351fb3a5c6d6d9a2b174` | Saved `3_4_place_resized.odb` cleanly |

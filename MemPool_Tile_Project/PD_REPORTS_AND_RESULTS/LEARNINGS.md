@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-11-29 05:16 IST`
+> **Last Updated:** `2026-11-29 05:35 IST`
 
 ---
 
@@ -41,6 +41,8 @@
 8. `2026-11-29 04:09 IST` — [Chapter 3.1: Initial Global Placement (`global_place_skip_io.tcl`)](reports/stage3_placement/CHAPTER_3_1_GLOBAL_PLACE_SKIP_IO.md)
 9. `2026-11-29 04:45 IST` — [Chapter 3.2: I/O Pin Placement (`io_placement.tcl`)](reports/stage3_placement/CHAPTER_3_2_IO_PLACEMENT.md)
 10. `2026-11-29 05:00 IST` — [Chapter 3.3: I/O-Aware Global Placement (`global_place.tcl`)](reports/stage3_placement/CHAPTER_3_3_GLOBAL_PLACE.md)
+11. `2026-11-29 05:24 IST` — [Chapter 3.4: Resizing & Timing Repair (`resize.tcl`)](reports/stage3_placement/CHAPTER_3_4_RESIZE.md)
+12. `2026-11-29 05:28 IST` — [Chapter 3.5: Detailed Placement & Legalization (`detail_place.tcl`)](reports/stage3_placement/CHAPTER_3_5_DETAIL_PLACE.md)
 
 ---
 
@@ -88,6 +90,9 @@
 | **Q38** | `2026-11-29 05:05 IST` | What does Step `3.3` (`global_place.tcl`) actually do differently from Step `3.1`? | Stage 3.3 — Timing/I/O-Aware GP | [Go to Q38](#q38-what-does-step-33-global_placetcl-actually-do) |
 | **Q39** | `2026-11-29 05:05 IST` | Why does Step `3.3` pause at `Iter 292` to print `RSZ` resizing/buffer tables (`Timing-driven iteration 1/2`), and is placement still running? | Stage 3.3 — Timing-Driven RePlAce | [Go to Q39](#q39-why-step-33-pauses-for-rsz-buffer-tables-at-iter-292--is-placement-still-running) |
 | **Q40** | `2026-11-29 05:16 IST` | What do Step `3.3`'s `Routability iteration 1..11`, `GRT-0281` (`12368` clk_i pins), `Timing-driven 2/2` (`-7e-11` slack), and `1.75 GB` RAM mean? | Stage 3.3 — Full Run Analysis | [Go to Q40](#q40-decoding-step-33-full-run--routability-loop-11571--10676-grt-0281--70-ps-slack) |
+| **Q41** | `2026-11-29 05:26 IST` | After Stage 3 Placement, what exact stages remain in ORFS (`CTS`, `Routing`, `RC Extraction`, `Signoff`, `GDSII`)? | Flow Roadmap — Stages 4–6 | [Go to Q41](#q41-complete-orfs-roadmap-after-stage-3-stages-46) |
+| **Q42** | `2026-11-29 05:29 IST` | Why did Step `3.4` (`resize.tcl`) only find `1` slew + `18` cap violations and skip `Repair setup and hold violations`? | Stage 3.4 — Resizer Behavior | [Go to Q42](#q42-why-step-34-found-only-1-slew--18-cap-violations-and-skipped-repair_timing_helper) |
+| **Q43** | `2026-11-29 05:35 IST` | How did Step `3.5` (`detail_place.tcl`) legalize `138,140` cells with `0` violations AND end with shorter HPWL than `3_4`? | Stage 3.5 — DPL & DPO Breakdown | [Go to Q43](#q43-decoding-step-35-detailed-placement--100-legalization--net-hpwl-win) |
 
 ---
 
@@ -1003,5 +1008,44 @@ Think of Step **`3.1`** as a **"blind warm-up"** (wirelength-only, ignoring all 
   * Violations plummeted vs `1/2`: Slew **`600 -> 7`**, Fanout **`1,615 -> 1`**, and Pass `2/2` actually **deleted `1,034` redundant buffers** (`-1,821.30 µm²` / `-0.76%` area saved!). Worst slack held at **`-7e-11 s` (`-70 ps`)** against `6.80 ns` — tiny (~`1%`), ready for Step `3.4` (`resize`) to close `>= 0`.
 * **Why `1,751 MB` RAM & `10:22.90` Runtime vs `3_1`'s `640 MB` / `2:01`:**
   * Running `11` trial `FastRoute` global-routing grids + `2` full `OpenSTA`/`Resizer` optimization loops across `135k` nets took `567 s` (`275%` multi-core CPU, well inside our `13.1 GiB` VM RAM + swap). Real silicon area only grew `+379 µm²` (`395,494 -> 395,873 µm²`, **`41%` util**).
+
+---
+
+### Q41: Complete ORFS roadmap after Stage 3 (Stages 4–6)
+**Timestamp:** `2026-11-29 05:26 IST`  
+**Stage:** Flow Roadmap — Post-Placement (`4_cts` $\rightarrow$ `5_route` $\rightarrow$ `6_finish`)
+
+Yes — you nailed the exact sequence! After Stage 3 Placement (`3_4_resize` $\rightarrow$ `3_5_detail_place`), **3 major stages remain**:
+
+1. **Stage 4 — Clock Tree Synthesis (`cts`):**
+   * **`TritonCTS`:** Replaces the single high-fanout `clk_i` net (`12,368` terminals from `GRT-0281`) with a balanced buffer/inverter tree targeting low **clock skew** and fast transition on `MIN_CLK_ROUTING_LAYER = metal4` and above, then runs post-CTS **Setup & Hold timing repair** (`Resizer`) with real propagated clock arrival times + legalizes any new clock buffers (`OpenDP`).
+2. **Stage 5 — Routing (`route`):**
+   * **Global Routing (`FastRoute` / `GRT`):** Plans 3D track corridors across `metal2..metal10`, resolves congestion, and checks antenna violations.
+   * **Detailed Routing (`TritonRoute` / `DRT`):** Draws the actual physical metal wires and vias (`via1`..`via9`) for all ~140k+ nets while fixing every foundry **DRC** (spacing/width/via/short) rule *(longest compute step in the flow)*.
+3. **Stage 6 — Finishing, Parasitic Extraction & Signoff (`finish`):**
+   * **Filler Cells (`FILLCELL_*`):** Fills remaining row gaps so well/diffusion/density rules are legal everywhere.
+   * **RC Extraction + Final Signoff (`OpenSTA` + `PSM`):** Extracts true 3D metal resistance & coupling capacitance (**`.spef`**), runs final **Setup/Hold STA, Power, and IR Drop** signoff checks with real routed wires, and merges stdcells + 20 SRAM GDS macros into the final **`KLayout` GDSII** layout!
+
+---
+
+### Q42: Why Step 3.4 found only 1 slew + 18 cap violations and skipped repair_timing_helper
+**Timestamp:** `2026-11-29 05:29 IST`  
+**Stage:** Stage 3.4 — `3_4_place_resized.odb` Run Analysis
+
+* **Why almost zero violations remained (`1` slew + `18` cap out of `153,447` nets):**
+  * During Step `3.3` (`Timing-driven 1/2` & `2/2`), `RePlAce` ran `Resizer` with `keep_resize_below_overflow = 1` (`virtual: false`). That had already resolved `600 -> 7` slew and `1,615 -> 1` fanout violations *during* placement, so by Step `3.4`, only **`1` instance resize** and **`18` buffers** (`+36` pins, `+29 µm²` area) were needed to hit **0 slew / 0 cap / 0 fanout / 0 floating nets**!
+* **Why `Repair setup and hold violations...` did not run:**
+  * In ORFS `resize.tcl` (`if { $::env(ENABLE_PLACE_REPAIR_TIMING) }`), `ENABLE_PLACE_REPAIR_TIMING` defaults to `0`, because timing-driven `3_3` already kept timing slack near `0` (`-0.070 ns`) and full setup/hold closure is run after Stage 4 CTS once real propagated clock skew is known (avoiding premature hold buffering before the clock tree exists).
+
+---
+
+### Q43: Decoding Step 3.5 detailed placement — 100% legalization & net HPWL win
+**Timestamp:** `2026-11-29 05:35 IST`  
+**Stage:** Stage 3.5 — `3_5_place_dp.odb` Final Stage 3 Signoff
+
+* **1. `detailed_placement` (`OpenDP`, `3.63 s`):** Snapped all **`138,140` movable cells** onto `0.19 × 1.40 µm` rows with **`100.00%` diamond-move success** (`0` failures, `0` rip-ups), moving cells an average of only **`0.9 µm`** (`max 32.5 µm`). Row snapping temporarily nudged HPWL `+3%` (`3,214,635.4` $\rightarrow$ `3,321,343.5 µm`).
+* **2. `improve_placement -max_displacement "5 1"` (`DPO`, `73 s`):** Reclaimed **`-3.3%` HPWL** (`3,321,343.5` $\rightarrow$ **`3,210,947.5 µm`**) via:
+  * Independent set matching (`-0.13%`), global swaps (`-1.45%`), vertical swaps (`-0.19%`), cell reordering (`-0.10%`), random improver (`-0.5969%` across `2.76M` trials), and **`46,274` cell flips (`-0.87%`)** — all while maintaining **`0` wrong-region / alignment / overlap / spacing violations** (`DPL-0311..0315`).
+* **3. `optimize_mirroring` + `FLW-0012`:** Mirrored **`5,337` instances** (`3,210,947.5` $\rightarrow$ **`3,210,299.5 µm`**, literally **`-4,336 µm` shorter than pre-legalized `3_4`!**), verified **`0` placement violations (`FLW-0012`)**, Area **`395,902 µm²` (`41%` util)**, **`2:58.36` (`178 s`)**, **`1,147 MB` RAM**, SHA1 `bffdb51a2116ac0771e1`.
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->

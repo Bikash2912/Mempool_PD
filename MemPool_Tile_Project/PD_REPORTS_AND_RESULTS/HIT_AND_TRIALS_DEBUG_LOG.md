@@ -159,6 +159,22 @@ A chronological engineering log of every environment issue, tool error, config d
   * **Routability Loop (`11` iters / `1,020` GP iters)**: Weighted congestion dropped `1.1571` (`2,876` overflow tiles, `2.35%`) $\rightarrow$ reverted to minimum snapshot **`1.1072`** (Iter 8, `2,225` tiles, `1.82%`) $\rightarrow$ final **`1.0676` (`GPL-1005`)**; expected pre-CTS warning `[WARNING GRT-0281] Net clk_i has a large fanout of 12368 terminals.`
   * **Final Convergence**: `1,412` iters (`Overflow 0.0995 < 0.10`), `HPWL = 3,213,394 µm` (`3.21 m`), Real Design Area **`395,873 µm²`** (`41%` util).
 
+### 21. `2026-11-29 05:27 IST` | Step 3.4 Post-GP Resizing & DRV Cleanup (`3_4_place_resized.odb`)
+* **Command**: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_4_place_resized.odb`
+* **Result**: Completed in **2:36.45 (`156 s`)** (`parasitics 16 s`, `repair_design 37.55 s`, Peak RAM **`848 MB`**, **0 errors**, SHA1 `351fb3a5c6d6d9a2b174`).
+* **Metrics**:
+  * **DRVs Fixed**: Scanned `153,447` nets; found only **`1` slew (`RSZ-0034`) + `18` capacitance (`RSZ-0036`)** (`0` fanout/long wires — `3_3` had already solved 99%!). Resized `1` cell, inserted `18` buffers in `18` nets.
+  * **Deltas**: Leaf instances `146,088` $\rightarrow$ **`146,106`** (`+18`), Leaf pins `463,546` $\rightarrow$ **`463,582`** (`+36`), `0` floating nets.
+  * **Timing Repair Note**: `ENABLE_PLACE_REPAIR_TIMING` is `0` in ORFS config (setup/hold closure runs post-CTS in Stage 4); Design Area **`395,902 µm²`** (`41%` util).
+
+### 22. `2026-11-29 05:34 IST` | Step 3.5 Detailed Placement & Legalization Verified (`3_5_place_dp.odb`) — STAGE 3 COMPLETE ✅
+* **Command**: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_5_place_dp.odb`
+* **Result**: Completed in **2:58.36 (`178 s`)** (`DPL 5 s`, `DPO 73 s`, `parasitics 15 s`, Peak RAM **`1,147 MB`**, **0 errors**, SHA1 `bffdb51a2116ac0771e1`).
+* **Highlights**:
+  * **100% Legalization**: `138,140` movable cells snapped onto rows (`100.00%` diamond move success, **`0.9 µm` avg** shift, `32.5 µm` max) with **`0` placement violations** (`FLW-0012` empty).
+  * **Wirelength Recovery**: Snapping initially bumped HPWL `+3%` (`3,214,635` $\rightarrow$ `3,321,344 µm`), then `improve_placement` (`-3.3%` via swaps + `46,274` flips) + `optimize_mirroring` (`5,337` instances) brought final HPWL down to **`3,210,299.5 µm`** — shorter than pre-legalized `3_4`!
+  * **Stage 3 Placement is 100% COMPLETE** (`395,902 µm²`, `41%` util) — ready to copy `3_place.odb` and enter Stage 4 CTS.
+
 ---
 
 *Log maintained continuously alongside [PROGRESS_TRACKER.md](PROGRESS_TRACKER.md).*

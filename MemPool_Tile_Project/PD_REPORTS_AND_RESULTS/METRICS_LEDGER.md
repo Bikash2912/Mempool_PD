@@ -19,6 +19,8 @@
 | **3.1 GP Skip-IO** | `3_1_place_gp_skip_io.odb` | `749,364.83` free core | `138,258` movable | `7,966` fixed / `4,556` dummy | `395,494` *(virtual `226,719` std)* | `41%` *(`30.255%` std)* | — | `121 s` (`RePlAce 107s`) | `640 MB` |
 | **3.2 I/O Pins** | `3_2_place_iop.odb` | `left:50-950` (`900 µm` `M5`) | `1,272` pins / `1,607` slots | `1,228` w/sink + `44` w/o sink | `395,494` | `41%` | — | `4.85 s` | `384 MB` |
 | **3.3 GP w/ I/O** | `3_3_place_gp.odb` | `749,364.83` free core (`1,412` iters) | `130,031` start + net repairs (`236,625` GP) | `7,966` fixed / `4,556` dummy | **`395,873`** | **`41%`** | **`-0.070`** *(`GPL-0106`)* | **`622 s`** (`10:22.90`) | **`1,751 MB`** |
+| **3.4 Resize** | `3_4_place_resized.odb` | `153,447` nets checked | `146,088 -> 146,106` (`+18` bufs) | `1` slew + `18` cap fixed | **`395,902`** | **`41%`** | *Skipped (`=0`)* | **`156 s`** (`2:36.45`) | **`848 MB`** |
+| **3.5 Detail Place** | `3_5_place_dp.odb` | `958,861.64` (`0` violations) | `138,140` (`100%` legal, `0.9µm` avg) | `11,546` fixed | **`395,902`** | **`41%`** | *Next: Stage 4 CTS* | **`178 s`** (`2:58.36`) | **`1,147 MB`** |
 
 ---
 
@@ -65,3 +67,15 @@
   * Converged at **`Iter 1412`** (`Overflow = 0.0995 < 0.10`), **Final HPWL = `3,213,394 µm` (`3.21 m`)**
   * GP Area Summary: Original `219,997.50` + Routability Inflation `9,688.57` (`+4.40%`) + Timing Delta `6,939.17` (`+3.15%`) = **`236,625.23 µm²`** (`+7.56%`); Min feasible density `0.3000`; suggested `0.3509` (90% free), `0.3947` (80%), `0.6315` (50%)
   * **Real Design Area (`report_design_area`):** **`395,873 µm²` (`41%` util)** | **SHA1:** `2bf273385ce73abf343b` | **`622 s` (`10:22.90`, `RePlAce 567 s`, `estimate_parasitics 5 s`)**, **`1,751 MB` RAM**, **0 errors**
+
+### Stage 3.4 — Post-Placement Resizing & DRV Repair (`3_4_place_resized.odb`)
+* **Runtime & Parasitics:** `estimate_parasitics -placement` `16 s` | `repair_design -verbose` `37.55 s` (`38 s` logged) across `153,447` nets | Total **`156 s` (`2:36.45`)**, **`848 MB` RAM**, **0 errors**, SHA1 `351fb3a5c6d6d9a2b174`
+* **Violations Repaired (`RSZ-0034..39`):** Only **`1` slew** + **`18` capacitance** violations (`0` fanout, `0` long wires!) $\rightarrow$ resized **`1` instance**, inserted **`18` buffers** in `18` nets (`+0.0%` area)
+* **Netlist Delta:** Instances `146,088 -> 146,106` (`+18`), Pins `463,546 -> 463,582` (`+36`), `0` floating nets
+* **Timing Repair Status & Area:** `repair_timing_helper` skipped (`ENABLE_PLACE_REPAIR_TIMING = 0` default); Design Area **`395,902 µm²`** (`41%` util, `+29 µm²` vs `3_3`)
+
+### Stage 3.5 — Detailed Placement & Legalization (`3_5_place_dp.odb`)
+* **Legalization (`detailed_placement`, `3.63 s` / `5 s`):** `138,140` single-height movable cells (`100.00%` Diamond Move Success, `0` failures, `0` wide cells, `11,546` fixed cells) | Total displacement `136,159.6 µm`, **Avg `0.9 µm`**, Max `32.5 µm` | HPWL `3,214,635.4` $\rightarrow$ `3,321,343.5 µm` (`+3%`)
+* **DPO (`improve_placement -max_displacement "5 1"`, `73 s`):** Seed `1`, limit `14000 2800` DBU units | Passes: Indep Set Matching `-0.13%` + Global Swaps `-1.45%` + Vertical Swaps `-0.19%` + Reordering `-0.10%` + Random Improver `-0.5969%` (`2,762,800` trials, `289,725` swaps, `998,205` moves) + Cell Flipping (`46,274` flips) `-0.87%` $\rightarrow$ **`HPWL 3,210,947.5 µm` (`-3.3%` total improvement!)**
+* **`optimize_mirroring` & Legality (`FLW-0012`):** Mirrored `5,337` instances (`3,210,947.5 -> 3,210,299.5 µm`) | **`0` violations** (`wrong regions`, `row alignment`, `site alignment`, `adjacent overlaps`, `edge/padding`)
+* **Handoff Summary:** `estimate_parasitics -placement` `15 s` | Real Area **`395,902 µm²`** (`41.3%` DPL / `41%` util) | **`178 s` (`2:58.36`)**, **`1,147 MB` RAM**, **0 errors**, SHA1 `bffdb51a2116ac0771e1`
