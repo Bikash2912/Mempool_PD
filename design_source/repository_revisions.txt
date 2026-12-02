@@ -1,0 +1,30 @@
+Retrieval date (environment clock): 2026-11-12
+Both clones are shallow (--depth 1) of the default branch; submodules and Bender dependencies were NOT fetched.
+
+pulp-platform/mempool
+  URL     : https://github.com/pulp-platform/mempool.git
+  branch  : default (HEAD)
+  commit  : 41493e79dba68ef290cdff041f938a633fc6bada
+  date    : 2026-10-27 10:25:29 +0100  ("Merge pull request #141 from pulp-platform/mbertuletti/dev")
+
+TILOS-AI-Institute/MacroPlacement
+  URL     : https://github.com/TILOS-AI-Institute/MacroPlacement.git
+  branch  : main
+  commit  : 20eddb6b35232e86e6008b9deec8da77633a2f07
+  date    : 2026-01-05 12:27:05 -0800  ("Update README with new evaluation details")
+
+Testcase location in TILOS repo:
+  Flows/NanGate45/mempool_tile/                       (note capitalisation: NanGate45, mempool_tile)
+  Flows/NanGate45/mempool_tile/scripts/OpenROAD/mempool_tile.tar.gz   (2,900,500 bytes)
+  Testcases/mempool/rtl, Testcases/mempool/hardware   (RTL snapshot used by TILOS; not copied here, 21 MB)
+  Enablements/NanGate45/{lef,lib,qrc,util}
+
+IMPORTANT VERSION MISMATCH
+  The netlist/bundle files are dated Jun 2022 (tar member mtimes). Upstream pulp-platform/mempool HEAD is Oct 2026.
+  RTL under design_source/rtl/ is UPSTREAM HEAD and is used only as architectural reference; it is NOT guaranteed
+  to be the RTL that produced the 2022 netlist. Where HEAD RTL and netlist agree it is stated in the reports.
+  The TILOS snapshot Testcases/mempool/rtl is the closer match to the netlist and should be used for any RTL-level work.
+
+ORFS reference check (not the user's install)
+  Fetched https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/master/flow/scripts/variables.yaml on 2026-11-12.
+  The user's installed ORFS version/commit is UNKNOWN to this package (cannot be read from this environment).

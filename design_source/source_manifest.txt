@@ -1,0 +1,15 @@
+Path (relative)                                                         Origin / Status
+design_source/scripts/OpenROAD/mempool_tile.tar.gz                     TILOS Flows/NanGate45/mempool_tile/scripts/OpenROAD/ (untouched upstream archive)
+design_source/synthesized_netlist/mempool_tile_wrap.v                  Extracted from archive (differs from TILOS netlist/ copy by 247-byte Synopsys DC header; counts identical)
+design_source/synthesized_netlist/mempool_tile_wrap.TILOS_netlist_dir.v TILOS Flows/NanGate45/mempool_tile/netlist/mempool_tile_wrap.v
+design_source/constraints/mempool_tile.sdc, mempool_tile_wrap.sdc      TILOS constraints/ (6.8 ns original SDC; duplicate ORFS_bundle.sdc removed, identical copy kept in orfs_config/mempool_tile_wrap.sdc)
+design_source/def/mempool_tile_wrap_fp.def                             Reference floorplan DEF: die + 1272 pins, no components
+design_source/def/mempool_tile_wrap_fp_placed_macros.def               Reference DEF: die + pins + 20 PLACED macros (900.03 x 900.06 um)
+design_source/scripts/cadence/*                                        TILOS Cadence Genus/Innovus scripts (reference only)
+design_source/rtl/pulp_mempool_hardware_src_41493e7/                   pulp-platform/mempool hardware/src at HEAD 41493e7 (reference, not matched to 2022 netlist)
+orfs_config/config.mk, config_hier.mk, manual_macro_1000x1000.tcl      Active ORFS NanGate45 configs + 1000x1000 manual macro placement Tcl
+orfs_config/fakeram45_*.lef/.lib, mempool_tile_wrap.sdc                Self-contained ORFS collateral (64x256 files unused by design)
+macros/lef, macros/liberty, macros/*.csv, macros/sram_macro_report.md  Macro views, generated CSV inventory/interface tables & SRAM report
+architecture/                                                          19 SVG+PNG architecture/PD diagrams + specs/ textual architecture docs
+physical_design/                                                       Live PD progress tracker, metrics ledger, Q&A learnings, debug log, stage guides, logs & screenshots
+verification/parse_netlist.py, netlist_summary_raw.json                Netlist structural parser + extracted JSON summary

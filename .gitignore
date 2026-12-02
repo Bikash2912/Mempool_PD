@@ -1,4 +1,7 @@
-# EDA & Physical Design Artifacts
+# Local agent settings
+.claude/
+
+# EDA & Physical Design temporary artifacts
 *.vcd
 *.fst
 *.fsdb
@@ -7,12 +10,10 @@
 *~
 *.swp
 *.swo
+*.log.tmp
 
 # OS & Editor files
 Thumbs.db
 .DS_Store
 .vscode/
 .idea/
-
-# Large temporary build directories (keep clean outputs)
-*.log.tmp
