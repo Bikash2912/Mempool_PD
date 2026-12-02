@@ -99,26 +99,39 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
   - Slots (`PPL-0001`): **`1,607`** (`metal5`, `2-track` `0.56 µm` spacing) for **`1,272`** pins (`1,228` w/ sink + `44` w/o sink)
   - I/O Nets HPWL (`PPL-0012`): **`820,308.50 µm`** (`0.82 m`) | Output SHA1: `b7b36c153b9ecb3e672b`
   - ![Step 3.2 I/O Placement 1000x1000](reports/stage3_placement/images/step3_2_io_placement_1000x1000.jpg)
-- [x] **Step 3.3: Global Placement w/ I/O (`3_3_place_gp.odb`) — COMPLETE ✅** ([Chapter 3.3 Guide](reports/stage3_placement/CHAPTER_3_3_GLOBAL_PLACE.md))
+- [x] **Step 3.3: Global Placement w/ I/O (`3_3_place_gp.odb`) — TOOL RUN ✅ | *User Deep-Dive & Detailed GUI Check Pending* 🔍** ([Chapter 3.3 Guide](reports/stage3_placement/CHAPTER_3_3_GLOBAL_PLACE.md))
   - Command: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_3_place_gp.odb`
   - Runtime: **622 s (`10:22.90`)** (`RePlAce 567 s`, `estimate_parasitics 5 s`) | Peak RAM: **1,751 MB** | Errors: **0** | SHA1: `2bf273385ce73abf343b`
   - Pre-GP Port Buffers: Removed `9,376` Yosys buffers; inserted **`1,149` `BUF_X1`** (`525` in + `624` out)
   - Convergence & Routability: **`1,412` iterations** (`1,020` routability iters; weighted congestion `1.1571` $\rightarrow$ **`1.0676`**), `Overflow = 0.0995`, `HPWL = 3,213,394 µm` (`3.21 m`)
   - Timing & Area: `GPL-0106` worst slack **`-0.070 ns`** (`-7e-11` on `6.8 ns` clock); Design Area **`395,873 µm²`** (`41%` util, `+379 µm²` vs `3_2`)
   - ![Step 3.3 Global Placement Heatmap 1000x1000](reports/stage3_placement/images/step3_3_global_place_heatmap_1000x1000.jpg)
-- [x] **Step 3.4: Timing Repair & Resizing (`3_4_place_resized.odb`) — COMPLETE ✅** ([Chapter 3.4 Guide](reports/stage3_placement/CHAPTER_3_4_RESIZE.md))
+- [x] **Step 3.4: Timing Repair & Resizing (`3_4_place_resized.odb`) — TOOL RUN ✅ | *User Result Review & GUI Check Pending* 🔍** ([Chapter 3.4 Guide](reports/stage3_placement/CHAPTER_3_4_RESIZE.md))
   - Command: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_4_place_resized.odb`
   - Runtime: **156 s (`2:36.45`)** (`parasitics 16 s`, `repair_design 37.55 s`) | Peak RAM: **848 MB** | Errors: **0** | SHA1: `351fb3a5c6d6d9a2b174`
   - Electrical DRVs Fixed: Found only **`1` slew + `18` cap** violations (`0` fanout, `0` long wires — `3_3` had already resolved 99%!); resized **`1`**, inserted **`18` buffers** in `18` nets
   - Netlist Delta & Area: Instances `146,088 -> 146,106` (`+18`), Pins `463,546 -> 463,582` (`+36`), `0` floating nets; Design Area **`395,902 µm²`** (`41%` util, `+29 µm²` vs `3_3`); `ENABLE_PLACE_REPAIR_TIMING=0`
-- [x] **Step 3.5: Detailed Placement / Legalization (`3_5_place_dp.odb`) — COMPLETE ✅** ([Chapter 3.5 Guide](reports/stage3_placement/CHAPTER_3_5_DETAIL_PLACE.md))
+- [x] **Step 3.5: Detailed Placement / Legalization (`3_5_place_dp.odb`) — TOOL RUN ✅ | *User Result Review & GUI Check Pending* 🔍** ([Chapter 3.5 Guide](reports/stage3_placement/CHAPTER_3_5_DETAIL_PLACE.md))
   - Command: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_5_place_dp.odb`
   - Runtime: **178 s (`2:58.36`)** (`detailed_placement 5 s`, `improve_placement 73 s`, `parasitics 15 s`) | Peak RAM: **1,147 MB** | Errors: **0** | SHA1: `bffdb51a2116ac0771e1`
   - Legalization (`OpenDP`): **`138,140` cells (`100.00%` success)** snapped onto `0.19 × 1.40 µm` rows (`0.9 µm` avg shift, `32.5 µm` max, **`0` violations** across overlaps/rows/sites/edges/padding)
   - Wirelength Polishing (`DPO + Mirroring`): `3,321,343.5` $\rightarrow$ `3,210,947.5 µm` (`-3.3%`, via swaps + `46,274` flips) $\rightarrow$ **`3,210,299.5 µm`** (`5,337` mirrored instances) — net shorter than pre-legalized `3_4`!
   - Final Stage 3 Design Area: **`395,902 µm²`** (`41%` util)
 
+---
+
+## 4. Next Session Resume Checklist (`2026-11-29 05:36 IST`)
+
+* **Fully Reviewed & GUI-Verified by User:** Stage 1 (`1_synth`), Stage 2 (`2_1`–`2_4`), Stage `3.1`, Stage `3.2` ✅
+* **ORFS Tool Runs Done in Docker, Waiting for User Deep-Dive & GUI Inspection Next Session:**
+  1. **Review & Inspect `3.3` (`3_3_place_gp.odb`):** Walk through timing-driven + routability results and inspect zoomed clusters/left-wall port buffers in GUI.
+  2. **Review & Inspect `3.4` (`3_4_place_resized.odb`):** Walk through `1` slew / `18` cap repair metrics and zoom into pre-legalization cell patch (`~20–30 µm`).
+  3. **Review & Inspect `3.5` (`3_5_place_dp.odb`):** Walk through `100%` legalization + `-3.3%` DPO + `5,337` mirroring results, inspect razor-sharp row alignment (`0` overlaps) in GUI, and run `make ... results/nangate45/mempool_tile/hier/3_place.odb`.
+  4. **Begin Stage 4 (`cts` — Clock Tree Synthesis)** once `3.3`–`3.5` signoff feels 100% clear!
+
+---
+
 ### ⏳ Upcoming Stages
-- [ ] **Stage 4**: Clock Tree Synthesis (`cts` — `TritonCTS`) + Skew/Latency & Post-CTS Timing Closure — *Up Next*
+- [ ] **Stage 4**: Clock Tree Synthesis (`cts` — `TritonCTS`) + Skew/Latency & Post-CTS Timing Closure — *After `3.3`–`3.5` User Review*
 - [ ] **Stage 5**: Global & Detailed Routing (`route`) + Congestion & DRC inspection
 - [ ] **Stage 6**: Final Signoff Timing, Parasitics & KLayout GDSII Export (`finish`)
