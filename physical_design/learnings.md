@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-11-29 05:35 IST`
+> **Last Updated:** `2026-12-03 21:08 IST`
 
 ---
 
@@ -93,6 +93,7 @@
 | **Q41** | `2026-11-29 05:26 IST` | After Stage 3 Placement, what exact stages remain in ORFS (`CTS`, `Routing`, `RC Extraction`, `Signoff`, `GDSII`)? | Flow Roadmap — Stages 4–6 | [Go to Q41](#q41-complete-orfs-roadmap-after-stage-3-stages-46) |
 | **Q42** | `2026-11-29 05:29 IST` | Why did Step `3.4` (`resize.tcl`) only find `1` slew + `18` cap violations and skip `Repair setup and hold violations`? | Stage 3.4 — Resizer Behavior | [Go to Q42](#q42-why-step-34-found-only-1-slew--18-cap-violations-and-skipped-repair_timing_helper) |
 | **Q43** | `2026-11-29 05:35 IST` | How did Step `3.5` (`detail_place.tcl`) legalize `138,140` cells with `0` violations AND end with shorter HPWL than `3_4`? | Stage 3.5 — DPL & DPO Breakdown | [Go to Q43](#q43-decoding-step-35-detailed-placement--100-legalization--net-hpwl-win) |
+| **Q44** | `2026-12-03 21:08 IST` | What hidden WNS, Fmax (`259.92 MHz`), Hold (`-0.0353 ns`), and Power (`95.19 mW`) metrics came out of the extracted `3_*.json`/`.rpt` reports? | Stage 3.3–3.5 — Report Extraction | [Go to Q44](#q44-hidden-timing--power-metrics-from-stage-3-rpt--json-reports) |
 
 ---
 
@@ -1047,5 +1048,16 @@ Yes — you nailed the exact sequence! After Stage 3 Placement (`3_4_resize` $\r
 * **2. `improve_placement -max_displacement "5 1"` (`DPO`, `73 s`):** Reclaimed **`-3.3%` HPWL** (`3,321,343.5` $\rightarrow$ **`3,210,947.5 µm`**) via:
   * Independent set matching (`-0.13%`), global swaps (`-1.45%`), vertical swaps (`-0.19%`), cell reordering (`-0.10%`), random improver (`-0.5969%` across `2.76M` trials), and **`46,274` cell flips (`-0.87%`)** — all while maintaining **`0` wrong-region / alignment / overlap / spacing violations** (`DPL-0311..0315`).
 * **3. `optimize_mirroring` + `FLW-0012`:** Mirrored **`5,337` instances** (`3,210,947.5` $\rightarrow$ **`3,210,299.5 µm`**, literally **`-4,336 µm` shorter than pre-legalized `3_4`!**), verified **`0` placement violations (`FLW-0012`)**, Area **`395,902 µm²` (`41%` util)**, **`2:58.36` (`178 s`)**, **`1,147 MB` RAM**, SHA1 `bffdb51a2116ac0771e1`.
+
+---
+
+### Q44: Hidden timing & power metrics from Stage 3 rpt & json reports
+**Timestamp:** `2026-12-03 21:08 IST`  
+**Stage:** Stage 3.3–3.5 (`3_*.json` + `3_*.rpt` Extracted Signoff)
+
+* **Setup Already Closed (`0.00 ns` WNS / `0.00 ns` TNS) From `3_3` Onward:** Even though mid-GP `Iter 292`/`1368` showed `-70 ps`, final `3_3` convergence + `estimate_parasitics` closed setup cleanly to **`0.00 ns`** (`Fmax = 258.69 MHz`), improving further in `3_5` to **`Fmax = 259.92 MHz` (`period_min = 3.85 ns`)** after `DPO` + `mirroring`! Critical reg-to-reg path: I-cache `data_req_q_reg_addr__29_` $\rightarrow$ `clk_en_reg` (`DLL_X1` negative latch) arriving in `1.2023 ns` using `1.21 ns` time borrow (of `3.35 ns` max).
+* **Zero DRVs (`3_4` & `3_5`):** `0` `max_slew`, `0` `max_cap`, `0` `max_fanout`, `0` floating nets/pins.
+* **Why `351` Pre-CTS Hold Violations Exist (`-0.0353 ns` WNS):** Strictly caused by `0.080 ns` pre-CTS `clock_uncertainty` exceeding fast latch/flop-to-SRAM paths while clock is still ideal (`0` skew) — e.g., `clk_en_reg (DLL_X1) -> U2` (`-0.04 ns`) and `i_refill.response_data_reg_45_ -> fakeram45_64x64/wd_in[45]` (`-0.03 ns`). Fixed after Stage 4 CTS.
+* **Total Power (`95.19 mW` at `3_5`):** Switching power rose from `13.19 mW` (`2_1` pre-place wire-load) to `29.51 mW` once real placed wire capacitance entered STA (`Sequential 18.6 mW` / `19.6%`, `Combinational 45.9 mW` / `48.2%`, `20 SRAM Macros 30.6 mW` / `32.2%`).
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->

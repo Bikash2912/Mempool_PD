@@ -68,5 +68,8 @@ Step **`3.5` (`detail_place.tcl`)** is **Physical Legalization & Micro-Polishing
 | **`optimize_mirroring`** | Mirrored **`5,337` instances** | HPWL `3,210,947.5` $\rightarrow$ **`3,210,299.5 µm`** (`-648 µm` free gain) |
 | **Final Placement Violations (`DPL-0311..0315`, `FLW-0012`)** | **`0`** across every category | `0` overlaps, `0` row/site/edge/padding/region errors |
 | **`estimate_parasitics -placement`** | `15 s` | Fresh parasitics on legalized coordinates |
-| **Final Stage 3 Design Area** | **`395,902 µm²` (`41.3%` DPL / `41%` util)** | Unchanged real silicon area (`11,546` fixed + `138,140` movable) |
+| **Setup Timing (`3_detailed_place.rpt`)** | **`WNS = 0.00 ns`, `TNS = 0.00 ns` (`0` viols)** | **`Fmax = 259.92 MHz`** (`period_min = 3.85 ns` — **improved from `258.69 MHz`!**) |
+| **Hold Timing / DRVs (`3_5_place_dp.json`)** | Hold `-0.0353 ns` (`351` viols) \| **`0` slew/cap/fanout** | Pre-CTS hold (`clk_en_reg -> U2` `-0.04 ns`) fixed in Stage 4 |
+| **Total Power (`3_detailed_place.rpt`)** | **`95.19 mW`** (`53.4%` int, `31.0%` switch, `15.6%` leak) | Seq `18.6`, Comb `45.9`, Macro SRAMs **`30.6 mW`** (`32.2%`) |
+| **Final Stage 3 Design Area** | **`395,902 µm²` (`41.29%` util)** | Unchanged real silicon area (`146,086` std + `20` SRAMs) |
 | **Output DB SHA1** | `bffdb51a2116ac0771e1` | `3_5_place_dp.odb` written cleanly (`Stage 3 COMPLETE ✅`) |

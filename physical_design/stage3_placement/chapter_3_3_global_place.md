@@ -68,9 +68,11 @@ Now Step **3.3 (`global_place.tcl`)** runs **`RePlAce` for real** — with all *
 | **Total Iterations (`GPL-1001..1017`)** | **`1,412`** (`1,020` in routability mode) | Converged cleanly at **`Overflow = 0.0995`** (`< 0.10`) |
 | **Routability Congestion Reduction** | `1.1571` (`2,876` tiles) $\rightarrow$ **`1.0676`** (`GPL-1005`) | Reverted to min `Iter 8` snapshot (`1.1072`, `2,225` tiles = `1.82%`), top-5% `< 1.0` (`0.9905`) |
 | **Mid-GP Timing Surgery (`1/2` $\rightarrow$ `2/2`)** | Slew `600 -> 7`, Fanout `1,615 -> 1`, Cap `423 -> 412` | `Timing-driven 2/2` net-repaired `441` nets and pruned `-1,034` redundant cells (`-0.76%` area) |
-| **Worst Slack During GP (`GPL-0106`)** | **`-0.070 ns`** (`-7e-11 s`) | Only `~70 ps` negative out of `6.80 ns` clock — ready for Step `3.4` (`resize`) to close `>= 0`! |
+| **Worst Slack Mid-GP (`GPL-0106`)** | `-0.070 ns` (`-7e-11 s`) | Temporary mid-GP slack before final convergence |
+| **Post-GP Setup WNS / TNS (`3_global_place.rpt`)** | **`0.00 ns` / `0.00 ns`** | **`Fmax = 258.69 MHz`** (`period_min = 3.87 ns`) — setup closed! |
+| **Post-GP Hold WNS / Power (`3_3_place_gp.json`)** | `-0.0355 ns` (`-6.51 ns` TNS) / **`95.19 mW`** | `50.80` int + `29.52` switch + `14.88` leak (`GRT-0281` `clk_i` only warning) |
 | **Virtual GP Area Breakdown (`GPL-1011..1014`)** | `219,997.50` $\rightarrow$ **`236,625.23 µm²`** (`+7.56%`) | `+9,688.57` (`+4.40%`) routability inflation + `+6,939.17` (`+3.15%`) real timing delta |
 | **Final HPWL (`Iter 1412`)** | **`3,213,394 µm`** (`3.21 m`) | Includes all `1,272` I/O nets + `135k` internal nets |
-| **Final Reported Design Area** | **`395,873 µm²` (`41%` util)** | Only **`+379 µm²`** (`+0.096%`) real silicon growth over Stage `3.2` (`395,494 µm²`)! |
+| **Final Reported Design Area** | **`395,873 µm²` (`41.29%` util)** | `146,068` stdcells + `20` SRAMs (`+379 µm²` vs `3_2`) |
 
 ![Step 3.3 Placement Density Heatmap 1000x1000](images/step3_3_global_place_heatmap_1000x1000.jpg)

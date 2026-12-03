@@ -1,7 +1,7 @@
 # MemPool Tile — Master Numerical Metrics Ledger (Stages 1–6)
 
 **Design:** `mempool_tile_wrap` (`nangate45`, `1000 × 1000 µm` Die, `6.8 ns` / `147 MHz` Clock)  
-**Last Updated:** `2026-11-29 05:08 IST`
+**Last Updated:** `2026-12-03 21:08 IST` *(Enriched with `3_*.json` & `3_*.rpt` metrics!)*
 
 > This single ledger preserves **every numerical measurement** captured across all ORFS stages so nothing gets lost between logs and chapter markdowns.
 
@@ -9,18 +9,18 @@
 
 ## 1. Stage-by-Stage Summary Comparison Table
 
-| Step | DB / Artifact | Die / Core (`µm²`) | StdCells / Movable | Fixed / Macros | Design Area (`µm²`) | Util (`%`) | WNS (`ns`) | Runtime | Peak RAM |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1. Synth** | `1_synth.odb` | Logical netlist | `137,427` | `20` SRAMs (`187,191 µm²`) | `392,938` | — | — | `91.08s + 14.97s` | `773 MB` |
-| **2.1 FP Init** | `2_1_floorplan.odb` | `1,000,000` / `958,861.64` | `137,427` + `853` ties | `20` SRAMs | `393,380` | `41%` | **`0.000`** | `51.23 s` | `721 MB` |
-| **2.2 Macros** | `2_2_floorplan_macro.odb` | `958,861.64` core | `UNPLACED` | `20` SRAMs (`10 µm` halo) | `393,380` | `41%` | — | Manual GUI | — |
-| **2.3 Tapcell** | `2_3_floorplan_tapcell.odb` | `3,007` cut rows (`2,825,107` sites) | `UNPLACED` | `1,398` endcaps + `1,932` taps | `395,494` | `41%` | — | `4.54 s` | `293 MB` |
-| **2.4 PDN** | `2_4_floorplan_pdn.odb` | `M1`/`M4`/`M7` + `M5`/`M6` macro grids | `UNPLACED` | `PSM-0040` VDD/VSS 100% ok | `395,494` | `41%` | — | `13.89 s` (`pdn 2.08s`) | `448 MB` |
-| **3.1 GP Skip-IO** | `3_1_place_gp_skip_io.odb` | `749,364.83` free core | `138,258` movable | `7,966` fixed / `4,556` dummy | `395,494` *(virtual `226,719` std)* | `41%` *(`30.255%` std)* | — | `121 s` (`RePlAce 107s`) | `640 MB` |
-| **3.2 I/O Pins** | `3_2_place_iop.odb` | `left:50-950` (`900 µm` `M5`) | `1,272` pins / `1,607` slots | `1,228` w/sink + `44` w/o sink | `395,494` | `41%` | — | `4.85 s` | `384 MB` |
-| **3.3 GP w/ I/O** | `3_3_place_gp.odb` | `749,364.83` free core (`1,412` iters) | `130,031` start + net repairs (`236,625` GP) | `7,966` fixed / `4,556` dummy | **`395,873`** | **`41%`** | **`-0.070`** *(`GPL-0106`)* | **`622 s`** (`10:22.90`) | **`1,751 MB`** |
-| **3.4 Resize** | `3_4_place_resized.odb` | `153,447` nets checked | `146,088 -> 146,106` (`+18` bufs) | `1` slew + `18` cap fixed | **`395,902`** | **`41%`** | *Skipped (`=0`)* | **`156 s`** (`2:36.45`) | **`848 MB`** |
-| **3.5 Detail Place** | `3_5_place_dp.odb` | `958,861.64` (`0` violations) | `138,140` (`100%` legal, `0.9µm` avg) | `11,546` fixed | **`395,902`** | **`41%`** | *Next: Stage 4 CTS* | **`178 s`** (`2:58.36`) | **`1,147 MB`** |
+| Step | DB / Artifact | Die / Core (`µm²`) | StdCells / Movable | Area (`µm²`) / Util | Setup WNS (`ns`) / Fmax | Hold WNS (`ns`) / Power | Runtime / Peak RAM |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1. Synth** | `1_synth.odb` | Logical netlist | `137,427` + `20` SRAMs | `392,938` / — | — | — | `91.08s + 14.97s` / `773 MB` |
+| **2.1 FP Init** | `2_1_floorplan.odb` | `1,000,000` / `958,861.64` | `138,258` + `20` SRAMs | `393,380` / `41.0%` | **`0.000`** / `320.47 MHz` | `-0.0355` / `77.94 mW` | `51.23 s` / `721 MB` |
+| **2.2 Macros** | `2_2_floorplan_macro.odb` | `958,861.64` core | `20` SRAMs (`10 µm` halo) | `393,380` / `41%` | — | — | Manual GUI / — |
+| **2.3 Tapcell** | `2_3_floorplan_tapcell.odb` | `3,007` cut rows (`2,825,107` sites) | `1,398` endcaps + `1,932` taps | `395,494` / `41%` | — | — | `4.54 s` / `293 MB` |
+| **2.4 PDN** | `2_4_floorplan_pdn.odb` | `M1`/`M4`/`M7` + `M5`/`M6` macro grids | `PSM-0040` VDD/VSS ok | `395,494` / `41%` | — | — | `13.89 s` / `448 MB` |
+| **3.1 GP Skip-IO** | `3_1_place_gp_skip_io.odb` | `749,364.83` free core | `138,258` movable (`522` iters) | `395,494` / `41%` *(`30.255%` std)* | — | — | `121 s` / `640 MB` |
+| **3.2 I/O Pins** | `3_2_place_iop.odb` | `left:50-950` (`900 µm` `M5`) | `1,272` pins / `1,607` slots | `395,494` / `41%` | — | — | `4.85 s` / `384 MB` |
+| **3.3 GP w/ I/O** | `3_3_place_gp.odb` | `749,364.83` free (`1,412` iters) | `146,068` std + `20` SRAMs | **`395,873`** / `41.3%` | **`0.000`** / **`258.69 MHz`** | `-0.0355` / **`95.19 mW`** | **`622 s`** / **`1,751 MB`** |
+| **3.4 Resize** | `3_4_place_resized.odb` | `153,447` nets checked | `146,086` std + `20` (`+18` bufs) | **`395,902`** / `41.3%` | **`0.000`** / **`258.69 MHz`** | `-0.0355` / **`95.21 mW`** | **`156 s`** / **`848 MB`** |
+| **3.5 Detail Place** | `3_5_place_dp.odb` | `958,861.64` (`0` violations) | `138,140` legal (`0.9µm` avg) | **`395,902`** / `41.3%` | **`0.000`** / **`259.92 MHz`** | `-0.0353` / **`95.19 mW`** | **`178 s`** / **`1,147 MB`** |
 
 ---
 
@@ -66,16 +66,22 @@
 * **Final Convergence & Area (`GPL-1001..1014`):**
   * Converged at **`Iter 1412`** (`Overflow = 0.0995 < 0.10`), **Final HPWL = `3,213,394 µm` (`3.21 m`)**
   * GP Area Summary: Original `219,997.50` + Routability Inflation `9,688.57` (`+4.40%`) + Timing Delta `6,939.17` (`+3.15%`) = **`236,625.23 µm²`** (`+7.56%`); Min feasible density `0.3000`; suggested `0.3509` (90% free), `0.3947` (80%), `0.6315` (50%)
-  * **Real Design Area (`report_design_area`):** **`395,873 µm²` (`41%` util)** | **SHA1:** `2bf273385ce73abf343b` | **`622 s` (`10:22.90`, `RePlAce 567 s`, `estimate_parasitics 5 s`)**, **`1,751 MB` RAM**, **0 errors**
+  * **Real Design Area (`report_design_area`):** **`395,873 µm²` (`41.29%` util / `27.04%` stdcell)** | `146,088` instances (`146,068` std + `20` macros) | `143,509` nets | **SHA1:** `2bf273385ce73abf343b` | **`622 s` (`10:22.90`, `RePlAce 567 s`, `estimate_parasitics 5 s`)**, **`1,751 MB` RAM**, **0 errors**
+  * **Extracted `.json`/`.rpt` Timing & Power (`3_global_place.rpt`):** Setup WNS **`0.00 ns`** (`TNS = 0.00 ns`), **`Fmax = 258.69 MHz`** (`period_min = 3.87 ns`), Hold WNS **`-0.0355 ns`** (`TNS = -6.51 ns`), Total Power **`95.19 mW`** (`50.80` int, `29.52` switch, `14.88` leak)
 
 ### Stage 3.4 — Post-Placement Resizing & DRV Repair (`3_4_place_resized.odb`)
 * **Runtime & Parasitics:** `estimate_parasitics -placement` `16 s` | `repair_design -verbose` `37.55 s` (`38 s` logged) across `153,447` nets | Total **`156 s` (`2:36.45`)**, **`848 MB` RAM**, **0 errors**, SHA1 `351fb3a5c6d6d9a2b174`
 * **Violations Repaired (`RSZ-0034..39`):** Only **`1` slew** + **`18` capacitance** violations (`0` fanout, `0` long wires!) $\rightarrow$ resized **`1` instance**, inserted **`18` buffers** in `18` nets (`+0.0%` area)
-* **Netlist Delta:** Instances `146,088 -> 146,106` (`+18`), Pins `463,546 -> 463,582` (`+36`), `0` floating nets
-* **Timing Repair Status & Area:** `repair_timing_helper` skipped (`ENABLE_PLACE_REPAIR_TIMING = 0` default); Design Area **`395,902 µm²`** (`41%` util, `+29 µm²` vs `3_3`)
+* **Netlist Delta:** Instances `146,088 -> 146,106` (`+18`), Pins `463,546 -> 463,582` (`+36`), `143,527` nets, `0` floating nets/pins
+* **Extracted `.json`/`.rpt` Timing, DRV & Power (`3_resizer.rpt`):** Setup WNS **`0.00 ns`** (`TNS = 0.00 ns`, `0` setup viols), **`Fmax = 258.69 MHz`** (`3.87 ns`), **`0` max_slew / `0` max_cap / `0` max_fanout violations**, Hold WNS **`-0.0355 ns`** (`TNS = -6.51 ns`, `354` pre-CTS hold viols), Total Power **`95.21 mW`** (`50.81` int, `29.52` switch, `14.88` leak), Design Area **`395,902 µm²`** (`41.29%` util)
 
 ### Stage 3.5 — Detailed Placement & Legalization (`3_5_place_dp.odb`)
-* **Legalization (`detailed_placement`, `3.63 s` / `5 s`):** `138,140` single-height movable cells (`100.00%` Diamond Move Success, `0` failures, `0` wide cells, `11,546` fixed cells) | Total displacement `136,159.6 µm`, **Avg `0.9 µm`**, Max `32.5 µm` | HPWL `3,214,635.4` $\rightarrow$ `3,321,343.5 µm` (`+3%`)
+* **Legalization (`detailed_placement`, `3.63 s` / `5 s`):** `138,140` single-height movable cells (`100.00%` Diamond Move Success, `0` failures, `0` wide cells, `11,546` fixed cells) | Total displacement `136,160 µm`, **Avg `0.9315 µm`**, Max `32.466 µm` | HPWL `3,214,635.4` $\rightarrow$ `3,321,343.5 µm` (`+3%`)
 * **DPO (`improve_placement -max_displacement "5 1"`, `73 s`):** Seed `1`, limit `14000 2800` DBU units | Passes: Indep Set Matching `-0.13%` + Global Swaps `-1.45%` + Vertical Swaps `-0.19%` + Reordering `-0.10%` + Random Improver `-0.5969%` (`2,762,800` trials, `289,725` swaps, `998,205` moves) + Cell Flipping (`46,274` flips) `-0.87%` $\rightarrow$ **`HPWL 3,210,947.5 µm` (`-3.3%` total improvement!)**
 * **`optimize_mirroring` & Legality (`FLW-0012`):** Mirrored `5,337` instances (`3,210,947.5 -> 3,210,299.5 µm`) | **`0` violations** (`wrong regions`, `row alignment`, `site alignment`, `adjacent overlaps`, `edge/padding`)
-* **Handoff Summary:** `estimate_parasitics -placement` `15 s` | Real Area **`395,902 µm²`** (`41.3%` DPL / `41%` util) | **`178 s` (`2:58.36`)**, **`1,147 MB` RAM**, **0 errors**, SHA1 `bffdb51a2116ac0771e1`
+* **Extracted `.json`/`.rpt` Final Stage 3 Signoff (`3_detailed_place.rpt`):**
+  * **Setup Timing:** **`WNS = 0.00 ns`, `TNS = 0.00 ns`, `0` setup violations**, **`Fmax = 259.92 MHz`** (`period_min = 3.85 ns`, critical path `data_req_q_reg_addr__29_` $\rightarrow$ `clk_en_reg` `DLL_X1` borrowing `1.21 ns` of `3.35 ns` max!)
+  * **Hold Timing (Pre-CTS):** `WNS = -0.0353 ns`, `TNS = -6.44 ns`, `351` hold violations (`clk_en_reg -> U2` `-0.04 ns` & `i_refill -> fakeram45_64x64` `-0.03 ns` due to `80 ps` pre-CTS uncertainty)
+  * **Electrical DRVs:** **`0` max_slew (`+0.060 ns` slack), `0` max_cap, `0` max_fanout (`<= 16`), `0` floating nets/pins**
+  * **Power (`95.19 mW`):** Sequential `18.6 mW` (`19.6%`) | Combinational `45.9 mW` (`48.2%`) | Macro SRAMs `30.6 mW` (`32.2%`) | Clock `0.0228 mW` (`53.4%` int, `31.0%` switch, `15.6%` leak)
+* **Handoff Summary:** `estimate_parasitics -placement` `15 s` | Real Area **`395,902 µm²`** (`41.29%` util / `27.05%` stdcell) | **`178 s` (`2:58.36`)**, **`1,147 MB` RAM**, **0 errors**, SHA1 `bffdb51a2116ac0771e1`

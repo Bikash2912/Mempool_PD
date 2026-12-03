@@ -66,6 +66,8 @@ Step **`3.4` (`resize.tcl`)** is **Timing & Electrical Surgery** before legaliza
 | **`ENABLE_PLACE_REPAIR_TIMING`** | `0` *(skipped `repair_timing_helper`)* | Default ORFS setting; setup/hold timing closure runs post-CTS in Stage 4 |
 | **Instance Count (`before -> after`)** | `146,088` $\rightarrow$ **`146,106`** (`+18`) | Matches exact `18` inserted buffers |
 | **Pin Count (`before -> after`)** | `463,546` $\rightarrow$ **`463,582`** (`+36`) | `18 buffers × 2 pins/buffer` |
-| **Floating Nets Audit** | **`0`** *(empty `report_floating_nets`)* | Clean netlist connectivity |
-| **Final Reported Design Area** | **`395,902 µm²` (`41%` util)** | `+29 µm²` (`+0.007%`) vs `3_3` (`395,873 µm²`) |
+| **Floating Nets / DRVs (`3_4_place_resized.json`)** | **`0` floating, `0` slew, `0` cap, `0` fanout** | Clean electrical DRV signoff across all `143,527` nets |
+| **Setup WNS / Fmax (`3_resizer.rpt`)** | **`0.00 ns` (`0` viols) / `258.69 MHz`** | `period_min = 3.87 ns`; `3_3` already closed setup! |
+| **Hold WNS / Power (`3_4_place_resized.json`)** | `-0.0355 ns` (`354` viols) / **`95.21 mW`** | Pre-CTS hold fixed in Stage 4; `50.81` int + `29.52` switch + `14.88` leak |
+| **Final Reported Design Area** | **`395,902 µm²` (`41.29%` util)** | `+29 µm²` (`+0.007%`) vs `3_3` (`395,873 µm²`) |
 | **Output DB SHA1** | `351fb3a5c6d6d9a2b174` | Saved `3_4_place_resized.odb` cleanly |
