@@ -1,0 +1,19 @@
+OpenROAD 26Q2-2270-g4c26918f5a 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 7 thread(s).
+read_liberty /ORFS/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_liberty ./designs/nangate45/mempool_tile/fakeram45_256x32.lib
+read_liberty ./designs/nangate45/mempool_tile/fakeram45_64x64.lib
+read_db ./results/nangate45/mempool_tile/hier/2_2_floorplan_macro.odb
+read_sdc ./results/nangate45/mempool_tile/hier/2_1_floorplan.sdc
+source /ORFS/flow/platforms/nangate45/setRC.tcl
+[INFO ODB-0303] The initial 699 rows (3604743 sites) were cut with 20 shapes for a total of 3007 rows (2825107 sites).
+[INFO TAP-0004] Inserted 1398 endcaps.
+[INFO TAP-0005] Inserted 1932 tapcells.
+Design area 395494 um^2 41% utilization.
+write_db ./results/nangate45/mempool_tile/hier/2_3_floorplan_tapcell.odb
+Elapsed time: 0:04.54[h:]min:sec. CPU time: user 1.98 sys 2.52 (99%). Peak memory: 300300KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+2_3_floorplan_tapcell     .odb            4            293 96ab2e510e7e91c1219c

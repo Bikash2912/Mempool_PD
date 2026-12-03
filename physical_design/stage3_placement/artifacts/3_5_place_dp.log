@@ -1,0 +1,107 @@
+OpenROAD 26Q2-2270-g4c26918f5a 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 7 thread(s).
+read_liberty /ORFS/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_liberty ./designs/nangate45/mempool_tile/fakeram45_256x32.lib
+read_liberty ./designs/nangate45/mempool_tile/fakeram45_64x64.lib
+read_db ./results/nangate45/mempool_tile/hier/3_4_place_resized.odb
+read_sdc ./results/nangate45/mempool_tile/hier/2_floorplan.sdc
+source /ORFS/flow/platforms/nangate45/setRC.tcl
+detailed_placement
+[INFO DPL-0006] Core area: 958861.64 um^2, Instances area: 395902.16 um^2, Utilization: 41.3%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                  138140
+Diamond Move Success:         138140 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+[INFO DPL-0500] Runtime: 3.63s
+Placement Analysis
+---------------------------------
+total displacement     136159.6 u
+average displacement        0.9 u
+max displacement           32.5 u
+original HPWL         3214635.4 u
+legalized HPWL        3321343.5 u
+delta HPWL                    3 %
+
+Took 5 seconds: detailed_placement
+improve_placement -max_displacement "5 1"
+Detailed placement improvement.
+[INFO DPL-0401] Setting random seed to 1.
+[INFO DPL-0402] Setting maximum displacement 5 1 to 14000 2800 units.
+[INFO DPL-0320] Collected 11546 fixed cells.
+[INFO DPL-0318] Collected 138140 single height cells.
+[INFO DPL-0321] Collected 0 wide cells.
+[INFO DPL-0322] Image (20140, 22400) - (1979800, 1979600)
+[INFO DPL-0310] Assigned 138140 cells into segments.  Movement in X-direction is 0.000000, movement in Y-direction is 0.000000.
+[INFO DPL-0313] Found 0 cells in wrong regions.
+[INFO DPL-0315] Found 0 row alignment problems.
+[INFO DPL-0314] Found 0 site alignment problems.
+[INFO DPL-0311] Found 0 overlaps between adjacent cells.
+[INFO DPL-0312] Found 0 edge spacing violations and 0 padding violations.
+[INFO DPL-0303] Running algorithm for independent set matching.
+[INFO DPL-0300] Set matching objective is wirelength.
+[INFO DPL-0301] Pass   1 of matching; objective is 6.796181e+09.
+[INFO DPL-0302] End of matching; objective is 6.787363e+09, improvement is 0.13 percent.
+[INFO DPL-0303] Running algorithm for global swaps.
+[INFO DPL-0306] Pass   1 of global swaps; hpwl is 6.705845e+09.
+[INFO DPL-0306] Pass   2 of global swaps; hpwl is 6.688978e+09.
+[INFO DPL-0307] End of global swaps; objective is 6.688978e+09, improvement is 1.45 percent.
+[INFO DPL-0303] Running algorithm for vertical swaps.
+[INFO DPL-0308] Pass   1 of vertical swaps; hpwl is 6.676086e+09.
+[INFO DPL-0309] End of vertical swaps; objective is 6.676086e+09, improvement is 0.19 percent.
+[INFO DPL-0303] Running algorithm for reordering.
+[INFO DPL-0304] Pass   1 of reordering; objective is 6.669569e+09.
+[INFO DPL-0305] End of reordering; objective is 6.669569e+09, improvement is 0.10 percent.
+[INFO DPL-0303] Running algorithm for random improvement.
+[INFO DPL-0324] Random improver is using random generator.
+[INFO DPL-0325] Random improver is using hpwl objective.
+[INFO DPL-0326] Random improver cost string is (a).
+[INFO DPL-0332] End of pass, Generator random called 2762800 times.
+[INFO DPL-0335] Generator random, Cumulative attempts 2762800, swaps 289725, moves 998205 since last reset.
+[INFO DPL-0333] End of pass, Objective hpwl, Initial cost 6.656113e+09, Scratch cost 6.616382e+09, Incremental cost 6.616382e+09, Mismatch? N
+[INFO DPL-0338] End of pass, Total cost is 6.616382e+09.
+[INFO DPL-0327] Pass   1 of random improver; improvement in cost is 0.60 percent.
+[INFO DPL-0328] End of random improver; improvement is 0.596910 percent.
+[INFO DPL-0380] Cell flipping.
+[INFO DPL-0382] Changed 0 cell orientations for row compatibility.
+[INFO DPL-0383] Performed 46274 cell flips.
+[INFO DPL-0384] End of flipping; objective is 6.572327e+09, improvement is 0.87 percent.
+[INFO DPL-0313] Found 0 cells in wrong regions.
+[INFO DPL-0315] Found 0 row alignment problems.
+[INFO DPL-0314] Found 0 site alignment problems.
+[INFO DPL-0311] Found 0 overlaps between adjacent cells.
+[INFO DPL-0312] Found 0 edge spacing violations and 0 padding violations.
+Detailed Improvement Results
+------------------------------------------
+Original HPWL          3321343.5 u ( 1712323.4,  1609020.1)
+Final HPWL             3210947.5 u ( 1650175.3,  1560772.2)
+Delta HPWL                  -3.3 % (      -3.6,       -3.0)
+
+Took 73 seconds: improve_placement -max_displacement "5 1"
+optimize_mirroring
+[INFO DPL-0020] Mirrored 5337 instances
+[INFO DPL-0021] HPWL before          3210947.5 u
+[INFO DPL-0022] HPWL after           3210299.5 u
+[INFO DPL-0023] HPWL delta               -0.0 %
+[INFO FLW-0012] Placement violations .
+estimate_parasitics -placement
+Took 15 seconds: estimate_parasitics -placement
+Report metrics stage 3, detailed place...
+
+==========================================================================
+detailed place report_design_area
+--------------------------------------------------------------------------
+Design area 395902 um^2 41% utilization.
+write_db ./results/nangate45/mempool_tile/hier/3_5_place_dp.odb
+Elapsed time: 2:58.36[h:]min:sec. CPU time: user 144.25 sys 116.22 (146%). Peak memory: 1175136KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+3_5_place_dp              .odb          178           1147 bffdb51a2116ac0771e1

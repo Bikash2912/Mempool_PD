@@ -1,0 +1,1098 @@
+
+23. Printing statistics.
+
+=== mempool_tile_00000000_00001000 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+   147943        -    69079        - wires
+   147943        -    69079        - wire bits
+   147919        -    69077        - public wires
+   147919        -    69077        - public wire bits
+     6401        -     1272        - ports
+     6401        -     1272        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+   137618 3.93E+05    63926 9.96E+04 cells
+     9590 1.02E+04     4556 4.85E+03   AND2_X1
+      243   323.19      110    146.3   AND2_X2
+        8   19.152        4    9.576   AND2_X4
+      867  1153.11      661   879.13   AND3_X1
+       33   52.668       25     39.9   AND3_X2
+        1    2.926        1    2.926   AND3_X4
+     2448 3.91E+03      820  1308.72   AND4_X1
+       72  134.064       16   29.792   AND4_X2
+        3   10.374        -        -   AND4_X4
+       61    81.13       53    70.49   AOI211_X1
+      569  605.416      384  408.576   AOI21_X1
+       20    37.24       20    37.24   AOI21_X2
+       16   25.536       16   25.536   AOI221_X1
+        1    2.128        1    2.128   AOI222_X1
+     5274  7014.42     1311  1743.63   AOI22_X1
+     1506  1.2E+03      815   650.37   BUF_X1
+      326  346.864       72   76.608   BUF_X2
+      125   232.75       27   50.274   BUF_X4
+     7326 5.85E+03     3747 2.99E+03   CLKBUF_X1
+      262  278.768      146  155.344   CLKBUF_X2
+        4   25.536        3   19.152   DFFRS_X1
+     8230  43783.6     6359 3.38E+04   DFFR_X1
+       30   175.56       30   175.56   DFFR_X2
+       35    186.2       35    186.2   DFFS_X1
+        1    5.586        1    5.586   DFFS_X2
+     4038 1.83E+04        -        -   DFF_X1
+     5568 1.48E+04        -        -   DLH_X1
+       82   218.12        -        -   DLL_X1
+     1509 6.42E+03     1093 4.65E+03   FA_X1
+      139   369.74      139   369.74   HA_X1
+    17165  9131.78     9245  4918.34   INV_X1
+      115    91.77       38   30.324   INV_X2
+        4     5.32        2     2.66   INV_X4
+       21   11.172        1    0.532   LOGIC0_X1
+        3    1.596        1    0.532   LOGIC1_X1
+    11912 2.22E+04     9240 1.72E+04   MUX2_X1
+        6   14.364        6   14.364   MUX2_X2
+    27330 2.18E+04    10947 8.74E+03   NAND2_X1
+       33    43.89       23    30.59   NAND2_X2
+        1    2.394        1    2.394   NAND2_X4
+     3890  4138.96      752  800.128   NAND3_X1
+       14   26.068       11   20.482   NAND3_X2
+     2493  3315.69     1196  1590.68   NAND4_X1
+       35    83.79       11   26.334   NAND4_X2
+        1    4.788        -        -   NAND4_X4
+     6248 4.99E+03     2297 1.83E+03   NOR2_X1
+       47    62.51       39    51.87   NOR2_X2
+      170   180.88      115   122.36   NOR3_X1
+        3    5.586        3    5.586   NOR3_X2
+      904  1202.32      103   136.99   NOR4_X1
+        5    11.97        4    9.576   NOR4_X2
+        1    4.788        -        -   NOR4_X4
+     1455  1935.15      267   355.11   OAI211_X1
+       12   28.728       12   28.728   OAI211_X2
+     2002 2.13E+03     1681 1.79E+03   OAI21_X1
+       24   44.688       20    37.24   OAI21_X2
+        3   10.374        3   10.374   OAI21_X4
+       12   19.152       12   19.152   OAI221_X1
+       27   57.456       27   57.456   OAI222_X1
+     1879  2499.07     1006  1337.98   OAI22_X1
+     9386 9.99E+03     4534 4.82E+03   OR2_X1
+      107   142.31       83   110.39   OR2_X2
+        2    4.788        2    4.788   OR2_X4
+     1039  1381.87      436   579.88   OR3_X1
+       32   51.072       25     39.9   OR3_X2
+        7   20.482        -        -   OR3_X4
+      476  759.696      294  469.224   OR4_X1
+       32   59.584        3    5.586   OR4_X2
+        1    3.458        -        -   OR4_X4
+        1    6.118        -        -   SDFF_X1
+     1923 3.07E+03      724 1.16E+03   XNOR2_X1
+      390   622.44      317  505.932   XOR2_X1
+       16 1.64E+05        -        -   fakeram45_256x32
+        4 2.29E+04        -        -   fakeram45_64x64
+       22 2.93E+05       22        - submodules
+        1 7.04E+04        1        -   snitch_icache_s00000004_4_s00000100_s00000020_s00000002_s00000020_s00000020_s00000020_s00000080_1_1_11_0
+        1  1.1E+04        1        -   snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_0
+        1 1.09E+04        1        -   snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_1
+        1 1.09E+04        1        -   snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_2
+        1 1.09E+04        1        -   snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_3
+        1  1.5E+04        1        -   stream_xbar_00000008_00000010
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_0
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_1
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_10
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_11
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_12
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_13
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_14
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_15
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_2
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_3
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_4
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_5
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_6
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_7
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_8
+        1 1.03E+04        1        -   tc_sram_256_00000020_1_9
+
+   Chip area for module '\mempool_tile_00000000_00001000': 393073.786000
+     of which used for sequential elements: 62442.436000 (15.89%)
+
+=== mempool_tile_wrap ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+   149217        -     1274        - wires
+   149217        -     1274        - wire bits
+   149191        -     1272        - public wires
+   149191        -     1272        - public wire bits
+     7673        -     1272        - ports
+     7673        -     1272        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+   137698 3.93E+05       80   63.308 cells
+     9590 1.02E+04        -        -   AND2_X1
+      243   323.19        -        -   AND2_X2
+        8   19.152        -        -   AND2_X4
+      867  1153.11        -        -   AND3_X1
+       33   52.668        -        -   AND3_X2
+        1    2.926        -        -   AND3_X4
+     2448 3.91E+03        -        -   AND4_X1
+       72  134.064        -        -   AND4_X2
+        3   10.374        -        -   AND4_X4
+       61    81.13        -        -   AOI211_X1
+      569  605.416        -        -   AOI21_X1
+       20    37.24        -        -   AOI21_X2
+       16   25.536        -        -   AOI221_X1
+        1    2.128        -        -   AOI222_X1
+     5274  7014.42        -        -   AOI22_X1
+     1584 1.26E+03       78   62.244   BUF_X1
+      326  346.864        -        -   BUF_X2
+      125   232.75        -        -   BUF_X4
+     7326 5.85E+03        -        -   CLKBUF_X1
+      262  278.768        -        -   CLKBUF_X2
+        4   25.536        -        -   DFFRS_X1
+     8230  43783.6        -        -   DFFR_X1
+       30   175.56        -        -   DFFR_X2
+       35    186.2        -        -   DFFS_X1
+        1    5.586        -        -   DFFS_X2
+     4038 1.83E+04        -        -   DFF_X1
+     5568 1.48E+04        -        -   DLH_X1
+       82   218.12        -        -   DLL_X1
+     1509 6.42E+03        -        -   FA_X1
+      139   369.74        -        -   HA_X1
+    17165  9131.78        -        -   INV_X1
+      115    91.77        -        -   INV_X2
+        4     5.32        -        -   INV_X4
+       22   11.704        1    0.532   LOGIC0_X1
+        4    2.128        1    0.532   LOGIC1_X1
+    11912 2.22E+04        -        -   MUX2_X1
+        6   14.364        -        -   MUX2_X2
+    27330 2.18E+04        -        -   NAND2_X1
+       33    43.89        -        -   NAND2_X2
+        1    2.394        -        -   NAND2_X4
+     3890  4138.96        -        -   NAND3_X1
+       14   26.068        -        -   NAND3_X2
+     2493  3315.69        -        -   NAND4_X1
+       35    83.79        -        -   NAND4_X2
+        1    4.788        -        -   NAND4_X4
+     6248 4.99E+03        -        -   NOR2_X1
+       47    62.51        -        -   NOR2_X2
+      170   180.88        -        -   NOR3_X1
+        3    5.586        -        -   NOR3_X2
+      904  1202.32        -        -   NOR4_X1
+        5    11.97        -        -   NOR4_X2
+        1    4.788        -        -   NOR4_X4
+     1455  1935.15        -        -   OAI211_X1
+       12   28.728        -        -   OAI211_X2
+     2002 2.13E+03        -        -   OAI21_X1
+       24   44.688        -        -   OAI21_X2
+        3   10.374        -        -   OAI21_X4
+       12   19.152        -        -   OAI221_X1
+       27   57.456        -        -   OAI222_X1
+     1879  2499.07        -        -   OAI22_X1
+     9386 9.99E+03        -        -   OR2_X1
+      107   142.31        -        -   OR2_X2
+        2    4.788        -        -   OR2_X4
+     1039  1381.87        -        -   OR3_X1
+       32   51.072        -        -   OR3_X2
+        7   20.482        -        -   OR3_X4
+      476  759.696        -        -   OR4_X1
+       32   59.584        -        -   OR4_X2
+        1    3.458        -        -   OR4_X4
+        1    6.118        -        -   SDFF_X1
+     1923 3.07E+03        -        -   XNOR2_X1
+      390   622.44        -        -   XOR2_X1
+       16 1.64E+05        -        -   fakeram45_256x32
+        4 2.29E+04        -        -   fakeram45_64x64
+        1 3.93E+05        1        - submodules
+        1 3.93E+05        1        -   mempool_tile_00000000_00001000
+
+   Chip area for module '\mempool_tile_wrap': 393137.094000
+     of which used for sequential elements: 62442.436000 (15.88%)
+
+=== snitch_icache_lookup_ ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+     5758        -     5202        - wires
+     5758        -     5202        - wire bits
+     5755        -     5200        - public wires
+     5755        -     5200        - public wire bits
+     1179        -      625        - ports
+     1179        -      625        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+     4580 3.24E+04     4574 9.52E+03 cells
+      316  336.224      316  336.224   AND2_X1
+        1     1.33        1     1.33   AND2_X2
+        2     2.66        2     2.66   AND3_X1
+      214  341.544      214  341.544   AND4_X1
+        2    2.128        2    2.128   AOI21_X1
+      552   734.16      552   734.16   AOI22_X1
+       31   24.738       31   24.738   BUF_X1
+      124   98.952      124   98.952   CLKBUF_X1
+       84   89.376       84   89.376   CLKBUF_X2
+      329  1750.28      329  1750.28   DFFR_X1
+       55   248.71       55   248.71   DFF_X1
+     1472  3915.52     1472  3915.52   DLH_X1
+       66   175.56       66   175.56   DLL_X1
+       63   33.516       62   32.984   INV_X1
+        2    1.064        1    0.532   LOGIC0_X1
+        1    0.532        1    0.532   LOGIC1_X1
+      638 1.19E+03      638 1.19E+03   MUX2_X1
+      407  324.786      407  324.786   NAND2_X1
+        5     5.32        5     5.32   NAND3_X1
+       46    61.18       46    61.18   NAND4_X1
+       81   64.638       81   64.638   NOR2_X1
+        1     1.33        1     1.33   NOR4_X1
+        1    1.064        1    1.064   OAI21_X1
+       30    31.92       30    31.92   OR2_X1
+        1    6.118        1    6.118   SDFF_X1
+       52   82.992       52   82.992   XNOR2_X1
+        4 2.29E+04        -        -   fakeram45_64x64
+        1 2.29E+04        1        - submodules
+        1 2.29E+04        1        -   tc_sram_NumWords64_DataWidth256_NumPorts1
+
+   Chip area for module '\snitch_icache_lookup_': 32436.838000
+     of which used for sequential elements: 2005.108000 (6.18%)
+
+=== snitch_icache_s00000004_4_s00000100_s00000020_s00000002_s00000020_s00000020_s00000020_s00000080_1_1_11_0 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+    29883        -    24125        - wires
+    29883        -    24125        - wire bits
+    29879        -    24124        - public wires
+    29879        -    24124        - public wire bits
+     1650        -      471        - ports
+     1650        -      471        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+    27606 7.04E+04    23026  3.8E+04 cells
+     1195  1271.48      879  935.256   AND2_X1
+       11    14.63       10     13.3   AND2_X2
+      164   218.12      162   215.46   AND3_X1
+        3    4.788        3    4.788   AND3_X2
+      535   853.86      321  512.316   AND4_X1
+       56  104.272       56  104.272   AND4_X2
+        3   10.374        3   10.374   AND4_X4
+        8    10.64        8    10.64   AOI211_X1
+      121  128.744      119  126.616   AOI21_X1
+      754  1002.82      202   268.66   AOI22_X1
+      165   131.67      134  106.932   BUF_X1
+        6    6.384        6    6.384   BUF_X2
+     1610  1284.78     1486 1.19E+03   CLKBUF_X1
+      112  119.168       28   29.792   CLKBUF_X2
+     1679  8932.28     1350     7182   DFFR_X1
+       71  321.062       16   72.352   DFF_X1
+     5568 1.48E+04     4096 1.09E+04   DLH_X1
+       82   218.12       16    42.56   DLL_X1
+      416 1.77E+03      416 1.77E+03   FA_X1
+     1688  898.016     1625    864.5   INV_X1
+        7    5.586        7    5.586   INV_X2
+        2     2.66        2     2.66   INV_X4
+        3    1.596        1    0.532   LOGIC0_X1
+        1    0.532        -        -   LOGIC1_X1
+     2543 4.74E+03     1905  3547.11   MUX2_X1
+     6750   5386.5     6343 5.06E+03   NAND2_X1
+        4     5.32        4     5.32   NAND2_X2
+       50     53.2       45    47.88   NAND3_X1
+     1004  1335.32      958  1274.14   NAND4_X1
+       24   57.456       24   57.456   NAND4_X2
+        1    4.788        1    4.788   NAND4_X4
+      687  548.226      606  483.588   NOR2_X1
+       13   13.832       13   13.832   NOR3_X1
+       17    22.61       16    21.28   NOR4_X1
+        5     6.65        5     6.65   OAI211_X1
+      162  172.368      161  171.304   OAI21_X1
+      100      133      100      133   OAI22_X1
+      481  511.784      451  479.864   OR2_X1
+        6     7.98        6     7.98   OR2_X2
+       66    87.78       66    87.78   OR3_X1
+      128  204.288      128  204.288   OR4_X1
+       27   50.274       27   50.274   OR4_X2
+        1    3.458        1    3.458   OR4_X4
+        1    6.118        -        -   SDFF_X1
+     1199 1.91E+03     1147 1.83E+03   XNOR2_X1
+       73  116.508       73  116.508   XOR2_X1
+        4 2.29E+04        -        -   fakeram45_64x64
+        1 3.24E+04        1        - submodules
+        1 3.24E+04        1        -   snitch_icache_lookup_
+
+   Chip area for module '\snitch_icache_s00000004_4_s00000100_s00000020_s00000002_s00000020_s00000020_s00000020_s00000080_1_1_11_0': 70412.328000
+     of which used for sequential elements: 9259.460000 (13.15%)
+
+=== snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_0 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+     7533        -     7533        - wires
+     7533        -     7533        - wire bits
+     7533        -     7533        - public wires
+     7533        -     7533        - public wire bits
+      151        -      151        - ports
+      151        -      151        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+     7316  1.1E+04     7316  1.1E+04 cells
+      608  646.912      608  646.912   AND2_X1
+       18    23.94       18    23.94   AND2_X2
+        2     2.66        2     2.66   AND3_X1
+      256  408.576      256  408.576   AND4_X1
+      801  1065.33      801  1065.33   AOI22_X1
+       27   21.546       27   21.546   BUF_X1
+       44   46.816       44   46.816   BUF_X2
+       22   40.964       22   40.964   BUF_X4
+      236  188.328      236  188.328   CLKBUF_X1
+      992 4.49E+03      992 4.49E+03   DFF_X1
+      177   94.164      177   94.164   INV_X1
+       26   20.748       26   20.748   INV_X2
+     1891 1.51E+03     1891 1.51E+03   NAND2_X1
+      737  784.168      737  784.168   NAND3_X1
+       64    85.12       64    85.12   NAND4_X1
+      139  110.922      139  110.922   NOR2_X1
+        3     3.99        3     3.99   NOR2_X2
+       98   130.34       98   130.34   OAI211_X1
+       31   32.984       31   32.984   OAI21_X1
+        1     1.33        1     1.33   OAI22_X1
+     1015  1079.96     1015  1079.96   OR2_X1
+        2     2.66        2     2.66   OR2_X2
+      126   167.58      126   167.58   OR3_X1
+
+   Chip area for module '\snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_0': 10953.880000
+     of which used for sequential elements: 4485.824000 (40.95%)
+
+=== snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_1 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+     7511        -     7511        - wires
+     7511        -     7511        - wire bits
+     7511        -     7511        - public wires
+     7511        -     7511        - public wire bits
+      151        -      151        - ports
+      151        -      151        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+     7262 1.09E+04     7262 1.09E+04 cells
+      574  610.736      574  610.736   AND2_X1
+       23    30.59       23    30.59   AND2_X2
+      256  408.576      256  408.576   AND4_X1
+      834  1109.22      834  1109.22   AOI22_X1
+       18   14.364       18   14.364   BUF_X1
+       39   41.496       39   41.496   BUF_X2
+       31   57.722       31   57.722   BUF_X4
+      244  194.712      244  194.712   CLKBUF_X1
+      992 4.49E+03      992 4.49E+03   DFF_X1
+      210   111.72      210   111.72   INV_X1
+        1    0.798        1    0.798   INV_X2
+     1796 1.43E+03     1796 1.43E+03   NAND2_X1
+        1     1.33        1     1.33   NAND2_X2
+      737  784.168      737  784.168   NAND3_X1
+       64    85.12       64    85.12   NAND4_X1
+      135   107.73      135   107.73   NOR2_X1
+        4     5.32        4     5.32   NOR2_X2
+       98   130.34       98   130.34   OAI211_X1
+       31   32.984       31   32.984   OAI21_X1
+        1     1.33        1     1.33   OAI22_X1
+     1046 1.11E+03     1046 1.11E+03   OR2_X1
+        1     1.33        1     1.33   OR2_X2
+      126   167.58      126   167.58   OR3_X1
+
+   Chip area for module '\snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_1': 10929.142000
+     of which used for sequential elements: 4485.824000 (41.04%)
+
+=== snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_2 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+     7499        -     7499        - wires
+     7499        -     7499        - wire bits
+     7498        -     7498        - public wires
+     7498        -     7498        - public wire bits
+      151        -      151        - ports
+      151        -      151        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+     7282 1.09E+04     7282 1.09E+04 cells
+      571  607.544      571  607.544   AND2_X1
+       18    23.94       18    23.94   AND2_X2
+        4     5.32        4     5.32   AND3_X1
+      256  408.576      256  408.576   AND4_X1
+       32   34.048       32   34.048   AOI21_X1
+      801  1065.33      801  1065.33   AOI22_X1
+       57   45.486       57   45.486   BUF_X1
+       47   50.008       47   50.008   BUF_X2
+       17   31.654       17   31.654   BUF_X4
+      206  164.388      206  164.388   CLKBUF_X1
+        1    1.064        1    1.064   CLKBUF_X2
+        1    6.384        1    6.384   DFFRS_X1
+      991 4.48E+03      991 4.48E+03   DFF_X1
+      204  108.528      204  108.528   INV_X1
+        3    2.394        3    2.394   INV_X2
+        1    0.532        1    0.532   LOGIC1_X1
+     1831 1.46E+03     1831 1.46E+03   NAND2_X1
+      738  785.232      738  785.232   NAND3_X1
+       64    85.12       64    85.12   NAND4_X1
+      167  133.266      167  133.266   NOR2_X1
+       98   130.34       98   130.34   OAI211_X1
+       31   32.984       31   32.984   OAI21_X1
+        1     1.33        1     1.33   OAI22_X1
+     1015  1079.96     1015  1079.96   OR2_X1
+        1     1.33        1     1.33   OR2_X2
+      126   167.58      126   167.58   OR3_X1
+
+   Chip area for module '\snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_2': 10914.778000
+     of which used for sequential elements: 4487.686000 (41.12%)
+
+=== snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_3 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+     7564        -     7564        - wires
+     7564        -     7564        - wire bits
+     7564        -     7564        - public wires
+     7564        -     7564        - public wire bits
+      151        -      151        - ports
+      151        -      151        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+     7315 1.09E+04     7315 1.09E+04 cells
+      538  572.432      538  572.432   AND2_X1
+       26    34.58       26    34.58   AND2_X2
+        1    2.394        1    2.394   AND2_X4
+        8    10.64        8    10.64   AND3_X1
+      283  451.668      283  451.668   AND4_X1
+      771  1025.43      771  1025.43   AOI22_X1
+       30    23.94       30    23.94   BUF_X1
+       49   52.136       49   52.136   BUF_X2
+       21   39.102       21   39.102   BUF_X4
+      228  181.944      228  181.944   CLKBUF_X1
+      992 4.49E+03      992 4.49E+03   DFF_X1
+      207  110.124      207  110.124   INV_X1
+        1    0.798        1    0.798   INV_X2
+     1918 1.53E+03     1918 1.53E+03   NAND2_X1
+      740   787.36      740   787.36   NAND3_X1
+       66    87.78       66    87.78   NAND4_X1
+      132  105.336      132  105.336   NOR2_X1
+        1     1.33        1     1.33   NOR2_X2
+       98   130.34       98   130.34   OAI211_X1
+       31   32.984       31   32.984   OAI21_X1
+        1     1.33        1     1.33   OAI22_X1
+     1047 1.11E+03     1047 1.11E+03   OR2_X1
+      126   167.58      126   167.58   OR3_X1
+
+   Chip area for module '\snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_3': 10949.624000
+     of which used for sequential elements: 4485.824000 (40.97%)
+
+=== stream_xbar_00000008_00000010 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+    17578        -    17578        - wires
+    17578        -    17578        - wire bits
+    17577        -    17577        - public wires
+    17577        -    17577        - public wire bits
+     1595        -     1595        - ports
+     1595        -     1595        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+    16879  1.5E+04    16879  1.5E+04 cells
+     1548 1.65E+03     1548 1.65E+03   AND2_X1
+       37    49.21       37    49.21   AND2_X2
+        3    7.182        3    7.182   AND2_X4
+       28    37.24       28    37.24   AND3_X1
+        5     7.98        5     7.98   AND3_X2
+       42   67.032       42   67.032   AND4_X1
+       32   34.048       32   34.048   AOI21_X1
+        2     2.66        2     2.66   AOI22_X1
+      394  314.412      394  314.412   BUF_X1
+       69   73.416       69   73.416   BUF_X2
+        7   13.034        7   13.034   BUF_X4
+     1055   841.89     1055   841.89   CLKBUF_X1
+        3    3.192        3    3.192   CLKBUF_X2
+      192  1021.44      192  1021.44   DFFR_X1
+     5434 2.89E+03     5434 2.89E+03   INV_X1
+       39   31.122       39   31.122   INV_X2
+        1    0.532        1    0.532   LOGIC0_X1
+      129  240.198      129  240.198   MUX2_X1
+     2197 1.75E+03     2197 1.75E+03   NAND2_X1
+        5     6.65        5     6.65   NAND2_X2
+      136  144.704      136  144.704   NAND3_X1
+        3    5.586        3    5.586   NAND3_X2
+       35    46.55       35    46.55   NAND4_X1
+     2691 2.15E+03     2691 2.15E+03   NOR2_X1
+       42   44.688       42   44.688   NOR3_X1
+      784  1042.72      784  1042.72   NOR4_X1
+        1    2.394        1    2.394   NOR4_X2
+        1    4.788        1    4.788   NOR4_X4
+      791  1052.03      791  1052.03   OAI211_X1
+       35    37.24       35    37.24   OAI21_X1
+        4    7.448        4    7.448   OAI21_X2
+      769  1022.77      769  1022.77   OAI22_X1
+      248  263.872      248  263.872   OR2_X1
+       14    18.62       14    18.62   OR2_X2
+       33    43.89       33    43.89   OR3_X1
+        7   11.172        7   11.172   OR3_X2
+        7   20.482        7   20.482   OR3_X4
+       54   86.184       54   86.184   OR4_X1
+        2    3.724        2    3.724   OR4_X2
+
+   Chip area for module '\stream_xbar_00000008_00000010': 15048.684000
+     of which used for sequential elements: 1021.440000 (6.79%)
+
+=== tc_sram_256_00000020_1_0 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_0': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_1 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_1': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_10 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_10': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_11 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_11': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_12 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_12': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_13 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_13': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_14 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_14': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_15 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_15': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_2 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_2': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_3 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_3': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_4 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_4': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_5 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_5': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_6 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_6': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_7 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_7': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_8 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_8': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_256_00000020_1_9 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       81        -       81        - wires
+       81        -       81        - wire bits
+       80        -       80        - public wires
+       80        -       80        - public wire bits
+       80        -       80        - ports
+       80        -       80        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        2 1.03E+04        2 1.03E+04 cells
+        1    0.532        1    0.532   LOGIC0_X1
+        1 1.03E+04        1 1.03E+04   fakeram45_256x32
+
+   Chip area for module '\tc_sram_256_00000020_1_9': 10267.866000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tc_sram_NumWords64_DataWidth256_NumPorts1 ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+      556        -      556        - wires
+      556        -      556        - wire bits
+      555        -      555        - public wires
+      555        -      555        - public wire bits
+      554        -      554        - ports
+      554        -      554        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+        6 2.29E+04        6 2.29E+04 cells
+        1    0.532        1    0.532   INV_X1
+        1    0.532        1    0.532   LOGIC0_X1
+        4 2.29E+04        4 2.29E+04   fakeram45_64x64
+
+   Chip area for module '\tc_sram_NumWords64_DataWidth256_NumPorts1': 22914.304000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== design hierarchy ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+   137698 3.93E+05       80   63.308 mempool_tile_wrap
+   137618 3.93E+05    63926 9.96E+04 mempool_tile_00000000_00001000
+    27606 7.04E+04    23026  3.8E+04   snitch_icache_s00000004_4_s00000100_s00000020_s00000002_s00000020_s00000020_s00000020_s00000080_1_1_11_0
+     4580 3.24E+04     4574 9.52E+03     snitch_icache_lookup_
+        6 2.29E+04        6 2.29E+04       tc_sram_NumWords64_DataWidth256_NumPorts1
+     7316  1.1E+04     7316  1.1E+04   snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_0
+     7262 1.09E+04     7262 1.09E+04   snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_1
+     7282 1.09E+04     7282 1.09E+04   snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_2
+     7315 1.09E+04     7315 1.09E+04   snitch_regfile_DATA_WIDTH32_NR_READ_PORTS2_NR_WRITE_PORTS2_ZERO_REG_ZERO1_ADDR_WIDTH5_3
+    16879  1.5E+04    16879  1.5E+04   stream_xbar_00000008_00000010
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_0
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_1
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_10
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_11
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_12
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_13
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_14
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_15
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_2
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_3
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_4
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_5
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_6
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_7
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_8
+        2 1.03E+04        2 1.03E+04   tc_sram_256_00000020_1_9
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+   149217        -     1274        - wires
+   149217        -     1274        - wire bits
+   149191        -     1272        - public wires
+   149191        -     1272        - public wire bits
+     7673        -     1272        - ports
+     7673        -     1272        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+   137698 3.93E+05       80   63.308 cells
+     9590 1.02E+04        -        -   AND2_X1
+      243   323.19        -        -   AND2_X2
+        8   19.152        -        -   AND2_X4
+      867  1153.11        -        -   AND3_X1
+       33   52.668        -        -   AND3_X2
+        1    2.926        -        -   AND3_X4
+     2448 3.91E+03        -        -   AND4_X1
+       72  134.064        -        -   AND4_X2
+        3   10.374        -        -   AND4_X4
+       61    81.13        -        -   AOI211_X1
+      569  605.416        -        -   AOI21_X1
+       20    37.24        -        -   AOI21_X2
+       16   25.536        -        -   AOI221_X1
+        1    2.128        -        -   AOI222_X1
+     5274  7014.42        -        -   AOI22_X1
+     1584 1.26E+03       78   62.244   BUF_X1
+      326  346.864        -        -   BUF_X2
+      125   232.75        -        -   BUF_X4
+     7326 5.85E+03        -        -   CLKBUF_X1
+      262  278.768        -        -   CLKBUF_X2
+        4   25.536        -        -   DFFRS_X1
+     8230  43783.6        -        -   DFFR_X1
+       30   175.56        -        -   DFFR_X2
+       35    186.2        -        -   DFFS_X1
+        1    5.586        -        -   DFFS_X2
+     4038 1.83E+04        -        -   DFF_X1
+     5568 1.48E+04        -        -   DLH_X1
+       82   218.12        -        -   DLL_X1
+     1509 6.42E+03        -        -   FA_X1
+      139   369.74        -        -   HA_X1
+    17165  9131.78        -        -   INV_X1
+      115    91.77        -        -   INV_X2
+        4     5.32        -        -   INV_X4
+       22   11.704        1    0.532   LOGIC0_X1
+        4    2.128        1    0.532   LOGIC1_X1
+    11912 2.22E+04        -        -   MUX2_X1
+        6   14.364        -        -   MUX2_X2
+    27330 2.18E+04        -        -   NAND2_X1
+       33    43.89        -        -   NAND2_X2
+        1    2.394        -        -   NAND2_X4
+     3890  4138.96        -        -   NAND3_X1
+       14   26.068        -        -   NAND3_X2
+     2493  3315.69        -        -   NAND4_X1
+       35    83.79        -        -   NAND4_X2
+        1    4.788        -        -   NAND4_X4
+     6248 4.99E+03        -        -   NOR2_X1
+       47    62.51        -        -   NOR2_X2
+      170   180.88        -        -   NOR3_X1
+        3    5.586        -        -   NOR3_X2
+      904  1202.32        -        -   NOR4_X1
+        5    11.97        -        -   NOR4_X2
+        1    4.788        -        -   NOR4_X4
+     1455  1935.15        -        -   OAI211_X1
+       12   28.728        -        -   OAI211_X2
+     2002 2.13E+03        -        -   OAI21_X1
+       24   44.688        -        -   OAI21_X2
+        3   10.374        -        -   OAI21_X4
+       12   19.152        -        -   OAI221_X1
+       27   57.456        -        -   OAI222_X1
+     1879  2499.07        -        -   OAI22_X1
+     9386 9.99E+03        -        -   OR2_X1
+      107   142.31        -        -   OR2_X2
+        2    4.788        -        -   OR2_X4
+     1039  1381.87        -        -   OR3_X1
+       32   51.072        -        -   OR3_X2
+        7   20.482        -        -   OR3_X4
+      476  759.696        -        -   OR4_X1
+       32   59.584        -        -   OR4_X2
+        1    3.458        -        -   OR4_X4
+        1    6.118        -        -   SDFF_X1
+     1923 3.07E+03        -        -   XNOR2_X1
+      390   622.44        -        -   XOR2_X1
+       16 1.64E+05        -        -   fakeram45_256x32
+        4 2.29E+04        -        -   fakeram45_64x64
+        1 3.93E+05        1        - submodules
+        1 3.93E+05        1        -   mempool_tile_00000000_00001000
+
+   Chip area for top module '\mempool_tile_wrap': 393137.094000
+     of which used for sequential elements: 62442.436000 (15.88%)
+

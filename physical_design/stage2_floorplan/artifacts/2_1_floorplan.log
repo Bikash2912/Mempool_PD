@@ -14,13 +14,12 @@ source /ORFS/flow/platforms/nangate45/setRC.tcl
 Floorplan check_setup
 --------------------------------------------------------------------------
 number instances in verilog is 137447
-[WARNING IFP-0028] Core area lower left (10.000, 10.000) snapped to (10.070, 11.200).
-[INFO IFP-0001] Added 1413 rows of 10420 site FreePDK45_38x28_10R_NP_162NW_34O.
-[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 2000.000 2000.000 ) um
-[INFO IFP-0101] Core BBox: ( 10.070 11.200 ) ( 1989.870 1989.400 ) um
-[INFO IFP-0102] Core area:                      3916440.360 um^2
+[INFO IFP-0001] Added 699 rows of 5157 site FreePDK45_38x28_10R_NP_162NW_34O.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 1000.000 1000.000 ) um
+[INFO IFP-0101] Core BBox: ( 10.070 11.200 ) ( 989.900 989.800 ) um
+[INFO IFP-0102] Core area:                       958861.638 um^2
 [INFO IFP-0103] Total instances area:            392937.860 um^2
-[INFO IFP-0104] Effective utilization:                0.100
+[INFO IFP-0104] Effective utilization:                0.410
 [INFO IFP-0105] Number of instances:                 137447
 source /ORFS/flow/platforms/nangate45/make_tracks.tcl
 source /ORFS/flow/platforms/nangate45/fastroute.tcl
@@ -32,7 +31,7 @@ repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -setup -skip_last_g
 [WARNING EST-0027] no estimated parasitics. Using wire load models.
 [INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove 
 [INFO RSZ-0098] No setup violations found
-[INFO RSZ-0505] Runtime: 2.40s
+[INFO RSZ-0505] Runtime: 3.57s
 Default units for flow
  time 1ns
  capacitance 1fF
@@ -74,10 +73,10 @@ Report metrics stage 2, floorplan final...
 ==========================================================================
 floorplan final report_design_area
 --------------------------------------------------------------------------
-Design area 393380 um^2 10% utilization.
+Design area 393380 um^2 41% utilization.
 write_db ./results/nangate45/mempool_tile/hier/2_1_floorplan.odb
 write_sdc -no_timestamp ./results/nangate45/mempool_tile/hier/2_1_floorplan.sdc
-Elapsed time: 0:40.85[h:]min:sec. CPU time: user 40.77 sys 10.81 (126%). Peak memory: 733068KB.
+Elapsed time: 0:51.23[h:]min:sec. CPU time: user 36.07 sys 29.81 (128%). Peak memory: 738636KB.
 Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
-2_1_floorplan             .odb           40            715 5fa6a7a0def2bfb65679
+2_1_floorplan             .odb           51            721 08cecdbeda299e18545a
 2_1_floorplan             .sdc                             b08255cb9d57d00a7eb9
