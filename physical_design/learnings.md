@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-12-03 21:08 IST`
+> **Last Updated:** `2026-12-03 21:29 IST`
 
 ---
 
@@ -94,6 +94,7 @@
 | **Q42** | `2026-11-29 05:29 IST` | Why did Step `3.4` (`resize.tcl`) only find `1` slew + `18` cap violations and skip `Repair setup and hold violations`? | Stage 3.4 — Resizer Behavior | [Go to Q42](#q42-why-step-34-found-only-1-slew--18-cap-violations-and-skipped-repair_timing_helper) |
 | **Q43** | `2026-11-29 05:35 IST` | How did Step `3.5` (`detail_place.tcl`) legalize `138,140` cells with `0` violations AND end with shorter HPWL than `3_4`? | Stage 3.5 — DPL & DPO Breakdown | [Go to Q43](#q43-decoding-step-35-detailed-placement--100-legalization--net-hpwl-win) |
 | **Q44** | `2026-12-03 21:08 IST` | What hidden WNS, Fmax (`259.92 MHz`), Hold (`-0.0353 ns`), and Power (`95.19 mW`) metrics came out of the extracted `3_*.json`/`.rpt` reports? | Stage 3.3–3.5 — Report Extraction | [Go to Q44](#q44-hidden-timing--power-metrics-from-stage-3-rpt--json-reports) |
+| **Q45** | `2026-12-03 21:29 IST` | Now that Placement (`3_5`) is complete, is PDN completely done or does anything power-related happen in Stages 4–6? | Stage 2.4 / Stage 6 — PDN & IR Signoff | [Go to Q45](#q45-is-pdn-complete-after-placement-or-does-anything-happen-in-stages-46) |
 
 ---
 
@@ -1059,5 +1060,18 @@ Yes — you nailed the exact sequence! After Stage 3 Placement (`3_4_resize` $\r
 * **Zero DRVs (`3_4` & `3_5`):** `0` `max_slew`, `0` `max_cap`, `0` `max_fanout`, `0` floating nets/pins.
 * **Why `351` Pre-CTS Hold Violations Exist (`-0.0353 ns` WNS):** Strictly caused by `0.080 ns` pre-CTS `clock_uncertainty` exceeding fast latch/flop-to-SRAM paths while clock is still ideal (`0` skew) — e.g., `clk_en_reg (DLL_X1) -> U2` (`-0.04 ns`) and `i_refill.response_data_reg_45_ -> fakeram45_64x64/wd_in[45]` (`-0.03 ns`). Fixed after Stage 4 CTS.
 * **Total Power (`95.19 mW` at `3_5`):** Switching power rose from `13.19 mW` (`2_1` pre-place wire-load) to `29.51 mW` once real placed wire capacitance entered STA (`Sequential 18.6 mW` / `19.6%`, `Combinational 45.9 mW` / `48.2%`, `20 SRAM Macros 30.6 mW` / `32.2%`).
+
+---
+
+### Q45: Is PDN complete after placement or does anything happen in Stages 4–6
+**Timestamp:** `2026-12-03 21:29 IST`  
+**Stage:** Stage 2.4 / Stage 3.5 $\rightarrow$ Stage 6 (`PDN` & `PSM`)
+
+* **Yes — physical PDN mesh building is 100% DONE!**
+  1. Stage `2.4` built the full `VDD`/`VSS` grid (`metal1` follow-pins, `metal4` vertical straps, `metal7` horizontal highways, plus `CORE_macro_grid_1` `metal5`/`metal6` $\rightarrow$ `metal4` on all 20 SRAMs), and `check_power_grid` verified zero floating islands (`PSM-0040`).
+  2. Step `3.5` (`detailed_placement`) snapped every standard cell + buffer onto those live `metal1` follow-pin rails with matching `N`/`FS` polarity. Future CTS clock buffers (Stage 4) and optimization buffers (Stage 5) also snap straight onto the same pre-built `metal1` rails — PDN is **never re-run**.
+* **Two power/rail steps that happen later in Stage 6 (`finish`):**
+  1. **Filler cells (`FILLCELL_*`):** Fill remaining empty row gaps after routing so N-well and `M1` power rails are physically continuous across every row.
+  2. **Final IR-Drop Analysis (`PSM`):** With real switching currents & routed parasitics present, Stage 6 runs static IR-drop verification (`VDD` droop / `VSS` bounce) across the finished grid.
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
