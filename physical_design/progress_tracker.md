@@ -99,35 +99,37 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
   - Slots (`PPL-0001`): **`1,607`** (`metal5`, `2-track` `0.56 µm` spacing) for **`1,272`** pins (`1,228` w/ sink + `44` w/o sink)
   - I/O Nets HPWL (`PPL-0012`): **`820,308.50 µm`** (`0.82 m`) | Output SHA1: `b7b36c153b9ecb3e672b`
   - ![Step 3.2 I/O Placement 1000x1000](stage3_placement/images/step3_2_io_placement_1000x1000.jpg)
-- [x] **Step 3.3: Global Placement w/ I/O (`3_3_place_gp.odb`) — TOOL RUN + REPORTS ✅ | *User Deep-Dive & Detailed GUI Check Pending* 🔍** ([Chapter 3.3 Guide](stage3_placement/chapter_3_3_global_place.md))
+- [x] **Step 3.3: Global Placement w/ I/O (`3_3_place_gp.odb`) — COMPLETE + GUI CHECKED ✅** ([Chapter 3.3 Guide](stage3_placement/chapter_3_3_global_place.md))
   - Command: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_3_place_gp.odb`
   - Runtime: **622 s (`10:22.90`)** (`RePlAce 567 s`, `estimate_parasitics 5 s`) | Peak RAM: **1,751 MB** | Errors: **0** | SHA1: `2bf273385ce73abf343b`
   - Pre-GP Port Buffers: Removed `9,376` Yosys buffers; inserted **`1,149` `BUF_X1`** (`525` in + `624` out)
   - Convergence & Routability: **`1,412` iterations** (`1,020` routability iters; weighted congestion `1.1571` $\rightarrow$ **`1.0676`**), `Overflow = 0.0995`, `HPWL = 3,213,394 µm` (`3.21 m`)
   - Extracted Timing & Power (`3_global_place.rpt`): **Setup WNS `0.00 ns` (`Fmax = 258.69 MHz`)** | Hold `-0.0355 ns` | Power **`95.19 mW`** | Design Area **`395,873 µm²`** (`41.29%` util)
   - ![Step 3.3 Global Placement Heatmap 1000x1000](stage3_placement/images/step3_3_global_place_heatmap_1000x1000.jpg)
-- [x] **Step 3.4: Timing Repair & Resizing (`3_4_place_resized.odb`) — TOOL RUN + REPORTS ✅ | *User GUI Check Pending* 🔍** ([Chapter 3.4 Guide](stage3_placement/chapter_3_4_resize.md))
+- [x] **Step 3.4: Timing Repair & Resizing (`3_4_place_resized.odb`) — COMPLETE + GUI CHECKED ✅** ([Chapter 3.4 Guide](stage3_placement/chapter_3_4_resize.md))
   - Command: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_4_place_resized.odb`
   - Runtime: **156 s (`2:36.45`)** (`parasitics 16 s`, `repair_design 37.55 s`) | Peak RAM: **848 MB** | Errors: **0** | SHA1: `351fb3a5c6d6d9a2b174`
   - Electrical DRVs Fixed: Found only **`1` slew + `18` cap** violations (`0` fanout, `0` long wires); resized **`1`**, inserted **`18` buffers** (`146,088 -> 146,106`, `+36` pins) $\rightarrow$ **`0` slew / `0` cap / `0` fanout / `0` floating**
   - Extracted Timing & Power (`3_resizer.rpt`): **Setup WNS `0.00 ns` (`Fmax = 258.69 MHz`)** | Hold `-0.0355 ns` (`354` viols) | Power **`95.21 mW`** | Area **`395,902 µm²`** (`41.29%` util)
-- [x] **Step 3.5: Detailed Placement / Legalization (`3_5_place_dp.odb`) — TOOL RUN + REPORTS ✅ | *User GUI Check Pending* 🔍** ([Chapter 3.5 Guide](stage3_placement/chapter_3_5_detail_place.md))
+  - ![Step 3.4 Pre-Legalization StdCells Zoom](stage3_placement/images/step3_4_before_legalization_zoom.jpg)
+- [x] **Step 3.5: Detailed Placement / Legalization (`3_5_place_dp.odb`) — COMPLETE + GUI VERIFIED ✅** ([Chapter 3.5 Guide](stage3_placement/chapter_3_5_detail_place.md))
   - Command: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_5_place_dp.odb`
   - Runtime: **178 s (`2:58.36`)** (`detailed_placement 5 s`, `improve_placement 73 s`, `parasitics 15 s`) | Peak RAM: **1,147 MB** | Errors: **0** | SHA1: `bffdb51a2116ac0771e1`
   - Legalization (`OpenDP`): **`138,140` cells (`100.00%` success)** snapped onto `0.19 × 1.40 µm` rows (`0.93 µm` avg shift, `32.47 µm` max, **`0` violations** across overlaps/rows/sites/edges/padding)
   - Wirelength Polishing (`DPO + Mirroring`): `3,321,343.5` $\rightarrow$ `3,210,947.5 µm` (`-3.3%`, via swaps + `46,274` flips) $\rightarrow$ **`3,210,299.5 µm`** (`5,337` mirrored instances)
   - Extracted Final Stage 3 Signoff (`3_detailed_place.rpt`): **Setup WNS `0.00 ns` (`0` viols, `Fmax = 259.92 MHz`)** | Hold `-0.0353 ns` (`351` pre-CTS viols) | **`0` slew/cap/fanout/floating DRVs** | Power **`95.19 mW`** (`Seq 19.6%`, `Comb 48.2%`, `SRAMs 32.2%`) | Area **`395,902 µm²`** (`41.29%` util)
+  - ![Step 3.5 Legalized StdCells Row Alignment Zoom](stage3_placement/images/step3_5_after_legalization_zoom.jpg)
+  - ![Step 3.5 SRAM Macro Channels Zoom](stage3_placement/images/step3_5_macro_channel_zoom.jpg)
+  - ![Step 3.5 I-Cache Macro Halo Zoom](stage3_placement/images/step3_5_icache_macro_halo_zoom.jpg)
 
 ---
 
-## 4. Next Session Resume Checklist (`2026-12-03 21:08 IST`)
+## 4. Current Status & Next Steps (`2026-12-03 21:18 IST`)
 
-* **Fully Reviewed & GUI-Verified by You:** Stage 1 (`1_synth`), Stage 2 (`2_1`–`2_4`), Stage `3.1`, Stage `3.2` ✅
-* **Raw Stage 1–3 Reports, Logs & JSONs Archived on Windows:** `stage1_synthesis/artifacts/`, `stage2_floorplan/artifacts/`, `stage3_placement/artifacts/` ✅
-* **Immediate Next Actions Before Stage 4 (`cts`):**
-  1. **Capture `3_4` & `3_5` GUI Screenshots:** Open `3_4_place_resized.odb` (quick before-legalization close-up) and `3_5_place_dp.odb` (`~20–30 µm` row zoom proving 0 overlaps + full-die view) and save into `stage3_placement/images/`.
-  2. **Wrap Stage 3 Handoff:** Run `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_place.odb`.
-  3. **Commit & Push Complete Stage 3 Bundle to GitHub**, then dive **100% in-depth into Stage 4 (`cts`) & Stage 5 (`route`)**!
+* **Stages 1, 2, and 3 (`3_1`–`3_5`) are 100% Executed, Report-Synced & GUI-Verified ✅**
+* **Up Next:**
+  1. Wrap `3_place.odb` (`make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_place.odb`) & push Stage 3 bundle to GitHub.
+  2. Begin **Stage 4: Clock Tree Synthesis (`cts`)** — deep-dive walkthrough of `/ORFS/flow/scripts/cts.tcl` first!
 
 ---
 

@@ -73,3 +73,11 @@ Step **`3.5` (`detail_place.tcl`)** is **Physical Legalization & Micro-Polishing
 | **Total Power (`3_detailed_place.rpt`)** | **`95.19 mW`** (`53.4%` int, `31.0%` switch, `15.6%` leak) | Seq `18.6`, Comb `45.9`, Macro SRAMs **`30.6 mW`** (`32.2%`) |
 | **Final Stage 3 Design Area** | **`395,902 µm²` (`41.29%` util)** | Unchanged real silicon area (`146,086` std + `20` SRAMs) |
 | **Output DB SHA1** | `bffdb51a2116ac0771e1` | `3_5_place_dp.odb` written cleanly (`Stage 3 COMPLETE ✅`) |
+
+![Step 3.5 Legalized StdCells Row Alignment Zoom](images/step3_5_after_legalization_zoom.jpg)
+
+![Step 3.5 SRAM Macro Channels & Legalized Core Zoom](images/step3_5_macro_channel_zoom.jpg)
+
+![Step 3.5 I-Cache Macros & 10um Halo Clearance Zoom](images/step3_5_icache_macro_halo_zoom.jpg)
+
+![Step 3.5 Full Die Overview 1000x1000](images/step3_5_full_die_1000x1000.jpg)

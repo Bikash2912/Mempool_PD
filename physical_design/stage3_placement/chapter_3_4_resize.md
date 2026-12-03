@@ -71,3 +71,5 @@ Step **`3.4` (`resize.tcl`)** is **Timing & Electrical Surgery** before legaliza
 | **Hold WNS / Power (`3_4_place_resized.json`)** | `-0.0355 ns` (`354` viols) / **`95.21 mW`** | Pre-CTS hold fixed in Stage 4; `50.81` int + `29.52` switch + `14.88` leak |
 | **Final Reported Design Area** | **`395,902 µm²` (`41.29%` util)** | `+29 µm²` (`+0.007%`) vs `3_3` (`395,873 µm²`) |
 | **Output DB SHA1** | `351fb3a5c6d6d9a2b174` | Saved `3_4_place_resized.odb` cleanly |
+
+![Step 3.4 Pre-Legalization StdCells Zoom](images/step3_4_before_legalization_zoom.jpg)
