@@ -124,16 +124,17 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
 
 ---
 
-## 4. Current Status & Next Steps (`2026-12-03 21:18 IST`)
+## 4. Current Status & Next Steps (`2026-12-03 21:33 IST`)
 
-* **Stages 1, 2, and 3 (`3_1`–`3_5`) are 100% Executed, Report-Synced & GUI-Verified ✅**
-* **Up Next:**
-  1. Wrap `3_place.odb` (`make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/3_place.odb`) & push Stage 3 bundle to GitHub.
-  2. Begin **Stage 4: Clock Tree Synthesis (`cts`)** — deep-dive walkthrough of `/ORFS/flow/scripts/cts.tcl` first!
+* **Stages 1, 2, and 3 (`3_1`–`3_5` + `3_place.odb` wrapped) are 100% COMPLETE & GUI-Verified ✅**
+* **Up Next — Stage 4: Clock Tree Synthesis (`cts`):**
+  1. Review [Chapter 4.1 (`chapter_4_1_cts.md`)](stage4_cts/chapter_4_1_cts.md) line-by-line walkthrough (`cts.tcl` archived in [flow_scripts/cts.tcl](../orfs_config/flow_scripts/cts.tcl)).
+  2. Run `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/4_1_cts.odb` inside Docker.
 
 ---
 
+### 🔄 Stage 4: Clock Tree Synthesis (`cts` — *In Progress / Ready to Run*)
+- [ ] **Step 4.1: `TritonCTS` + Post-CTS Setup/Hold Repair (`4_1_cts.odb`)** ([Chapter 4.1 Guide](stage4_cts/chapter_4_1_cts.md))
 ### ⏳ Upcoming Stages
-- [ ] **Stage 4**: Clock Tree Synthesis (`cts` — `TritonCTS`) + Skew/Latency & Post-CTS Timing Closure — *After `3.3`–`3.5` User Review*
 - [ ] **Stage 5**: Global & Detailed Routing (`route`) + Congestion & DRC inspection
 - [ ] **Stage 6**: Final Signoff Timing, Parasitics & KLayout GDSII Export (`finish`)

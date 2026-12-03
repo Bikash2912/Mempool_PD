@@ -1,3 +1,5 @@
 # Stage 4: Clock Tree Synthesis (`cts`)
 
-*Status: Pending — begins after user review & GUI walkthrough of Stage 3 (`3.3`–`3.5`) in [`../progress_tracker.md`](../progress_tracker.md).*
+* **Guide:** [`chapter_4_1_cts.md`](chapter_4_1_cts.md)
+* **Script:** [`../../orfs_config/flow_scripts/cts.tcl`](../../orfs_config/flow_scripts/cts.tcl)
+* **Status:** Ready to execute (`3_place.odb` wrapped cleanly!)

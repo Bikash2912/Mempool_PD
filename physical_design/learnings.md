@@ -43,6 +43,7 @@
 10. `2026-11-29 05:00 IST` — [Chapter 3.3: I/O-Aware Global Placement (`global_place.tcl`)](stage3_placement/chapter_3_3_global_place.md)
 11. `2026-11-29 05:24 IST` — [Chapter 3.4: Resizing & Timing Repair (`resize.tcl`)](stage3_placement/chapter_3_4_resize.md)
 12. `2026-11-29 05:28 IST` — [Chapter 3.5: Detailed Placement & Legalization (`detail_place.tcl`)](stage3_placement/chapter_3_5_detail_place.md)
+13. `2026-12-03 21:33 IST` — [Chapter 4.1: Clock Tree Synthesis & Post-CTS Timing Closure (`cts.tcl`)](stage4_cts/chapter_4_1_cts.md)
 
 ---
 
