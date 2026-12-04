@@ -35,6 +35,10 @@ set_dont_use $::env(DONT_USE_CELLS)
 
 log_cmd clock_tree_synthesis {*}$cts_args
 
+if { [env_var_exists_and_non_empty EXTRA_CTS_TCL] } {
+  source $::env(EXTRA_CTS_TCL)
+}
+
 utl::push_metrics_stage "cts__{}__pre_repair_timing"
 log_cmd estimate_parasitics -placement
 if { $::env(DETAILED_METRICS) } {

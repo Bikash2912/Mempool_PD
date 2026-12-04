@@ -23,3 +23,6 @@ export PLACE_PINS_ARGS = -exclude left:0-50 -exclude left:950-1000 -exclude righ
 
 export MACRO_PLACE_HALO = 10 10
 export MACRO_PLACE_CHANNEL = 20 20
+
+# Extra CTS hook for the 16 L0 I-cache latch clock gates behind i_clk_inv
+export EXTRA_CTS_TCL = ./designs/$(PLATFORM)/$(DESIGN_NICKNAME)/extra_cts.tcl
