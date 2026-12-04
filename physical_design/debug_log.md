@@ -177,4 +177,18 @@ A chronological engineering log of every environment issue, tool error, config d
 
 ---
 
+## 📅 2026-12-04 (Day 6): Stage 4 Clock Tree Synthesis (`1000 × 1000 µm`)
+
+### 23. `2026-12-04 12:02 IST` | Step 4.1 `TritonCTS` + Pass 1 DPL Complete; `repair_timing` Running (`Iter 110*`)
+* **Command**: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/4_1_cts.odb` (`OpenROAD 26Q2-2270-g4c26918f5a`)
+* **Auto-Handoff**: `cp ./results/nangate45/mempool_tile/hier/2_floorplan.sdc ./results/nangate45/mempool_tile/hier/3_place.sdc`
+* **`clock_tree_synthesis` (`24.49 s`)**:
+  * Built **`70` clock nets** using **`CLKBUF_X3`** across `clk_i` (22 SRAMs, depth `3`), `clk_i_regs` (`12,373 -> 13,918` sinks, `1,965` leaf bufs, **`2,372` clock buffers**, 8-level H-tree depth `6–7`, `1,545` dummy loads), and `68` gated I-cache clock domains (`g_sets_{0,1}...CG_CELL_WORD_ITER_*`), plus `3` repeater buffers (`repair_clock_nets`) and **`48` delay buffers** for `clk_i` latency balancing.
+* **Pass 1 `detailed_placement` (`3.20 s`)**:
+  * Legalized **`142,447` cells (`100.00%` success, `0` failures)**; avg shift `0.0 µm` (max `29.1 µm`), HPWL `3,299,679.7 -> 3,331,000.2 µm` (`+1%`), Instances Area **`400,705.33 µm²` (`41.8%` util)**.
+* **`repair_timing` Live Progress (`Iter 0* -> 110*`, still running)**:
+  * Real propagated clocks revealed **`7,903` setup-violating endpoints** (`WNS = -0.938 ns`, `EnTNS = -3749.4 ns` on `sb_q_reg_21_/D`). By `Iter 110*`: `107` gates upsized, `2` buffers removed (`+0.0%` area), **WNS improved to `-0.735 ns`**, **`EnTNS -3116.2 ns`** (actively repairing setup before hold).
+
+---
+
 *Log maintained continuously alongside [progress_tracker.md](progress_tracker.md).*

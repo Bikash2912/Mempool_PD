@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-12-03 21:29 IST`
+> **Last Updated:** `2026-12-04 12:05 IST`
 
 ---
 
@@ -96,6 +96,8 @@
 | **Q43** | `2026-11-29 05:35 IST` | How did Step `3.5` (`detail_place.tcl`) legalize `138,140` cells with `0` violations AND end with shorter HPWL than `3_4`? | Stage 3.5 — DPL & DPO Breakdown | [Go to Q43](#q43-decoding-step-35-detailed-placement--100-legalization--net-hpwl-win) |
 | **Q44** | `2026-12-03 21:08 IST` | What hidden WNS, Fmax (`259.92 MHz`), Hold (`-0.0353 ns`), and Power (`95.19 mW`) metrics came out of the extracted `3_*.json`/`.rpt` reports? | Stage 3.3–3.5 — Report Extraction | [Go to Q44](#q44-hidden-timing--power-metrics-from-stage-3-rpt--json-reports) |
 | **Q45** | `2026-12-03 21:29 IST` | Now that Placement (`3_5`) is complete, is PDN completely done or does anything power-related happen in Stages 4–6? | Stage 2.4 / Stage 6 — PDN & IR Signoff | [Go to Q45](#q45-is-pdn-complete-after-placement-or-does-anything-happen-in-stages-46) |
+| **Q46** | `2026-12-04 11:57 IST` | How does Stage 4 (and every ORFS stage) receive data from the previous stage (`load_design`, `$RESULTS_DIR`, `.odb` cascading & `3_place.sdc`)? | ORFS Architecture — Stage Cascading | [Go to Q46](#q46-how-does-stage-4-and-every-orfs-stage-receive-data-from-the-previous-stage) |
+| **Q47** | `2026-12-04 12:05 IST` | How do I judge whether Stage 4 `repair_timing` live progress (`Iter 0* -> 110*`, `WNS -0.938 -> -0.735 ns`) is good or stuck? | Stage 4.1 — Reading `repair_timing` Convergence | [Go to Q47](#q47-how-to-judge-live-repair_timing-progress-in-stage-4) |
 
 ---
 
@@ -1074,5 +1076,28 @@ Yes — you nailed the exact sequence! After Stage 3 Placement (`3_4_resize` $\r
 * **Two power/rail steps that happen later in Stage 6 (`finish`):**
   1. **Filler cells (`FILLCELL_*`):** Fill remaining empty row gaps after routing so N-well and `M1` power rails are physically continuous across every row.
   2. **Final IR-Drop Analysis (`PSM`):** With real switching currents & routed parasitics present, Stage 6 runs static IR-drop verification (`VDD` droop / `VSS` bounce) across the finished grid.
+
+---
+
+### Q46: How does Stage 4 (and every ORFS stage) receive data from the previous stage?
+* **Date / Time:** `2026-12-04 11:57 IST` | **Topic:** ORFS Architecture — Stage Cascading (`load_design`, `$RESULTS_DIR`, `Makefile` handoff)
+* **The Observation:** Inside `cts.tcl`, line 5 just says `load_design 3_place.odb 3_place.sdc` with no explicit path, and there is no obvious mention of Stage `3_5` inside `cts.tcl`.
+* **How the Cascading Chain Works (Two Mechanisms Together):**
+  1. **`Makefile` Stage-Boundary Handoff Copies:** When you ask `make` for `results/nangate45/mempool_tile/hier/4_1_cts.odb`, `Makefile` first resolves its prerequisites — copying the last placement snapshot `3_5_place_dp.odb` $\rightarrow$ `3_place.odb` (and earlier `2_1_floorplan.sdc` $\rightarrow$ `2_floorplan.sdc` $\rightarrow$ `3_place.sdc`).
+  2. **`load_design` Inside `$::env(SCRIPTS_DIR)/load.tcl`:** Reads `$::env(LIB_FILES)` (`.lib` timing/power models via `read_liberty`), sets RC parasitics (`setRC.tcl`), and prepends **`$::env(RESULTS_DIR)`** (set by `Makefile` from `PLATFORM=nangate45`, `DESIGN_NICKNAME=mempool_tile`, `FLOW_VARIANT=hier` $\rightarrow$ `./results/nangate45/mempool_tile/hier/`) to load `3_place.odb` and `3_place.sdc`.
+  3. **Cumulative `.odb` Snapshot:** An OpenDB `.odb` file is not a diff — every stage saves the *entire* design state so far (netlist + 20 placed SRAMs + 3,007 cut rows + 3,330 tap/endcap cells + PDN grid + 1,272 fixed pins + 138,140 legalized cells). Each stage reads the previous `.odb`, mutates it in memory, and writes the next `.odb` (`1_synth` $\rightarrow$ `2_floorplan` $\rightarrow$ `3_place` $\rightarrow$ `4_cts` $\rightarrow$ `5_route` $\rightarrow$ `6_final`).
+
+---
+
+### Q47: How to judge live `repair_timing` progress in Stage 4?
+* **Date / Time:** `2026-12-04 12:05 IST` | **Topic:** Stage 4.1 — Reading `repair_timing` Convergence (`WNS`, `EnTNS`, Endpoint Rotation)
+* **Live Observed Data (`Iter 0* -> 110*`):**
+  * `WNS`: **`-0.938` $\rightarrow$ `-0.735 ns`** (`+203 ps` recovered monotonically).
+  * `EnTNS`: **`-3749.4` $\rightarrow$ `-3116.2 ns`** (`633.2 ns` / ~17% cleared); `StTNS`: `-2848.2` $\rightarrow$ `-2350.1 ns`.
+  * Moves: `107` gates upsized (`SizeUpMove`), `2` buffers removed (`UnbufferMove`), **`+0.0%` area overhead**.
+  * **Endpoint Rotation:** Worst endpoint actively shifts across blocks (`cores_0/sb_q_reg_21_` $\rightarrow$ `cores_3/pc_q_reg_26_` $\rightarrow$ `banks_9/amo_operand_b_q_reg_3_` $\rightarrow$ `core_mux_2/mem_q_reg_0__2_` $\rightarrow$ `cores_1/pc_q_reg_5_`), proving Resizer is resolving each bottleneck rather than failing on one impossible path.
+* **Healthy vs. Stuck Criteria:**
+  * **Healthy (current state):** Monotonic improvement in both `WNS` and `EnTNS` every 10 iterations + rotating `Worst St/EnPt` + low area growth. Since `-repair_tns 100` repairs all `7,903` endpoints before starting Hold repair, runtime will be several minutes — let it continue.
+  * **Stuck / Oscillation Red Flag (do NOT confuse with slow progress):** High iteration counts where `Resized Gates` jumps and rolls back to the exact same `WNS`/`EnTNS` while only `Pin Swaps` climbs (`51 -> 52 -> 53`).
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->

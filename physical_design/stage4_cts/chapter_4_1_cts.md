@@ -65,4 +65,21 @@ Up through Stage 3 (`3_place.odb`), **`clk_i` was still ONE giant unbuffered wir
 
 ## 5. Actual Run Results
 
-*Run pending — execute `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/4_1_cts.odb` and paste the log output here to populate!*
+### Live Snapshot (In Progress — Captured `2026-12-04 12:02 IST`)
+
+> **Status:** `clock_tree_synthesis` + Pass 1 `detailed_placement` **finished cleanly (`0` failures)**; `repair_timing` (`-setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose`) is currently running past Iteration `110*`. Final summary metrics will be added once `4_1_cts.odb` completes.
+
+1. **`TritonCTS` Clock Tree Build (`24.49 s`):**
+   * **Buffer Used:** `CLKBUF_X3` (root, sink, & characterization; 1 buffer type)
+   * **Clock Nets Built (`CTS-0008`):** **`70` clock nets** across root + macro + gated I-cache domains (`20` macro blockages honored):
+     * **`clk_i` (22 SRAM macro sinks):** `7` leaf buffers, `10` clock buffers created, path depth `3–3`, max H-tree level `1`, `1,602.24 µm` avg sink wirelength, `5` dummy loads.
+     * **`clk_i_regs` (12,373 register sinks $\rightarrow$ 13,918 w/ dummies):** Clustered (size `16`, max diameter `106 µm`) into **`1,965` leaf buffers**, **`2,372` clock buffers created**, `8`-level H-tree (**path depth `6–7`**), `718.02 µm` avg sink wirelength, **`1,545` dummy loads**.
+     * **I-Cache Clock-Gated Sub-Trees (`g_sets_{0,1}`):** `2` macro `CG...clk_i` trees (`32` sinks each, `8` leaf bufs, `11` bufs each, depth `3`), `2` reg `CG...clk_i_regs` trees (`32` sinks each, `5` bufs each, depth `2`), and `64` `CG_CELL_WORD_ITER_*__CG_Inst.clk_o` trees (`23` sinks each, `3` bufs each, depth `2`, `~32–55 µm` avg sink wirelength).
+   * **Long Clock Wires & Latency Balancing:** `repair_clock_nets` inserted **`3` buffers** on `2` long wires (`RSZ-0047/0048`); latency balancing on `clk_i` inserted **`48` delay buffers** (`CTS-0033..0037`).
+2. **Pass 1 Legalization (`detailed_placement`, `3.20 s`):**
+   * **Cells Legalized (`OpenDP`):** **`142,447`** (`+4,307` movable cells vs `3_5` `138,140`) with **`100.00%` diamond-move success (`0` failures)**.
+   * **Area & Utilization:** Core `958,861.64 µm²` | Instances **`400,705.33 µm²`** (`+4,803 µm²` vs `3_5`) | Utilization **`41.8%`** (up from `41.29%`).
+   * **Displacement & HPWL:** Avg **`0.0 µm`**, Max **`29.1 µm`** (`6,026.2 µm` total) | HPWL `3,299,679.7` $\rightarrow$ **`3,331,000.2 µm`** (`+1%`).
+3. **Post-CTS `repair_timing` (Active at Iteration `110*`):**
+   * Switching to **real propagated clock arrival times** exposed **`7,903` setup-violating endpoints** (initial `WNS = -0.938 ns`, `StTNS = -2848.2 ns`, `EnTNS = -3749.4 ns` on `i_snitch.sb_q_reg_21_/D`).
+   * Progress `Iter 0* -> 110*`: `2` buffers removed, `107` gates upsized (`+0.0%` area), **WNS improved `-0.938 -> -0.735 ns` (`+203 ps`)** and **`EnTNS -3749.4 -> -3116.2 ns`** — Resizer is actively converging on setup before moving to hold repair.

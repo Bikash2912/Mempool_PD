@@ -124,17 +124,17 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
 
 ---
 
-## 4. Current Status & Next Steps (`2026-12-03 21:33 IST`)
+## 4. Current Status & Next Steps (`2026-12-04 12:02 IST`)
 
 * **Stages 1, 2, and 3 (`3_1`–`3_5` + `3_place.odb` wrapped) are 100% COMPLETE & GUI-Verified ✅**
-* **Up Next — Stage 4: Clock Tree Synthesis (`cts`):**
-  1. Review [Chapter 4.1 (`chapter_4_1_cts.md`)](stage4_cts/chapter_4_1_cts.md) line-by-line walkthrough (`cts.tcl` archived in [flow_scripts/cts.tcl](../orfs_config/flow_scripts/cts.tcl)).
-  2. Run `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/4_1_cts.odb` inside Docker.
+* **Currently Running — Stage 4.1 (`4_1_cts.odb`):**
+  1. `TritonCTS` (`24.49 s`, `70` clock nets w/ `CLKBUF_X3`) + Pass 1 `detailed_placement` (`142,447` cells, `41.8%` util, `0` failures) **complete**.
+  2. `repair_timing` actively closing **`7,903`** post-CTS setup endpoints (`WNS -0.938 -> -0.735 ns` at `Iter 110*`; wait for completion + Pass 2 DPL + `4_1_cts.odb` write).
 
 ---
 
-### 🔄 Stage 4: Clock Tree Synthesis (`cts` — *In Progress / Ready to Run*)
-- [ ] **Step 4.1: `TritonCTS` + Post-CTS Setup/Hold Repair (`4_1_cts.odb`)** ([Chapter 4.1 Guide](stage4_cts/chapter_4_1_cts.md))
+### 🔄 Stage 4: Clock Tree Synthesis (`cts` — *Running Live (`repair_timing Iter 110*`)*)
+- [ ] **Step 4.1: `TritonCTS` + Post-CTS Setup/Hold Repair (`4_1_cts.odb`)** ([Chapter 4.1 Guide](stage4_cts/chapter_4_1_cts.md)) — *`TritonCTS` & DPL Pass 1 done; `repair_timing` running*
 ### ⏳ Upcoming Stages
 - [ ] **Stage 5**: Global & Detailed Routing (`route`) + Congestion & DRC inspection
 - [ ] **Stage 6**: Final Signoff Timing, Parasitics & KLayout GDSII Export (`finish`)
