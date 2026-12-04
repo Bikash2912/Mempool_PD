@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-12-04 13:26 IST`
+> **Last Updated:** `2026-12-04 14:06 IST`
 
 ---
 
@@ -100,6 +100,7 @@
 | **Q47** | `2026-12-04 12:05 IST` | How do I judge whether Stage 4 `repair_timing` live progress (`Iter 0* -> 110*`, `WNS -0.938 -> -0.735 ns`) is good or stuck? | Stage 4.1 — Reading `repair_timing` Convergence | [Go to Q47](#q47-how-to-judge-live-repair_timing-progress-in-stage-4) |
 | **Q48** | `2026-12-04 13:07 IST` | Why did `repair_timing` slow down to an asymptotic crawl (`Iter 1750*`, `-0.387 ns`, still `7,903` Viol Endpts after >1 hr), and how do we diagnose it safely? | Stage 4.1 — Asymptotic Tail & CTS Skew Triage | [Go to Q48](#q48-why-repair_timing-crawled-at-iter-1750-and-how-to-triage-it) |
 | **Q49** | `2026-12-04 13:26 IST` | Wait — if we run `SKIP_CTS_REPAIR_TIMING=1`, won't the chip fail timing? What is our actual plan after inspecting it? | Stage 4.1 — Diagnostic Snapshot vs. Final Timing Closure | [Go to Q49](#q49-wait--if-we-skip-timing-repair-wont-the-chip-fail-timing-what-next) |
+| **Q50** | `2026-12-04 14:06 IST` | Why did `+2.95 ns` setup margin drop to `-0.94 ns` (`7,903` viols) after CTS? (`16` unbuffered `256`-fanout `AND2_X1` I-cache clock gates) | Stage 4.1 — Root Cause of Post-CTS Skew & DRVs | [Go to Q50](#q50-why-did-our-295-ns-margin-drop-to--094-ns-after-cts-root-cause) |
 
 ---
 
@@ -1124,5 +1125,17 @@ Yes — you nailed the exact sequence! After Stage 3 Placement (`3_4_resize` $\r
   1. **Fix any CTS skew/buffer root cause first** (e.g., `CTS_BUF_LIST` drive strength, automatic sink clustering by omitting fixed clustering args as `[INFO CTS-0205]` noted, or latency balancing between `clk_i` macros and `clk_i_regs`) so the post-CTS setup jump shrinks at the source.
   2. **Check virtual clock `vclk_i` latency** (`0.07 ns` in SDC vs. propagated `clk_i` tree delay) so fake I/O skew isn't inflating the violation count.
   3. **Re-run Stage 4 with `repair_timing` ENABLED** (and tuned if needed via `SETUP_REPAIR_TNS` / clean CTS) so BOTH **Setup (`WNS >= 0.00 ns`)** and **Hold (`0` violations)** are fully closed and legalized (`detailed_placement`) before entering Stage 5 Routing!
+
+---
+
+### Q50: Why did our `+2.95 ns` margin drop to `-0.94 ns` after CTS? (Root Cause)
+* **Date / Time:** `2026-12-04 14:06 IST` | **Topic:** Stage 4.1 — Root Cause of Post-CTS Skew & DRVs (`16` unbuffered `gen_latch_i_clk_gate` nets)
+* **What `4_cts_final.rpt` Proved:**
+  * Even after CTS, `period_min = 3.87 ns` (`258.51 MHz`) — our core logic STILL has `~2.93 ns` of frequency headroom on `6.80 ns`.
+  * **100% of our post-CTS shock** (`-0.94 ns` Setup WNS across `7,903` endpoints, `-0.63 ns` Hold WNS across `4,895` endpoints, `1.31 ns` clock skew, and ALL `16` max_slew / max_cap / max_fanout violations) traces to **16 unbuffered I-cache prefetcher clock-gate nets**:
+    `gen_prefetcher_{0..3}__i_snitch_icache_l0.gen_array_{0..3}__gen_latch_i_clk_gate.U2/ZN` (`AND2_X1`).
+  * Unlike `i_lookup` (`64` `CG_Inst` nets driven directly by `clk_i`, which `TritonCTS` buffered), these `16` `AND2_X1` gates sit downstream of **`i_clk_inv` (`INV_X1` cloned by `repair_clock_inverters`)**. `TritonCTS` stopped at the inverter, leaving each tiny `AND2_X1` driving **`256` `DLH_X1` latches (`414–435 fF` cap vs. `60.58 fF` limit, `0.87–0.91 ns` slew vs. `0.20 ns` limit)**.
+  * Result: `+0.82 ns` cell delay + `+0.31 ns` wire delay = **`+1.13 ns` late arrival** on launch latches (causing `-0.94 ns` setup WNS) and **`+0.60 ns` late capture** on hold paths (`-0.63 ns` hold WNS).
+* **Next Step:** Buffer those 16 `U2/ZN` nets (via `CTS` config or `POST_CTS` / `PRE_CTS` `repair_design` / clock tree check) and **re-run Stage 4 with `repair_timing` ENABLED**.
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->

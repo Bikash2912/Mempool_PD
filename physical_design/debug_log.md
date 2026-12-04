@@ -191,6 +191,15 @@ A chronological engineering log of every environment issue, tool error, config d
   * `Iter 0* -> 110*`: `WNS` improved `-0.938 -> -0.735 ns` (`+203 ps`).
   * `Iter 1070* -> 1750*` (~60 min later): `Resized Gates 1036 -> 1667`, `Inserted Buffers 12 -> 42`, `Area +0.2% -> +0.3%`, `WNS -0.459 -> -0.387 ns`, `EnTNS -1985.2 -> -1612.7 ns`, **`Viol Endpts` still `7,903`** — hitting an asymptotic crawl (`+12 ps` across the last `200` iters) with sporadic rollbacks (`-0.393 -> -0.410 -> -0.392`). Needs pre-repair CTS skew/latency inspection (`SKIP_CTS_REPAIR_TIMING=1`) since Stage `3.5` had `period_min = 3.85 ns` (`+2.95 ns` margin on `6.8 ns` clock).
 
+### 24. `2026-12-04 14:02 IST` | Diagnostic `SKIP_CTS_REPAIR_TIMING=1` X-Ray — Exact Root Cause Found!
+* **Command**: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk SKIP_CTS_REPAIR_TIMING=1 results/nangate45/mempool_tile/hier/4_1_cts.odb`
+* **Result**: Completed in **6:44.96 (`404 s`)**, Peak RAM **`1,311 MB`**, **`0` warnings / `0` errors**, SHA1 `1d9c85b27a41a54b0485`.
+* **Root Cause Discovered in `4_cts_final.rpt` (`4_1_cts.json`)**:
+  * **100% of the shock** (`Setup -0.94 ns / 7,903`, `Hold -0.63 ns / 4,895`, `Skew 1.31 ns`, and ALL `16` max_slew / max_cap / max_fanout violations) traces back to **16 unbuffered I-cache prefetcher latch clock gates**:
+    `i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_{0..3}__i_snitch_icache_l0.gen_array_{0..3}__gen_latch_i_clk_gate.U2/ZN` (`AND2_X1`).
+  * Unlike `i_lookup` (`64` `CG_Inst` trees fed directly by `clk_i`, which `TritonCTS` buffered cleanly), these 16 gates sit behind **`i_clk_inv` (`INV_X1` cloned by `repair_clock_inverters`)**. `TritonCTS` stopped at the inverter, leaving every `U2/ZN` driving **`256` `DLH_X1` latches (`414–435 fF` cap vs. `60.58 fF` limit, `0.87–0.91 ns` slew vs. `0.20 ns` limit)** with **zero buffers** (`+0.82 ns` cell + `+0.31 ns` wire = **`+1.13 ns` late arrival**!).
+  * Note: Intrinsic `clk_i period_min` remained **`3.87 ns` (`258.51 MHz`)** — proving logic itself still has nearly `3 ns` of headroom on `6.80 ns` once those 16 clock gates are buffered!
+
 ---
 
 *Log maintained continuously alongside [progress_tracker.md](progress_tracker.md).*
