@@ -186,8 +186,10 @@ A chronological engineering log of every environment issue, tool error, config d
   * Built **`70` clock nets** using **`CLKBUF_X3`** across `clk_i` (22 SRAMs, depth `3`), `clk_i_regs` (`12,373 -> 13,918` sinks, `1,965` leaf bufs, **`2,372` clock buffers**, 8-level H-tree depth `6–7`, `1,545` dummy loads), and `68` gated I-cache clock domains (`g_sets_{0,1}...CG_CELL_WORD_ITER_*`), plus `3` repeater buffers (`repair_clock_nets`) and **`48` delay buffers** for `clk_i` latency balancing.
 * **Pass 1 `detailed_placement` (`3.20 s`)**:
   * Legalized **`142,447` cells (`100.00%` success, `0` failures)**; avg shift `0.0 µm` (max `29.1 µm`), HPWL `3,299,679.7 -> 3,331,000.2 µm` (`+1%`), Instances Area **`400,705.33 µm²` (`41.8%` util)**.
-* **`repair_timing` Live Progress (`Iter 0* -> 110*`, still running)**:
-  * Real propagated clocks revealed **`7,903` setup-violating endpoints** (`WNS = -0.938 ns`, `EnTNS = -3749.4 ns` on `sb_q_reg_21_/D`). By `Iter 110*`: `107` gates upsized, `2` buffers removed (`+0.0%` area), **WNS improved to `-0.735 ns`**, **`EnTNS -3116.2 ns`** (actively repairing setup before hold).
+* **`repair_timing` Live Progress (`Iter 0* -> 1750*`, >1 hr runtime)**:
+  * Real propagated clocks revealed **`7,903` setup-violating endpoints** (`WNS = -0.938 ns`, `EnTNS = -3749.4 ns` on `sb_q_reg_21_/D`).
+  * `Iter 0* -> 110*`: `WNS` improved `-0.938 -> -0.735 ns` (`+203 ps`).
+  * `Iter 1070* -> 1750*` (~60 min later): `Resized Gates 1036 -> 1667`, `Inserted Buffers 12 -> 42`, `Area +0.2% -> +0.3%`, `WNS -0.459 -> -0.387 ns`, `EnTNS -1985.2 -> -1612.7 ns`, **`Viol Endpts` still `7,903`** — hitting an asymptotic crawl (`+12 ps` across the last `200` iters) with sporadic rollbacks (`-0.393 -> -0.410 -> -0.392`). Needs pre-repair CTS skew/latency inspection (`SKIP_CTS_REPAIR_TIMING=1`) since Stage `3.5` had `period_min = 3.85 ns` (`+2.95 ns` margin on `6.8 ns` clock).
 
 ---
 

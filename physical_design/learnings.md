@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-12-04 12:05 IST`
+> **Last Updated:** `2026-12-04 13:26 IST`
 
 ---
 
@@ -98,6 +98,8 @@
 | **Q45** | `2026-12-03 21:29 IST` | Now that Placement (`3_5`) is complete, is PDN completely done or does anything power-related happen in Stages 4–6? | Stage 2.4 / Stage 6 — PDN & IR Signoff | [Go to Q45](#q45-is-pdn-complete-after-placement-or-does-anything-happen-in-stages-46) |
 | **Q46** | `2026-12-04 11:57 IST` | How does Stage 4 (and every ORFS stage) receive data from the previous stage (`load_design`, `$RESULTS_DIR`, `.odb` cascading & `3_place.sdc`)? | ORFS Architecture — Stage Cascading | [Go to Q46](#q46-how-does-stage-4-and-every-orfs-stage-receive-data-from-the-previous-stage) |
 | **Q47** | `2026-12-04 12:05 IST` | How do I judge whether Stage 4 `repair_timing` live progress (`Iter 0* -> 110*`, `WNS -0.938 -> -0.735 ns`) is good or stuck? | Stage 4.1 — Reading `repair_timing` Convergence | [Go to Q47](#q47-how-to-judge-live-repair_timing-progress-in-stage-4) |
+| **Q48** | `2026-12-04 13:07 IST` | Why did `repair_timing` slow down to an asymptotic crawl (`Iter 1750*`, `-0.387 ns`, still `7,903` Viol Endpts after >1 hr), and how do we diagnose it safely? | Stage 4.1 — Asymptotic Tail & CTS Skew Triage | [Go to Q48](#q48-why-repair_timing-crawled-at-iter-1750-and-how-to-triage-it) |
+| **Q49** | `2026-12-04 13:26 IST` | Wait — if we run `SKIP_CTS_REPAIR_TIMING=1`, won't the chip fail timing? What is our actual plan after inspecting it? | Stage 4.1 — Diagnostic Snapshot vs. Final Timing Closure | [Go to Q49](#q49-wait--if-we-skip-timing-repair-wont-the-chip-fail-timing-what-next) |
 
 ---
 
@@ -1099,5 +1101,28 @@ Yes — you nailed the exact sequence! After Stage 3 Placement (`3_4_resize` $\r
 * **Healthy vs. Stuck Criteria:**
   * **Healthy (current state):** Monotonic improvement in both `WNS` and `EnTNS` every 10 iterations + rotating `Worst St/EnPt` + low area growth. Since `-repair_tns 100` repairs all `7,903` endpoints before starting Hold repair, runtime will be several minutes — let it continue.
   * **Stuck / Oscillation Red Flag (do NOT confuse with slow progress):** High iteration counts where `Resized Gates` jumps and rolls back to the exact same `WNS`/`EnTNS` while only `Pin Swaps` climbs (`51 -> 52 -> 53`).
+
+---
+
+### Q48: Why `repair_timing` crawled at `Iter 1750*` and how to triage it?
+* **Date / Time:** `2026-12-04 13:07 IST` | **Topic:** Stage 4.1 — Asymptotic Tail & CTS Skew Triage (`7,903` Viol Endpts)
+* **Observed Symptom (`13:07 IST`, >1 hr runtime):**
+  * `Iter 1070* -> 1750*` (`680` iterations): `WNS` crept only `-0.459 -> -0.387 ns` (`EnTNS -1985.2 -> -1612.7 ns`), **`Viol Endpts` stayed locked at `7,903`**, and the last `200` iters (`1550* -> 1750*`) gained only `12 ps` (`~0.06 ps/iter`) with rollbacks appearing (`-0.393 -> -0.410 -> -0.392`).
+* **Why This Happens:**
+  1. Stage `3.5` (`3_detailed_place.rpt`) had **`+2.95 ns` setup margin** (`period_min = 3.85 ns` on a `6.80 ns` clock). Losing ~`3.89 ns` right after `TritonCTS` points to large **propagated clock skew / insertion-latency mismatch** (e.g., `clk_i` macro tree w/ `48` delay buffers vs. 8-level `clk_i_regs` vs. `68` depth-2 gated I-cache sub-trees vs. virtual `vclk_i`).
+  2. Trying to compensate clock-tree skew using *data-path* gate upsizing across `7,903` endpoints (`-repair_tns 100`) forces OpenSTA to re-evaluate the entire 142k-cell graph per move for diminishing picosecond gains.
+* **Safe Triage Workflow:**
+  * Run a ~40-second snapshot (`CTS_SNAPSHOTS=1 SKIP_CTS_REPAIR_TIMING=1`) to save `4_1_pre_repair_hold_setup.odb` / `4_1_cts.odb` without running the slow repair loop, then run `report_clock_skew`, `report_clock_latency`, and `report_checks -path_delay max -fields {slew cap input_pins nets}` to pinpoint the true root cause of the `-0.938 ns` post-CTS drop.
+
+---
+
+### Q49: Wait — if we skip timing repair, won't the chip fail timing? What next?
+* **Date / Time:** `2026-12-04 13:26 IST` | **Topic:** Stage 4.1 — Diagnostic Snapshot vs. Final Timing Closure
+* **Answer:** **We will NEVER move on to Stage 5/6 with timing repair skipped!** You are 100% right that a chip with unfixed hold (`351+` violations) or setup (`-0.938 ns`) cannot work on silicon.
+* **`SKIP_CTS_REPAIR_TIMING=1` is ONLY a temporary 40-second microscope:** Right now `repair_timing` runs blind inside a black box for hours, so we cannot even see `report_clock_skew` or the failing path. Running once with `SKIP_CTS_REPAIR_TIMING=1` prints the post-CTS report (`report_metrics 4`) in ~40 s.
+* **Three concrete next steps once we see that 40-second report (before re-running timing repair cleanly):**
+  1. **Fix any CTS skew/buffer root cause first** (e.g., `CTS_BUF_LIST` drive strength, automatic sink clustering by omitting fixed clustering args as `[INFO CTS-0205]` noted, or latency balancing between `clk_i` macros and `clk_i_regs`) so the post-CTS setup jump shrinks at the source.
+  2. **Check virtual clock `vclk_i` latency** (`0.07 ns` in SDC vs. propagated `clk_i` tree delay) so fake I/O skew isn't inflating the violation count.
+  3. **Re-run Stage 4 with `repair_timing` ENABLED** (and tuned if needed via `SETUP_REPAIR_TNS` / clean CTS) so BOTH **Setup (`WNS >= 0.00 ns`)** and **Hold (`0` violations)** are fully closed and legalized (`detailed_placement`) before entering Stage 5 Routing!
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
