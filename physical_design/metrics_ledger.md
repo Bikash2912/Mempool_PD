@@ -1,7 +1,7 @@
 # MemPool Tile — Master Numerical Metrics Ledger (Stages 1–6)
 
 **Design:** `mempool_tile_wrap` (`nangate45`, `1000 × 1000 µm` Die, `6.8 ns` / `147 MHz` Clock)  
-**Last Updated:** `2026-12-03 21:08 IST` *(Enriched with `3_*.json` & `3_*.rpt` metrics!)*
+**Last Updated:** `2026-12-04 20:00 IST` *(Added `4_1_cts` full Phase 2 closed metrics from `4_1_cts.json` & `4_cts_final.rpt`!)*
 
 > This single ledger preserves **every numerical measurement** captured across all ORFS stages so nothing gets lost between logs and chapter markdowns.
 
@@ -21,6 +21,7 @@
 | **3.3 GP w/ I/O** | `3_3_place_gp.odb` | `749,364.83` free (`1,412` iters) | `146,068` std + `20` SRAMs | **`395,873`** / `41.3%` | **`0.000`** / **`258.69 MHz`** | `-0.0355` / **`95.19 mW`** | **`622 s`** / **`1,751 MB`** |
 | **3.4 Resize** | `3_4_place_resized.odb` | `153,447` nets checked | `146,086` std + `20` (`+18` bufs) | **`395,902`** / `41.3%` | **`0.000`** / **`258.69 MHz`** | `-0.0355` / **`95.21 mW`** | **`156 s`** / **`848 MB`** |
 | **3.5 Detail Place** | `3_5_place_dp.odb` | `958,861.64` (`0` violations) | `138,140` legal (`0.9µm` avg) | **`395,902`** / `41.3%` | **`0.000`** / **`259.92 MHz`** | `-0.0353` / **`95.19 mW`** | **`178 s`** / **`1,147 MB`** |
+| **4.1 CTS (2-Phase)** | `4_1_cts.odb` | `958,861.64` (`0` DPL viols) | `147,182` legal (`0.1µm` avg) | **`404,918`** / `42.2%` | **`0.000`** / **`260.715 MHz`** | **`0.000`** / **`106.55 mW`** | **`512 s`** / **`1,308 MB`** |
 
 ---
 
@@ -85,3 +86,19 @@
   * **Electrical DRVs:** **`0` max_slew (`+0.060 ns` slack), `0` max_cap, `0` max_fanout (`<= 16`), `0` floating nets/pins**
   * **Power (`95.19 mW`):** Sequential `18.6 mW` (`19.6%`) | Combinational `45.9 mW` (`48.2%`) | Macro SRAMs `30.6 mW` (`32.2%`) | Clock `0.0228 mW` (`53.4%` int, `31.0%` switch, `15.6%` leak)
 * **Handoff Summary:** `estimate_parasitics -placement` `15 s` | Real Area **`395,902 µm²`** (`41.29%` util / `27.05%` stdcell) | **`178 s` (`2:58.36`)**, **`1,147 MB` RAM**, **0 errors**, SHA1 `bffdb51a2116ac0771e1`
+
+### Stage 4.1 — Clock Tree Synthesis & Post-CTS Closure (`4_1_cts.odb`)
+* **Two-Phase CTS Build (`CLKBUF_X3`):**
+  * **Phase 1 (`70` primary nets):** `clk_i` (`22` SRAM macros, `7` leaf bufs, depth `3–3`, `1,602.24 µm` avg WL), `clk_i_regs` (`12,373` regs $\rightarrow$ `13,918` w/ dummies, `1,965` leaf bufs, `2,372` clock bufs, depth `6–7`, `718.02 µm` avg WL), + `68` `i_lookup` ICG trees (`g_sets_{0,1}`).
+  * **Phase 2 (`16` derived `gen_latch_clk_vld` nets via `extra_cts.tcl`, `23.39 s`):** Buffered all `16` `256`-latch prefetcher trees (`gen_prefetcher_{0..3}...gen_array_{0..3}__gen_latch_clk_vld`, `43–52` leaf `CLKBUF_X3` per net, depth `3–3`, `88.88–138.61 µm` avg WL, `-dont_use_dummy_load`).
+* **Pass 1 Legalization (`4.01 s`):** `143,258` cells (`100.00%` success, `0` failures), `401,783.96 µm²` (`41.9%` util), HPWL `3,360,868.6 µm`.
+* **Post-CTS `repair_timing` (`136 s` total):**
+  * **Setup (`98.32 s`):** `522` endpoints (`WNS -0.073 -> 0.000 ns`, `TNS -15.3 -> 0.000 ns`), **`7` gates upsized**, **`0` setup buffers** (`+0.0%` area).
+  * **Hold (`37.66 s`):** `4,367` endpoints (`WNS -0.231 -> 0.000 ns`, `TNS -308.160 -> 0.000 ns`), **`3,924` hold buffers** (`+0.8%` area).
+* **Pass 2 Final Legalization (`2.81 s`):** `147,182` cells (`100.00%` success, `0` failures), avg disp `0.1 µm`, max `31.6 µm`, HPWL **`3,393,856.6 µm` (`3.39 m`)**.
+* **Extracted `.json`/`.rpt` Final Stage 4.1 Signoff (`4_1_cts.json` & `4_cts_final.rpt`):**
+  * **Timing (`clk_i` `6.80 ns`):** Setup **`WNS = 0.00 ns`**, **`TNS = 0.00 ns`** (`0` viols), **`Fmax = 260.715 MHz`** (`period_min = 3.84 ns`) | Hold **`WNS = +2.11e-6 ns` (`0.00 ns` in `.rpt`)**, **`TNS = 0.00 ns`** (`0` viols) | Skew **`0.4195 ns` setup / `0.3625 ns` hold**.
+  * **Electrical DRVs:** **`0` `max_slew`** (`+0.0600 ns` slack), **`0` `max_cap`**, `3` benign `max_fanout = 17` vs `16` on `prefetcher_1` internal `CLKBUF_X3` leaf sub-buffers (`0` slew/cap viols).
+  * **Area & Counts:** **`404,918.50 µm²`** (`217,728` stdcell + `187,191` macros), **`42.23%` util** (`28.22%` stdcell), **`155,148` instances** (`155,128` std + `20` macros), `150,950` nets, `1,274` IOs.
+  * **Power (`106.55 mW`):** Sequential `18.3 mW` (`17.2%`) | Combinational `47.5 mW` (`44.6%`) | Clock **`10.1 mW` (`9.4%`)** | Macros `30.6 mW` (`28.7%`) (`52.6%` int, `33.2%` sw, `14.1%` leak).
+  * **Execution:** **`8:32.26` (`512 s`)**, **`1,308 MB` RAM**, **`0` errors**, SHA1 `d4d9f44b9f8d4f309faf`.

@@ -1,8 +1,8 @@
 # Chapter 4.1: Clock Tree Synthesis & Post-CTS Timing Closure (`4_1_cts.odb`)
 
-**Created:** `2026-12-03 21:33 IST`  
-**ORFS Script:** [cts.tcl](../../orfs_config/flow_scripts/cts.tcl)  
-**Engine:** OpenROAD `TritonCTS` (H-Tree / Sink-Clustered Clock Builder) + `OpenDP` Legalizer + `Resizer` (`repair_timing`)
+**Created:** `2026-12-03 21:33 IST` | **Completed:** `2026-12-04 19:55 IST`  
+**ORFS Script:** [cts.tcl](../../orfs_config/flow_scripts/cts.tcl) + [extra_cts.tcl](../../orfs_config/extra_cts.tcl)  
+**Engine:** OpenROAD `TritonCTS` (2-Phase Clock Builder) + `OpenDP` Legalizer + `Resizer` (`repair_timing`)
 
 ---
 
@@ -63,25 +63,41 @@ Up through Stage 3 (`3_place.odb`), **`clk_i` was still ONE giant unbuffered wir
 
 ---
 
-## 5. Actual Run Results
+## 5. Actual Run Results (`2026-12-04 19:55 IST` — CLOSED ✅)
 
-### Live Snapshot (In Progress — Captured `2026-12-04 12:02 IST`)
+> **Status:** Stage `4_1_cts.odb` **CLOSED cleanly with `0` setup violations, `0` hold violations, `0` slew/cap violations, and `100.00%` legal placement (`0` DPL violations)** in **`8:32.26` (`512 s`)**, Peak RAM **`1,308 MB`**, **`0` warnings / `0` errors**, SHA1 `d4d9f44b9f8d4f309faf`.  
+> **Artifacts Archived:** [`4_1_cts.json`](artifacts/4_1_cts.json) | [`4_1_cts.log`](artifacts/4_1_cts.log) | [`4_cts.sdc`](artifacts/4_cts.sdc) | [`4_cts_final.rpt`](artifacts/4_cts_final.rpt)
 
-> **Status:** `clock_tree_synthesis` + Pass 1 `detailed_placement` **finished cleanly (`0` failures)**; `repair_timing` (`-setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose`) is currently running past Iteration `110*`. Final summary metrics will be added once `4_1_cts.odb` completes.
+### Why a Two-Phase Sub-Process Split Solved Everything
 
-1. **`TritonCTS` Clock Tree Build (`24.49 s`):**
-   * **Buffer Used:** `CLKBUF_X3` (root, sink, & characterization; 1 buffer type)
-   * **Clock Nets Built (`CTS-0008`):** **`70` clock nets** across root + macro + gated I-cache domains (`20` macro blockages honored):
-     * **`clk_i` (22 SRAM macro sinks):** `7` leaf buffers, `10` clock buffers created, path depth `3–3`, max H-tree level `1`, `1,602.24 µm` avg sink wirelength, `5` dummy loads.
-     * **`clk_i_regs` (12,373 register sinks $\rightarrow$ 13,918 w/ dummies):** Clustered (size `16`, max diameter `106 µm`) into **`1,965` leaf buffers**, **`2,372` clock buffers created**, `8`-level H-tree (**path depth `6–7`**), `718.02 µm` avg sink wirelength, **`1,545` dummy loads**.
-     * **I-Cache Clock-Gated Sub-Trees (`g_sets_{0,1}`):** `2` macro `CG...clk_i` trees (`32` sinks each, `8` leaf bufs, `11` bufs each, depth `3`), `2` reg `CG...clk_i_regs` trees (`32` sinks each, `5` bufs each, depth `2`), and `64` `CG_CELL_WORD_ITER_*__CG_Inst.clk_o` trees (`23` sinks each, `3` bufs each, depth `2`, `~32–55 µm` avg sink wirelength).
-   * **Long Clock Wires & Latency Balancing:** `repair_clock_nets` inserted **`3` buffers** on `2` long wires (`RSZ-0047/0048`); latency balancing on `clk_i` inserted **`48` delay buffers** (`CTS-0033..0037`).
-2. **Pass 1 Legalization (`detailed_placement`, `3.20 s`):**
-   * **Cells Legalized (`OpenDP`):** **`142,447`** (`+4,307` movable cells vs `3_5` `138,140`) with **`100.00%` diamond-move success (`0` failures)**.
-   * **Area & Utilization:** Core `958,861.64 µm²` | Instances **`400,705.33 µm²`** (`+4,803 µm²` vs `3_5`) | Utilization **`41.8%`** (up from `41.29%`).
-   * **Displacement & HPWL:** Avg **`0.0 µm`**, Max **`29.1 µm`** (`6,026.2 µm` total) | HPWL `3,299,679.7` $\rightarrow$ **`3,331,000.2 µm`** (`+1%`).
-3. **Post-CTS `repair_timing` (Timed Out / Cancelled at `Iter 1750*` -> Root Cause Diagnosed via `SKIP_CTS_REPAIR_TIMING=1`):**
-   * Switching to **real propagated clock arrival times** exposed **`7,903` setup-violating endpoints** (`WNS = -0.938 ns`, `EnTNS = -3749.4 ns` on `i_snitch.sb_q_reg_21_/D`). After running `1,750*` iters (~1+ hr) down to `-0.387 ns` (still `7,903` endpoints, creeping `12 ps / 200 iters`), we aborted and ran a `404 s` diagnostic snapshot (`SKIP_CTS_REPAIR_TIMING=1`, SHA1 `1d9c85b27a41a54b0485`, Peak RAM `1,311 MB`).
-   * **Smoking Gun Found in [4_cts_final.rpt](artifacts/4_cts_final.rpt) (`4_1_cts.json`):**
-     * **Diagnostic Pre-Repair Baseline:** Setup WNS `-0.94 ns` (`-3749.36 ns` TNS, `7,903` viols), Hold WNS `-0.63 ns` (`-1959.12 ns` TNS, `4,895` viols), Clock Skew `1.31 ns` setup / `1.15 ns` hold, Total Power `105.15 mW` (`Clock = 9.94 mW`), `150,413` insts, `41.79%` util, **`period_min = 3.87 ns` (`258.51 MHz`)**.
-     * **Single Culprit (`16` Unbuffered `256`-Fanout Clock Gates):** `max_slew` (`16`, `0.87–0.91 ns`), `max_fanout` (`16`, `256` vs `16`), and `max_cap` (`16`, `414–435 fF` vs `60.58 fF`) are ALL the exact same 16 `gen_prefetcher_{0..3}...gen_array_{0..3}__gen_latch_i_clk_gate.U2/ZN` (`AND2_X1`) nets! Sitting behind `i_clk_inv` (`INV_X1`, cloned by `repair_clock_inverters`), `TritonCTS` stopped at the inverter and skipped all 16 nets — adding **`+1.13 ns`** (`0.82` cell + `0.31` wire) on the worst setup path (`data_reg_1__245_/G -> sb_q_reg_21_/D`) and **`+0.60 ns`** on the worst hold path (`data_reg_3__36_/G`). Next: buffer those 16 nets cleanly and re-run Stage 4 **with `repair_timing` enabled**.
+1. **Root Cause (`SKIP_CTS_REPAIR_TIMING=1` Diagnostic, `1d9c85b27a41a54b0485`):**
+   * Primary `TritonCTS` stopped at the cloned `i_clk_inv` (`INV_X1`) cells feeding MemPool's **`16` L0 I-cache prefetcher latch clock gates** (`gen_prefetcher_{0..3}__i_snitch_icache_l0.gen_array_{0..3}__gen_latch_i_clk_gate.U2/ZN`), leaving each gate driving **`256` `DLH_X1` latches** unbuffered (`414–435 fF` cap, `0.87–0.91 ns` slew, `+1.13 ns` late arrival) and creating **`7,903` setup** (`-0.94 ns` WNS) + **`4,895` hold** (`-0.63 ns` WNS) violations.
+2. **Workaround & Clean Two-Phase Architecture ([`cts.tcl`](../../orfs_config/flow_scripts/cts.tcl) + [`extra_cts.tcl`](../../orfs_config/extra_cts.tcl)):**
+   * Calling `clock_tree_synthesis` twice in one OpenROAD session triggers `[ERROR CTS-0065]` (stale LUT state), and dummy loads on derived `gen_latch_clk_vld` trees trigger a `TritonCTS::placeDummyCell` segfault (`Signal 11`).
+   * Solution: Run **Phase 1** (`CTS_PHASE1_ONLY=1`, primary `70` trees) $\rightarrow$ save `4_1_cts_phase1.odb` $\rightarrow$ launch **Phase 2** (`CTS_PHASE2=1` child process inside [`cts.tcl`](../../orfs_config/flow_scripts/cts.tcl)) sourcing [`extra_cts.tcl`](../../orfs_config/extra_cts.tcl) with `-dont_use_dummy_load`, then run full `repair_timing` + Pass 2 DPL + `write_db` + `flow.sh` JSON metrics capture.
+
+### Final Closed Run Breakdown (`4_1_cts.log` & `4_cts_final.rpt`)
+
+1. **Phase 1 — Primary `TritonCTS` (`70` Clock Nets, `CLKBUF_X3`):**
+   * **`clk_i` (22 SRAM macros):** `7` leaf buffers, depth `3–3`, `1,602.24 µm` avg wirelength.
+   * **`clk_i_regs` (`12,373` regs $\rightarrow$ `13,918` w/ dummies):** Clustered into `1,965` leaf buffers, `8`-level H-tree (depth `6–7`), `718.02 µm` avg wirelength, `1,545` dummy loads.
+   * **`i_lookup` I-Cache Gated Trees (`68` nets):** `2` macro `CG...clk_i` (`32` sinks), `2` reg `CG...clk_i_regs` (`32` sinks), `64` `CG_CELL_WORD_ITER_*__CG_Inst.clk_o` (`23` sinks, depth `2`).
+2. **Phase 2 — Secondary `TritonCTS` (`16` Derived `gen_latch_clk_vld` Nets in `23.39 s`):**
+   * All **`16`** prefetcher latch trees (`gen_prefetcher_{0..3}...gen_array_{0..3}__gen_latch_clk_vld`, **`256` `DLH_X1` sinks each**) buffered cleanly in **`23.39 s`** total (`43–52` leaf `CLKBUF_X3` buffers per net, depth `3–3`, `88.88–138.61 µm` avg sink wirelength, `-dont_use_dummy_load`).
+3. **Pass 1 Legalization (`detailed_placement`, `4.01 s`):**
+   * **`143,258`** cells legalized (**`100.00%` Diamond Move Success**, `0` failures), utilization **`41.9%`** (`401,783.96 µm²`), max displacement `5.0 µm`, HPWL **`3,360,868.6 µm`** (`0%` delta).
+4. **Post-CTS Timing Repair (`repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100`, `136 s`):**
+   * **Setup Repair (`98.32 s`):** Started from ONLY **`522` violating endpoints** at **`WNS = -0.073 ns`** (`TNS = -15.3 ns`) — down from `7,903 / -0.94 ns`! Resized **`7` gates**, inserted **`0` setup buffers** (`+0.0%` area) $\rightarrow$ **`0` violations (`WNS = 0.000 ns`, `TNS = 0.000 ns`)**!
+   * **Hold Repair (`37.66 s`):** Closed **`4,367` hold endpoints** from **`WNS = -0.231 ns`** (`TNS = -308.160 ns`) by inserting **`3,924` hold buffers** (`+0.8%` area) $\rightarrow$ **`0` violations (`WNS = 0.000 ns`, `TNS = 0.000 ns`)**!
+5. **Pass 2 Final Legalization (`detailed_placement`, `2.81 s`) & Signoff Scorecard (`4_1_cts.json` / `4_cts_final.rpt`):**
+   * **`147,182`** cells legalized (**`100.00%` success**, `0` failures), avg disp **`0.1 µm`**, max `31.6 µm`, legalized HPWL **`3,393,856.6 µm`** (`3.39 m`).
+   * **Design Area:** **`404,918.50 µm²`** (`217,728 µm²` stdcell + `187,191 µm²` macro) = **`42.23%` total util** (`28.22%` stdcell), **`155,148` total instances** (`155,128` std + `20` SRAMs), `150,950` nets, `1,274` IOs.
+   * **Timing (`clk_i` Target `6.80 ns` / `147.06 MHz`):**
+     * **Setup:** **`WNS = 0.00 ns`**, **`TNS = 0.00 ns`**, **`0` violations** (`period_min = 3.84 ns`, **`Fmax = 260.715 MHz`** — `+113.7 MHz` headroom!).
+     * **Hold:** **`WNS = +2.11e-6 ns` (`0.00 ns` in `.rpt`)**, **`TNS = 0.00 ns`**, **`0` violations**.
+     * **Clock Skew:** **`0.4195 ns` (Setup)** | **`0.3625 ns` (Hold)** *(slashed from `1.31 ns`!)*.
+   * **Electrical DRVs (`max_slew`, `max_cap`, `max_fanout`):**
+     * **`0` `max_slew` violations** (`+0.0600 ns` min slack vs `0.1985 ns` limit).
+     * **`0` `max_cap` violations** (`cts__timing__drv__max_cap = 0`).
+     * **`3` `max_fanout` flags (`17` vs `16` SDC limit, `-1` slack):** All 3 are benign internal `CLKBUF_X3` leaf sub-buffers (`clkbuf_2_3__f_i_tile/.../gen_prefetcher_1__i_snitch_icache_l0.gen_array_{0,1,2}__gen_latch_clk_vld/Z`) driving `17` `DLH_X1` latches with **zero slew or capacitance violations**.
+   * **Power (`106.55 mW` Total):** Sequential `18.3 mW` (`17.2%`) | Combinational `47.5 mW` (`44.6%`) | Clock Tree **`10.1 mW` (`9.4%`)** | SRAM Macros `30.6 mW` (`28.7%`) (`52.6%` internal, `33.2%` switching, `14.1%` leakage).

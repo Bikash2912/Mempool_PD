@@ -2,7 +2,7 @@
 
 > A living engineering reference of every EDA tool, physical-design concept, trade-off, and Q&A from our MemPool Tile ASIC flow.  
 > **Rule:** Every question asked is indexed in the **Q&A Index** with an exact date/timestamp and answered in detail below.  
-> **Last Updated:** `2026-12-04 14:06 IST`
+> **Last Updated:** `2026-12-04 17:34 IST`
 
 ---
 
@@ -101,6 +101,7 @@
 | **Q48** | `2026-12-04 13:07 IST` | Why did `repair_timing` slow down to an asymptotic crawl (`Iter 1750*`, `-0.387 ns`, still `7,903` Viol Endpts after >1 hr), and how do we diagnose it safely? | Stage 4.1 — Asymptotic Tail & CTS Skew Triage | [Go to Q48](#q48-why-repair_timing-crawled-at-iter-1750-and-how-to-triage-it) |
 | **Q49** | `2026-12-04 13:26 IST` | Wait — if we run `SKIP_CTS_REPAIR_TIMING=1`, won't the chip fail timing? What is our actual plan after inspecting it? | Stage 4.1 — Diagnostic Snapshot vs. Final Timing Closure | [Go to Q49](#q49-wait--if-we-skip-timing-repair-wont-the-chip-fail-timing-what-next) |
 | **Q50** | `2026-12-04 14:06 IST` | Why did `+2.95 ns` setup margin drop to `-0.94 ns` (`7,903` viols) after CTS? (`16` unbuffered `256`-fanout `AND2_X1` I-cache clock gates) | Stage 4.1 — Root Cause of Post-CTS Skew & DRVs | [Go to Q50](#q50-why-did-our-295-ns-margin-drop-to--094-ns-after-cts-root-cause) |
+| **Q51** | `2026-12-04 17:34 IST` | Why and how does the 2-phase CTS flow (`CTS_PHASE1_ONLY=1` $\rightarrow$ `CTS_PHASE2=1`) work, and what steps remain in Stage 4? | Stage 4.1 — 2-Phase CTS Architecture & Wrap-Up | [Go to Q51](#q51-why-and-how-the-2-phase-cts-flow-works--remaining-stage-4-steps) |
 
 ---
 
@@ -1137,5 +1138,17 @@ Yes — you nailed the exact sequence! After Stage 3 Placement (`3_4_resize` $\r
   * Unlike `i_lookup` (`64` `CG_Inst` nets driven directly by `clk_i`, which `TritonCTS` buffered), these `16` `AND2_X1` gates sit downstream of **`i_clk_inv` (`INV_X1` cloned by `repair_clock_inverters`)**. `TritonCTS` stopped at the inverter, leaving each tiny `AND2_X1` driving **`256` `DLH_X1` latches (`414–435 fF` cap vs. `60.58 fF` limit, `0.87–0.91 ns` slew vs. `0.20 ns` limit)**.
   * Result: `+0.82 ns` cell delay + `+0.31 ns` wire delay = **`+1.13 ns` late arrival** on launch latches (causing `-0.94 ns` setup WNS) and **`+0.60 ns` late capture** on hold paths (`-0.63 ns` hold WNS).
 * **Next Step:** Buffer those 16 `U2/ZN` nets (via `CTS` config or `POST_CTS` / `PRE_CTS` `repair_design` / clock tree check) and **re-run Stage 4 with `repair_timing` ENABLED**.
+
+---
+
+### Q51: Why and how the 2-phase CTS flow works (& remaining Stage 4 steps)
+* **Date / Time:** `2026-12-04 17:34 IST` | **Topic:** Stage 4.1 — 2-Phase CTS Architecture (`CTS_PHASE1_ONLY` / `CTS_PHASE2`) & Wrap-Up
+* **Why 2 Phases Are Needed:**
+  1. Primary `TritonCTS` stops at cloned `i_clk_inv` (`INV_X1`) cells and skips the `16` downstream `gen_latch_i_clk_gate.U2/ZN` nets (`256` latch sinks each). Calling `clock_tree_synthesis -clk_nets ... -dont_use_dummy_load` buffers all `16` cleanly in `12.94 s` (cutting Setup TNS `-3749.36 -> -15.28 ns`).
+  2. Calling `clock_tree_synthesis` **twice inside the same OpenROAD process** throws `[ERROR CTS-0065]` (*"Normalized values in the LUT should be in the range [1, 1023]"*) because `TritonCTS`'s internal LUT state isn't reset between calls. And spawning a child process inside one `flow.sh` run would get `4_1_cts.json` overwritten by the parent's `-metrics` flag on exit.
+* **How the 2 Phases Work (`orfs_config/flow_scripts/cts.tcl` + `extra_cts.tcl`):**
+  * **Phase 1 (`CTS_PHASE1_ONLY=1`):** Loads `3_place.odb`, runs `repair_clock_inverters` + main `clock_tree_synthesis` (`70` trees) + Pass 1 `detailed_placement` $\rightarrow$ saves **`4_0_cts_main.odb` / `4_0_cts_main.sdc`** and exits cleanly without generating `4_1_cts.odb`.
+  * **Phase 2 (`CTS_PHASE2=1`):** Starts a fresh OpenROAD process, loads `4_0_cts_main.odb` / `.sdc`, runs `extra_cts.tcl` (`16` latch trees with `-dont_use_dummy_load`), legalizes Pass 1, runs **full `repair_timing_helper`** (Setup + Hold), legalizes Pass 2 (`check_placement -verbose`), runs `report_metrics 4 "cts final"`, and writes genuine `4_1_cts.odb`, `4_cts.sdc`, `4_1_cts.json`, `4_cts_final.rpt`, and `4_1_cts.log`.
+* **What Remains in Stage 4:** `4_1_cts.odb` is the **only** compute sub-step in ORFS Stage 4 (`cts`). After Phase 2 finishes: extract `4_*` reports/logs, visually inspect `4_1_cts.odb` in `openroad -gui` (clock tree + timing + density screenshots), and hand off `4_cts.odb` into Stage 5 Routing (`5_1_grt` $\rightarrow$ `5_2_route` $\rightarrow$ `5_3_fillcell`).
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->

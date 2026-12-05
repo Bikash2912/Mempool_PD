@@ -200,6 +200,16 @@ A chronological engineering log of every environment issue, tool error, config d
   * Unlike `i_lookup` (`64` `CG_Inst` trees fed directly by `clk_i`, which `TritonCTS` buffered cleanly), these 16 gates sit behind **`i_clk_inv` (`INV_X1` cloned by `repair_clock_inverters`)**. `TritonCTS` stopped at the inverter, leaving every `U2/ZN` driving **`256` `DLH_X1` latches (`414–435 fF` cap vs. `60.58 fF` limit, `0.87–0.91 ns` slew vs. `0.20 ns` limit)** with **zero buffers** (`+0.82 ns` cell + `+0.31 ns` wire = **`+1.13 ns` late arrival**!).
   * Note: Intrinsic `clk_i period_min` remained **`3.87 ns` (`258.51 MHz`)** — proving logic itself still has nearly `3 ns` of headroom on `6.80 ns` once those 16 clock gates are buffered!
 
+### 25. `2026-12-04 19:55 IST` | Two-Phase `EXTRA_CTS_TCL` Solution & Clean Stage `4_1_cts` Closure ✅
+* **Design Changes**:
+  * Created [`orfs_config/extra_cts.tcl`](../orfs_config/extra_cts.tcl) targeting all `16` derived `gen_latch_clk_vld` clock nets with `clock_tree_synthesis -clk_nets ... -buf_list CLKBUF_X3 -root_buf CLKBUF_X3 -sink_clustering_enable -repair_clock_nets -dont_use_dummy_load`. (`-dont_use_dummy_load` prevents a `Signal 11` segfault in `TritonCTS::placeDummyCell` observed when dummy loads were generated for sub-trees.)
+  * Updated [`orfs_config/config_hier.mk`](../orfs_config/config_hier.mk) (`export EXTRA_CTS_TCL`) and [`orfs_config/flow_scripts/cts.tcl`](../orfs_config/flow_scripts/cts.tcl) to split CTS into **Phase 1** (`CTS_PHASE1_ONLY=1`, main `70` nets) and **Phase 2** (`CTS_PHASE2=1` child process sourcing `EXTRA_CTS_TCL`, then running `repair_timing` + Pass 2 DPL). Launching Phase 2 in a fresh child `openroad` process eliminates `[ERROR CTS-0065]` caused by calling `clock_tree_synthesis` twice in the same process, while preserving `flow.sh` JSON metric emission.
+* **Final Result (`4_1_cts.odb` / SHA1 `d4d9f44b9f8d4f309faf`)**:
+  * **Runtime / Memory:** **`8:32.26` (`512 s`)**, Peak RAM **`1,308 MB`**, **`0` warnings / `0` errors**!
+  * **Phase 2 Sub-Trees:** Buffered all `16` `gen_latch_clk_vld` nets in **`23.39 s`** (`43–52` leaf `CLKBUF_X3` per net, depth `3–3`, `88.88–138.61 µm` avg sink WL).
+  * **Timing Repair (`136 s`):** Setup repaired from `522` endpoints (`-0.073 ns` $\rightarrow$ **`0.000 ns`**, only `7` gates resized, `0` setup buffers); Hold repaired from `4,367` endpoints (`-0.231 ns` $\rightarrow$ **`0.000 ns`**, `3,924` hold buffers).
+  * **Signoff Scorecard:** **`0` Setup (`Fmax = 260.715 MHz`)**, **`0` Hold**, Skew **`0.4195 ns` setup / `0.3625 ns` hold**, **`0` max_slew**, **`0` max_cap**, `3` benign `max_fanout = 17` internal `CLKBUF_X3` leaf sub-buffers (`prefetcher_1`), `100.00%` DPL (`147,182` cells, `42.23%` util), `106.55 mW` total power (`Clock = 10.1 mW`).
+
 ---
 
 *Log maintained continuously alongside [progress_tracker.md](progress_tracker.md).*

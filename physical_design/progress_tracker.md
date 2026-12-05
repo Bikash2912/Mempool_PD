@@ -33,6 +33,7 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
 | **5** | **Config Drift Fix** | `designs/nangate45/mempool_tile/config.mk` & `config_hier.mk` | Commented out `export FLOORPLAN_DEF` (`#export FLOORPLAN_DEF = ...`) because OpenROAD `26Q2` rejects defining both `FLOORPLAN_DEF` and `DIE_AREA`/`CORE_AREA`. |
 | **6** | **Clock Target Fix** | `mempool_tile_wrap.sdc`, `1_synth.sdc`, `config*.mk` | Relaxed clock period from `4.0 ns` (250 MHz) to **`6.8 ns` (147 MHz)** (original MemPool SDC) to eliminate the Resizer rollback loop at `-0.193 ns` WNS during `2_1_floorplan`. |
 | **7** | **Repo Restructure** | Repo Root (`architecture/`, `physical_design/`, `orfs_config/`, `design_source/`, `macros/`, `verification/`) | Unwrapped double nesting, deduplicated `62+ MB` of redundant logs/DEFs/SDCs, renamed `DIAGRAMS/` $\rightarrow$ `architecture/`, removed `CHECKSUMS/` & empty `LOCAL_MODIFICATIONS/`, unified lowercase naming & verified `134/134` links. |
+| **8** | **Two-Phase CTS Fix** | `orfs_config/extra_cts.tcl`, `config_hier.mk`, `flow_scripts/cts.tcl` | Added 2-phase `EXTRA_CTS_TCL` sub-process CTS for `16` derived `gen_latch_clk_vld` clock gates (avoiding `CTS-0065` & `placeDummyCell` segfault via `-dont_use_dummy_load`), slashing setup violations `7,903 -> 522 -> 0` and runtime to `8:32.26`. |
 
 ---
 
@@ -124,17 +125,19 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
 
 ---
 
-## 4. Current Status & Next Steps (`2026-12-04 12:02 IST`)
+## 4. Current Status & Next Steps (`2026-12-04 20:00 IST`)
 
-* **Stages 1, 2, and 3 (`3_1`–`3_5` + `3_place.odb` wrapped) are 100% COMPLETE & GUI-Verified ✅**
-* **Currently Running — Stage 4.1 (`4_1_cts.odb`):**
-  1. `TritonCTS` (`24.49 s`, `70` clock nets w/ `CLKBUF_X3`) + Pass 1 `detailed_placement` (`142,447` cells, `41.8%` util, `0` failures) **complete**.
-  2. `repair_timing` actively closing **`7,903`** post-CTS setup endpoints (`WNS -0.938 -> -0.735 ns` at `Iter 110*`; wait for completion + Pass 2 DPL + `4_1_cts.odb` write).
+* **Stages 1, 2, 3 (`3_place.odb`), and 4.1 (`4_1_cts.odb`) are COMPLETE & Timing/DRC CLOSED ✅**
+  * Stage `4_1_cts.odb` finished in **`8:32.26`** (`0` Setup viols / `260.715 MHz` Fmax, `0` Hold viols w/ `3,924` hold bufs, `0.42 ns` skew, `0` slew/cap viols, `100.00%` DPL on `147,182` cells, `42.23%` util, `106.55 mW` power).
+* **Immediate Next Steps:**
+  1. Visually inspect `4_1_cts.odb` in `openroad -gui` (`gui_4_1_cts.odb`) & save Clock Tree / Hold Buffer screenshots into [`stage4_cts/images/`](stage4_cts/images/).
+  2. Handoff `4_1_cts.odb` $\rightarrow$ `4_cts.odb` (`make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/4_cts.odb`) and launch **Stage 5 (`route`: `5_1_grt` $\rightarrow$ `5_2_route` $\rightarrow$ `5_3_fillcell`)**.
 
 ---
 
-### 🔄 Stage 4: Clock Tree Synthesis (`cts` — *Running Live (`repair_timing Iter 110*`)*)
-- [ ] **Step 4.1: `TritonCTS` + Post-CTS Setup/Hold Repair (`4_1_cts.odb`)** ([Chapter 4.1 Guide](stage4_cts/chapter_4_1_cts.md)) — *`TritonCTS` & DPL Pass 1 done; `repair_timing` running*
+### ✅ Stage 4: Clock Tree Synthesis (`cts` — *`4_1_cts.odb` CLOSED; Pending GUI Screenshots*)
+- [x] **Step 4.1: Two-Phase `TritonCTS` + Post-CTS Setup/Hold Closure (`4_1_cts.odb`)** ([Chapter 4.1 Guide](stage4_cts/chapter_4_1_cts.md)) — *`0` Setup (`260.7 MHz`), `0` Hold (`3,924` bufs), `0.42 ns` skew, `0` slew/cap DRVs, `8:32.26`*
 ### ⏳ Upcoming Stages
+- [ ] **Step 4.2: GUI Verification (`gui_4_1_cts.odb`) & Stage 4 Handoff (`4_cts.odb`)**
 - [ ] **Stage 5**: Global & Detailed Routing (`route`) + Congestion & DRC inspection
 - [ ] **Stage 6**: Final Signoff Timing, Parasitics & KLayout GDSII Export (`finish`)
