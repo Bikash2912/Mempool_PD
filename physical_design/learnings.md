@@ -1151,4 +1151,19 @@ Yes — you nailed the exact sequence! After Stage 3 Placement (`3_4_resize` $\r
   * **Phase 2 (`CTS_PHASE2=1`):** Starts a fresh OpenROAD process, loads `4_0_cts_main.odb` / `.sdc`, runs `extra_cts.tcl` (`16` latch trees with `-dont_use_dummy_load`), legalizes Pass 1, runs **full `repair_timing_helper`** (Setup + Hold), legalizes Pass 2 (`check_placement -verbose`), runs `report_metrics 4 "cts final"`, and writes genuine `4_1_cts.odb`, `4_cts.sdc`, `4_1_cts.json`, `4_cts_final.rpt`, and `4_1_cts.log`.
 * **What Remains in Stage 4:** `4_1_cts.odb` is the **only** compute sub-step in ORFS Stage 4 (`cts`). After Phase 2 finishes: extract `4_*` reports/logs, visually inspect `4_1_cts.odb` in `openroad -gui` (clock tree + timing + density screenshots), and hand off `4_cts.odb` into Stage 5 Routing (`5_1_grt` $\rightarrow$ `5_2_route` $\rightarrow$ `5_3_fillcell`).
 
+### Q52: Why does OpenROAD GUI need `.lib`, `.sdc`, and `setRC.tcl` alongside a single `.odb` file?
+* **Date / Time:** `2026-12-05 12:56 IST` | **Topic:** OpenDB Architecture — What `.odb` Stores vs. External Timing/RC Collateral
+* **Answer:** You CAN run **`read_db ./results/nangate45/mempool_tile/hier/4_1_cts.odb`** all by itself if you only want to inspect **physical layout** (SRAMs, rows, `CLKBUF_X3` cells, hold buffers, PDN stripes, and net connectivity). However, `.odb` intentionally does **not** bake in timing/electrical corner models so one database stays small and reusable across multiple corners:
+  1. **`read_liberty` (`×3` `.lib` files):** Supplies transistor **nanosecond cell delays, slew/cap limits, and switching power tables** for Nangate45 standard cells + `256x32` & `64x64` SRAMs (without `.lib`, OpenROAD throws `STA-2141` in Timing/CTS views).
+  2. **`read_sdc` (`4_cts.sdc`):** Supplies the **`6.80 ns` clock period, `set_propagated_clock`, I/O budgets, and uncertainty**.
+  3. **`setRC.tcl` + `estimate_parasitics -placement`:** Supplies metal **wire resistance/capacitance per micron** (`M2..M10`) and recomputes pre-route Steiner wire RC in RAM so **Clock Tree Viewer**, **Timing Path**, and `report_clock_skew` display exact `0.00 ns` / `0.42 ns` delays.
+  * *(Shortcut: running `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk gui_4_1_cts.odb` automatically executes those exact Tcl commands inside `openroad -gui`.)*
+
+### Q53: Why does `Nets -> Clock` show empty black space on `4_1_cts.odb` before Stage 5 routing?
+* **Date / Time:** `2026-12-05 22:59 IST` | **Topic:** Stage 4 GUI — Logical CTS Netlist vs. Physical Metal Wires (`Clock Tree Viewer`)
+* **Answer:** Inside Stage 4 (`4_1_cts.odb`), **`TritonCTS` has placed all clock buffers (`CLKBUF_X3`) and built the logical clock tree, NOT the physical `metal4–metal10` wire rectangles (`dbWire`)** — physical wires are drawn in **Stage 5 (`global_route` / `detail_route`)**! That is why turning on `Nets -> Clock` with `Instances` off only shows the tiny red `clk_i` boundary port triangle at `X = 0` and the `20` SRAM outlines.
+* **How to Inspect CTS Visually in Stage 4:**
+  1. **Windows $\rightarrow$ Clock Tree Viewer** (click **Update**): Draws the actual H-tree graph, buffer levels (`3–7`), and **`0.42 ns` skew** across all clock domains.
+  2. **Heat Maps (`Placement Density`, `Power Density`, `Estimated Congestion`):** Already captured & verified (`42.23%` smooth stdcell density, expected core/I-cache power warm spots, and clean crossbar/SRAM congestion estimates ready for `5_1_grt`).
+
 <!-- NEW ENTRIES GO BELOW THIS LINE -->

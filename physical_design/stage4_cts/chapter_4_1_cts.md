@@ -101,3 +101,12 @@ Up through Stage 3 (`3_place.odb`), **`clk_i` was still ONE giant unbuffered wir
      * **`0` `max_cap` violations** (`cts__timing__drv__max_cap = 0`).
      * **`3` `max_fanout` flags (`17` vs `16` SDC limit, `-1` slack):** All 3 are benign internal `CLKBUF_X3` leaf sub-buffers (`clkbuf_2_3__f_i_tile/.../gen_prefetcher_1__i_snitch_icache_l0.gen_array_{0,1,2}__gen_latch_clk_vld/Z`) driving `17` `DLH_X1` latches with **zero slew or capacitance violations**.
    * **Power (`106.55 mW` Total):** Sequential `18.3 mW` (`17.2%`) | Combinational `47.5 mW` (`44.6%`) | Clock Tree **`10.1 mW` (`9.4%`)** | SRAM Macros `30.6 mW` (`28.7%`) (`52.6%` internal, `33.2%` switching, `14.1%` leakage).
+
+---
+
+## 6. Visual GUI Inspection (`4_1_cts.odb` Heatmaps — `2026-12-05 22:59 IST`)
+
+* **[Placement Density](images/step4_1_placement_density.jpg):** Uniform cyan/light-green stdcell distribution (`42.23%` total util) even after inserting `CLKBUF_X3` trees and `3,924` hold buffers; wide open right-edge margin and unobstructed SRAM channels.
+* **[Power Density](images/step4_1_power_density.jpg):** Warm zones track the active Snitch core + I-cache cluster (`106.55 mW` total, `9.4%` clock).
+* **[Estimated Congestion](images/step4_1_estimated_congestion.jpg):** Shows trial routing demand across the central crossbar and `2×2` I-cache channels prior to `FastRoute` (`5_1_grt`) track spreading in Stage 5.
+* *(Note: Unrouted `Clock` nets appear only as flylines / inside **Clock Tree Viewer** during Stage 4 because physical `metal4–metal10` wire geometries are not generated until Stage 5 `route`.)*
