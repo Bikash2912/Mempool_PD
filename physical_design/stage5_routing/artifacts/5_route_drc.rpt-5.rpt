@@ -1,0 +1,24 @@
+violation type: Short
+	srcs: net:i_tile/net20686 net:i_tile/net22835
+	bbox = (694.8900, 378.5250) - (694.9600, 378.5950) on Layer metal2
+violation type: Short
+	srcs: net:i_tile/bank_resp_payload_1__rdata__data__29_ net:i_tile/i_local_resp_interco.gen_outs_3__i_rr_arb_tree.n913
+	bbox = (693.9400, 378.4550) - (694.0100, 378.5250) on Layer metal3
+violation type: Short
+	srcs: net:i_tile/i_local_resp_interco.gen_outs_3__i_rr_arb_tree.n912 net:i_tile/i_local_resp_interco.gen_outs_7__i_rr_arb_tree.n864
+	bbox = (695.0200, 378.4550) - (695.0900, 378.5250) on Layer metal3
+violation type: Short
+	srcs: net:i_tile/bank_resp_payload_1__rdata__data__29_ net:i_tile/i_local_resp_interco.gen_outs_7__i_rr_arb_tree.n864
+	bbox = (695.0450, 378.0350) - (695.0900, 378.1050) on Layer metal3
+violation type: Short
+	srcs: net:i_tile/i_local_resp_interco.gen_outs_3__i_rr_arb_tree.n912 net:i_tile/i_local_resp_interco.gen_outs_7__i_rr_arb_tree.n864
+	bbox = (695.0800, 378.4550) - (695.0900, 378.5250) on Layer metal3
+violation type: Short
+	srcs: net:i_tile/i_local_resp_interco.gen_outs_3__i_rr_arb_tree.n912 net:i_tile/i_local_resp_interco.gen_outs_7__i_rr_arb_tree.n864
+	bbox = (695.0800, 378.4550) - (695.0900, 378.6650) on Layer metal3
+violation type: Short
+	srcs: net:i_tile/i_local_resp_interco.gen_outs_3__i_rr_arb_tree.n912 net:i_tile/i_local_resp_interco.gen_outs_7__i_rr_arb_tree.n864
+	bbox = (695.0800, 378.5950) - (695.0900, 378.6650) on Layer metal3
+violation type: Metal Spacing
+	srcs: net:i_tile/net20686 net:i_tile/net21061
+	bbox = (695.0800, 378.5950) - (695.1500, 378.6300) on Layer metal2

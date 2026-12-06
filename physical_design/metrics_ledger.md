@@ -1,7 +1,7 @@
 # MemPool Tile — Master Numerical Metrics Ledger (Stages 1–6)
 
 **Design:** `mempool_tile_wrap` (`nangate45`, `1000 × 1000 µm` Die, `6.8 ns` / `147 MHz` Clock)  
-**Last Updated:** `2026-12-06 10:32 IST` *(Added `5_1_grt` Global Route metrics from `5_1_grt.json` & `5_global_route.rpt`!)*
+**Last Updated:** `2026-12-06 13:27 IST` *(Added `5_2_route` Detailed Route zero-DRC metrics from `5_2_route.json` & `5_2_route.log`!)*
 
 > This single ledger preserves **every numerical measurement** captured across all ORFS stages so nothing gets lost between logs and chapter markdowns.
 
@@ -23,6 +23,7 @@
 | **3.5 Detail Place** | `3_5_place_dp.odb` | `958,861.64` (`0` violations) | `138,140` legal (`0.9µm` avg) | **`395,902`** / `41.3%` | **`0.000`** / **`259.92 MHz`** | `-0.0353` / **`95.19 mW`** | **`178 s`** / **`1,147 MB`** |
 | **4.1 CTS (2-Phase)** | `4_1_cts.odb` | `958,861.64` (`0` DPL viols) | `147,182` legal (`0.1µm` avg) | **`404,918`** / `42.2%` | **`0.000`** / **`260.715 MHz`** | **`0.000`** / **`106.55 mW`** | **`512 s`** / **`1,308 MB`** |
 | **5.1 Global Route** | `5_1_grt.odb` | `28.73%` track usage (`0` overflow) | `147,661` legal (`+370` hold) | **`405,596`** / `42.3%` | **`0.000`** / **`259.00 MHz`** | `-0.012` (`2`) / **`110.01 mW`** | **`1,304 s`** / **`2,931 MB`** |
+| **5.2 Detail Route** | `5_2_route.odb` | **`0` DRCs (`6` iters) / `0` antennas** | `3.97 m` wire / `1,050,577` vias | **`405,596`** / `42.3%` | *(SPEF STA in Stage 6)* | *(SPEF STA in Stage 6)* | **`5,585 s`** / **`4,479 MB`** |
 
 ---
 
@@ -112,3 +113,11 @@
   * `repair_timing`: Closed `2,641` setup endpoints (`-0.565 -> 0.000 ns`, `254` resized, `1` buf) + `365` hold endpoints (`-0.072 -> 0.000 ns`, **`370` hold buffers**, `+0.1%` area).
   * Pass 2 DPL: **`147,661` legal cells (`100.00%`, `0` failures)**; **`0` antenna violations** (`0` diodes).
 * **Final `5_1_grt.json` / `5_global_route.rpt`:** Setup **`WNS = 0.00 ns`, `TNS = 0.00 ns`, `Fmax = 259.00 MHz`** | Hold `WNS = -0.0120 ns` (`-12 ps`, `2` endpoints post-incremental re-route) | Skew **`0.4983 ns` setup / `0.4255 ns` hold** | DRVs `1` slew / `1` cap (`U58/Z`), `3` fanout (`17 vs 16`) | Area **`405,596 µm²` (`42.30%` util)** (`155,627` insts, `151,429` nets) | Power **`110.01 mW`** (`18.4` seq, `50.5` comb, `10.4` clk, `30.6` macro) | **`21:44.51` (`1,304 s`)**, **`2,931 MB` RAM**, SHA1 `07a3b23fa80ba01650e5`.
+
+### Stage 5.2 — Detailed Routing & DRC Closure (`5_2_route.odb`)
+* **Pin Access & Track Assignment (`5_2_route.log`):** `pin_access` `05:59` (`1,453.78 MB` peak); Track assignment `02:06` (`490,319` V + `731,326` H wires in `7` `frboxes`, `3,656.74 MB` peak).
+* **TritonRoute Convergence (`151,427` signal nets, `6` iters):** `38,872` (Iter 0, `22:28`) $\rightarrow$ `13,035` (Iter 1, `30:14`) $\rightarrow$ `11,625` (Iter 2, `20:27`) $\rightarrow$ `404` (Iter 3, `08:13`) $\rightarrow$ `50` (Iter 4, `00:34`) $\rightarrow$ `8` (Iter 5, `00:15`) $\rightarrow$ **`0` DRCs (Iter 6, `<1 s`)**!
+* **Final Physical Geometry (`5_2_route.json` & `5_2_route.log`):**
+  * **Total Wirelength:** **`3,966,031 µm` (`3.97 m`)** (`M1 = 0`, `M2 = 881,107`, `M3 = 1,230,438`, `M4 = 678,645`, `M5 = 644,648`, `M6 = 388,916`, `M7 = 96,357`, `M8 = 26,638`, `M9 = 18,560`, `M10 = 716 µm`).
+  * **Total Vias:** **`1,050,577` single-cut vias** (`M1→2: 472,485`, `M2→3: 463,757`, `M3→4: 67,471`, `M4→5: 30,937`, `M5→6: 12,702`, `M6→7: 2,276`, `M7→8: 640`, `M8→9: 297`, `M9→10: 12`).
+  * **Signoff Checks:** **`0` DRC violations** (`5_route_drc.rpt` `0 B`), **`0` antenna net/pin violations** (`0` diodes, `drt_antennas.log` `0 B`), **`405,596 µm²` (`42%` util)**, **`0` errors**, **`1:33:05.98` (`5,585 s`)**, **`4,479 MB` RAM**, SHA1 `c0fac9cccd570430a187`.

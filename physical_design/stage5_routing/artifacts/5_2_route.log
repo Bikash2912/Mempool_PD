@@ -1,0 +1,1497 @@
+OpenROAD 26Q2-2270-g4c26918f5a 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 4 thread(s).
+read_liberty /ORFS/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_liberty ./designs/nangate45/mempool_tile/fakeram45_256x32.lib
+read_liberty ./designs/nangate45/mempool_tile/fakeram45_64x64.lib
+read_db ./results/nangate45/mempool_tile/hier/5_1_grt.odb
+Took 5 seconds: read_db ./results/nangate45/mempool_tile/hier/5_1_grt.odb
+read_sdc ./results/nangate45/mempool_tile/hier/5_1_grt.sdc
+source /ORFS/flow/platforms/nangate45/setRC.tcl
+[WARNING STA-0450] virtual clock vclk_i can not be propagated.
+detailed_route -output_drc ./reports/nangate45/mempool_tile/hier/5_route_drc.rpt -output_maze ./results/nangate45/mempool_tile/hier/maze.log -droute_end_iter 64 -verbose 1 -drc_report_iter_step 5
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                2000
+Number of layers:     21
+Number of macros:     137
+Number of vias:       44
+Number of viarulegen: 19
+
+[INFO DRT-0150] Reading design.
+
+Design:                   mempool_tile_wrap
+Die area:                 ( 0 0 ) ( 2000000 2000000 )
+Number of track patterns: 20
+Number of DEF vias:       0
+Number of components:     155627
+Number of terminals:      1274
+Number of snets:          2
+Number of nets:           151427
+
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_0__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_10__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_11__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_12__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_13__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_14__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_1__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_2__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_3__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_4__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_5__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_6__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_7__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/w_mask_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/rd_out[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[9] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[11] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[13] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[15] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[17] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[19] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[21] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[23] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[25] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[27] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[29] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/wd_in[31] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/addr_in[1] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/addr_in[3] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/addr_in[5] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/addr_in[7] has no pins on routing grid
+[WARNING DRT-0418] Term i_tile/gen_banks_9__mem_bank/genblk1_sram_instance/ce_in has no pins on routing grid
+[INFO DRT-0167] List of default vias:
+  Layer via2
+    default via: via2_5
+  Layer via3
+    default via: via3_2
+  Layer via4
+    default via: via4_0
+  Layer via5
+    default via: via5_0
+  Layer via6
+    default via: via6_0
+  Layer via7
+    default via: via7_0
+  Layer via8
+    default via: via8_0
+  Layer via9
+    default via: via9_0
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+  Complete 100000 instances.
+[INFO DRT-0164] Number of unique instances = 164.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0018]   Complete 100000 insts.
+[INFO DRT-0024]   Complete active.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete metal1.
+[INFO DRT-0024]   Complete via1.
+[INFO DRT-0024]   Complete metal2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete metal3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete metal4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete metal5.
+[INFO DRT-0024]   Complete via5.
+[INFO DRT-0024]   Complete metal6.
+[INFO DRT-0024]   Complete via6.
+[INFO DRT-0024]   Complete metal7.
+[INFO DRT-0024]   Complete via7.
+[INFO DRT-0024]   Complete metal8.
+[INFO DRT-0024]   Complete via8.
+[INFO DRT-0024]   Complete metal9.
+[INFO DRT-0024]   Complete via9.
+[INFO DRT-0024]   Complete metal10.
+[INFO DRT-0033] active shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] metal1 shape region query size = 2518144.
+[INFO DRT-0033] via1 shape region query size = 32478.
+[INFO DRT-0033] metal2 shape region query size = 21672.
+[INFO DRT-0033] via2 shape region query size = 32478.
+[INFO DRT-0033] metal3 shape region query size = 26724.
+[INFO DRT-0033] via3 shape region query size = 32478.
+[INFO DRT-0033] metal4 shape region query size = 23850.
+[INFO DRT-0033] via4 shape region query size = 41118.
+[INFO DRT-0033] metal5 shape region query size = 18186.
+[INFO DRT-0033] via5 shape region query size = 43878.
+[INFO DRT-0033] metal6 shape region query size = 7244.
+[INFO DRT-0033] via6 shape region query size = 13808.
+[INFO DRT-0033] metal7 shape region query size = 2377.
+[INFO DRT-0033] via7 shape region query size = 0.
+[INFO DRT-0033] metal8 shape region query size = 0.
+[INFO DRT-0033] via8 shape region query size = 0.
+[INFO DRT-0033] metal9 shape region query size = 0.
+[INFO DRT-0033] via9 shape region query size = 0.
+[INFO DRT-0033] metal10 shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 1000 pins.
+[INFO DRT-0076]   Complete 2000 pins.
+[INFO DRT-0078]   Complete 2164 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0081]   Complete 154 unique inst patterns.
+[INFO DRT-0082]   Complete 10000 groups.
+[INFO DRT-0082]   Complete 20000 groups.
+[INFO DRT-0082]   Complete 30000 groups.
+[INFO DRT-0082]   Complete 40000 groups.
+[INFO DRT-0082]   Complete 50000 groups.
+[INFO DRT-0082]   Complete 60000 groups.
+[INFO DRT-0082]   Complete 70000 groups.
+[INFO DRT-0084]   Complete 79813 groups.
+#scanned instances     = 155627
+#unique  instances     = 164
+#stdCellGenAp          = 4983
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 3487
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 468549
+#instTermValidViaApCnt = 0
+#macroGenAp            = 1981
+#macroValidPlanarAp    = 1981
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:23:44, elapsed time = 00:05:59, memory = 1388.16 (MB), peak = 1453.78 (MB)
+[INFO DRT-0156] guideIn read 100000 guides.
+[INFO DRT-0156] guideIn read 200000 guides.
+[INFO DRT-0156] guideIn read 300000 guides.
+[INFO DRT-0156] guideIn read 400000 guides.
+[INFO DRT-0156] guideIn read 500000 guides.
+[INFO DRT-0156] guideIn read 600000 guides.
+[INFO DRT-0156] guideIn read 700000 guides.
+[INFO DRT-0156] guideIn read 800000 guides.
+[INFO DRT-0156] guideIn read 900000 guides.
+[INFO DRT-0156] guideIn read 1000000 guides.
+
+[INFO DRT-0157] Number of guides:     1234808
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 350 STEP 5700 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 350 STEP 5700 ;
+[INFO DRT-0026]   Complete 100000 origin guides.
+[INFO DRT-0026]   Complete 200000 origin guides.
+[INFO DRT-0026]   Complete 300000 origin guides.
+[INFO DRT-0026]   Complete 400000 origin guides.
+[INFO DRT-0026]   Complete 500000 origin guides.
+[INFO DRT-0026]   Complete 600000 origin guides.
+[INFO DRT-0026]   Complete 700000 origin guides.
+[INFO DRT-0026]   Complete 800000 origin guides.
+[INFO DRT-0026]   Complete 900000 origin guides.
+[INFO DRT-0027]   Complete 1000000 origin guides.
+[INFO DRT-0028]   Complete active.
+[INFO DRT-0028]   Complete Fr_VIA.
+[INFO DRT-0028]   Complete metal1.
+[INFO DRT-0028]   Complete via1.
+[INFO DRT-0028]   Complete metal2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete metal3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete metal4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete metal5.
+[INFO DRT-0028]   Complete via5.
+[INFO DRT-0028]   Complete metal6.
+[INFO DRT-0028]   Complete via6.
+[INFO DRT-0028]   Complete metal7.
+[INFO DRT-0028]   Complete via7.
+[INFO DRT-0028]   Complete metal8.
+[INFO DRT-0028]   Complete via8.
+[INFO DRT-0028]   Complete metal9.
+[INFO DRT-0028]   Complete via9.
+[INFO DRT-0028]   Complete metal10.
+  complete 100000 nets.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0029]   Complete 100000 nets (guide).
+[INFO DRT-0035]   Complete active (guide).
+[INFO DRT-0035]   Complete Fr_VIA (guide).
+[INFO DRT-0035]   Complete metal1 (guide).
+[INFO DRT-0035]   Complete via1 (guide).
+[INFO DRT-0035]   Complete metal2 (guide).
+[INFO DRT-0035]   Complete via2 (guide).
+[INFO DRT-0035]   Complete metal3 (guide).
+[INFO DRT-0035]   Complete via3 (guide).
+[INFO DRT-0035]   Complete metal4 (guide).
+[INFO DRT-0035]   Complete via4 (guide).
+[INFO DRT-0035]   Complete metal5 (guide).
+[INFO DRT-0035]   Complete via5 (guide).
+[INFO DRT-0035]   Complete metal6 (guide).
+[INFO DRT-0035]   Complete via6 (guide).
+[INFO DRT-0035]   Complete metal7 (guide).
+[INFO DRT-0035]   Complete via7 (guide).
+[INFO DRT-0035]   Complete metal8 (guide).
+[INFO DRT-0035]   Complete via8 (guide).
+[INFO DRT-0035]   Complete metal9 (guide).
+[INFO DRT-0035]   Complete via9 (guide).
+[INFO DRT-0035]   Complete metal10 (guide).
+[INFO DRT-0036] active guide region query size = 0.
+[INFO DRT-0036] FR_VIA guide region query size = 0.
+[INFO DRT-0036] metal1 guide region query size = 389652.
+[INFO DRT-0036] via1 guide region query size = 0.
+[INFO DRT-0036] metal2 guide region query size = 334233.
+[INFO DRT-0036] via2 guide region query size = 0.
+[INFO DRT-0036] metal3 guide region query size = 199400.
+[INFO DRT-0036] via3 guide region query size = 0.
+[INFO DRT-0036] metal4 guide region query size = 46920.
+[INFO DRT-0036] via4 guide region query size = 0.
+[INFO DRT-0036] metal5 guide region query size = 22597.
+[INFO DRT-0036] via5 guide region query size = 0.
+[INFO DRT-0036] metal6 guide region query size = 6872.
+[INFO DRT-0036] via6 guide region query size = 0.
+[INFO DRT-0036] metal7 guide region query size = 1290.
+[INFO DRT-0036] via7 guide region query size = 0.
+[INFO DRT-0036] metal8 guide region query size = 433.
+[INFO DRT-0036] via8 guide region query size = 0.
+[INFO DRT-0036] metal9 guide region query size = 148.
+[INFO DRT-0036] via9 guide region query size = 0.
+[INFO DRT-0036] metal10 guide region query size = 7.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:12, elapsed time = 00:00:07, memory = 1833.53 (MB), peak = 1833.16 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 388465 vertical wires in 7 frboxes and 613087 horizontal wires in 7 frboxes.
+[INFO DRT-0186] Done with 101854 vertical wires in 7 frboxes and 118239 horizontal wires in 7 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:04:48, elapsed time = 00:02:06, memory = 3565.93 (MB), peak = 3656.74 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:02, elapsed time = 00:00:02, memory = 3566.00 (MB), peak = 3656.74 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:01:27, memory = 3613.12 (MB).
+    Completing 20% with 0 violations.
+    elapsed time = 00:03:29, memory = 3694.01 (MB).
+    Completing 30% with 7699 violations.
+    elapsed time = 00:05:15, memory = 3902.37 (MB).
+    Completing 40% with 7699 violations.
+    elapsed time = 00:07:54, memory = 3982.41 (MB).
+    Completing 50% with 7699 violations.
+    elapsed time = 00:08:53, memory = 4040.54 (MB).
+    Completing 60% with 14889 violations.
+    elapsed time = 00:11:54, memory = 4013.21 (MB).
+    Completing 70% with 14889 violations.
+    elapsed time = 00:13:50, memory = 4055.24 (MB).
+    Completing 80% with 21793 violations.
+    elapsed time = 00:16:45, memory = 4069.27 (MB).
+    Completing 90% with 21793 violations.
+    elapsed time = 00:18:44, memory = 4108.98 (MB).
+    Completing 100% with 28534 violations.
+    elapsed time = 00:21:32, memory = 4341.02 (MB).
+[INFO DRT-0199]   Number of violations = 38872.
+Viol/Layer      metal1   via1 metal2   via2 metal3   via3 metal4   via4 metal5   via5 metal6   via6 metal7   via7
+Cut Spacing          0      3      0     32      0      1      0    108      0     21      0      0      0      0
+Metal Spacing       12      0   2501      0    662      0     29      0    217      0     24      0     57      0
+Recheck            118      0   4802      0   4094      0    463      0    590      0    108      0    163      0
+Short                0     27  18144     19   4322     11    681      3   1307      9    239     21     83      1
+[INFO DRT-0267] cpu time = 01:05:50, elapsed time = 00:22:28, memory = 4317.11 (MB), peak = 4341.43 (MB)
+Total wire length = 3983415 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 907969 um.
+Total wire length on LAYER metal3 = 1233087 um.
+Total wire length on LAYER metal4 = 663762 um.
+Total wire length on LAYER metal5 = 647853 um.
+Total wire length on LAYER metal6 = 389703 um.
+Total wire length on LAYER metal7 = 95362 um.
+Total wire length on LAYER metal8 = 26618 um.
+Total wire length on LAYER metal9 = 18340 um.
+Total wire length on LAYER metal10 = 716 um.
+Total number of vias = 1052334.
+Up-via summary (total 1052334):
+
+------------------
+ active          0
+ metal1     472317
+ metal2     468978
+ metal3      62793
+ metal4      31239
+ metal5      13576
+ metal6       2501
+ metal7        641
+ metal8        277
+ metal9         12
+------------------
+       1052334
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 38872 violations.
+    elapsed time = 00:02:39, memory = 4214.15 (MB).
+    Completing 20% with 38872 violations.
+    elapsed time = 00:05:18, memory = 4115.55 (MB).
+    Completing 30% with 32504 violations.
+    elapsed time = 00:08:26, memory = 4115.41 (MB).
+    Completing 40% with 32504 violations.
+    elapsed time = 00:11:50, memory = 4179.45 (MB).
+    Completing 50% with 32504 violations.
+    elapsed time = 00:13:42, memory = 4151.72 (MB).
+    Completing 60% with 25602 violations.
+    elapsed time = 00:18:18, memory = 4237.05 (MB).
+    Completing 70% with 25602 violations.
+    elapsed time = 00:20:51, memory = 4184.10 (MB).
+    Completing 80% with 19289 violations.
+    elapsed time = 00:23:39, memory = 4261.64 (MB).
+    Completing 90% with 19289 violations.
+    elapsed time = 00:26:08, memory = 4230.20 (MB).
+    Completing 100% with 13035 violations.
+    elapsed time = 00:29:22, memory = 4229.53 (MB).
+[INFO DRT-0199]   Number of violations = 13035.
+Viol/Layer      metal1   via1 metal2   via2 metal3 metal4   via4 metal5   via5 metal6 metal7
+Cut Spacing          0     13      0     23      0      0     21      0      1      0      0
+Metal Spacing       13      0   1865      0    123     12      0     21      0      2      3
+Recheck              0      0     17      0     12      1      0      0      0      0      0
+Short                0      0   9533      2   1084     43      0    188      0     44     14
+[INFO DRT-0267] cpu time = 01:22:42, elapsed time = 00:30:14, memory = 4294.16 (MB), peak = 4341.43 (MB)
+Total wire length = 3968253 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 900487 um.
+Total wire length on LAYER metal3 = 1228175 um.
+Total wire length on LAYER metal4 = 663277 um.
+Total wire length on LAYER metal5 = 645974 um.
+Total wire length on LAYER metal6 = 388961 um.
+Total wire length on LAYER metal7 = 95735 um.
+Total wire length on LAYER metal8 = 26593 um.
+Total wire length on LAYER metal9 = 18332 um.
+Total wire length on LAYER metal10 = 716 um.
+Total number of vias = 1041955.
+Up-via summary (total 1041955):
+
+------------------
+ active          0
+ metal1     472457
+ metal2     460376
+ metal3      62415
+ metal4      30977
+ metal5      12653
+ metal6       2203
+ metal7        591
+ metal8        271
+ metal9         12
+------------------
+       1041955
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 13035 violations.
+    elapsed time = 00:02:48, memory = 4207.20 (MB).
+    Completing 20% with 13035 violations.
+    elapsed time = 00:05:15, memory = 4254.12 (MB).
+    Completing 30% with 12907 violations.
+    elapsed time = 00:08:17, memory = 4200.89 (MB).
+    Completing 40% with 12907 violations.
+    elapsed time = 00:10:47, memory = 4210.45 (MB).
+    Completing 50% with 12907 violations.
+    elapsed time = 00:11:53, memory = 4232.02 (MB).
+    Completing 60% with 12414 violations.
+    elapsed time = 00:14:30, memory = 4299.34 (MB).
+    Completing 70% with 12414 violations.
+    elapsed time = 00:16:01, memory = 4271.74 (MB).
+    Completing 80% with 11974 violations.
+    elapsed time = 00:17:00, memory = 4290.29 (MB).
+    Completing 90% with 11974 violations.
+    elapsed time = 00:18:43, memory = 4318.00 (MB).
+    Completing 100% with 11625 violations.
+    elapsed time = 00:19:47, memory = 4294.98 (MB).
+[INFO DRT-0199]   Number of violations = 11625.
+Viol/Layer      metal1   via1 metal2   via2 metal3 metal4   via4 metal5 metal6 metal7
+Cut Spacing          0     16      0     22      0      0     18      0      0      0
+Metal Spacing       11      0   1724      0    145     10      0      9      3      3
+Recheck              0      0      0      0      4      1      0      0      0      0
+Short                0      0   8486      0    911     30      0    185     47      0
+[INFO DRT-0267] cpu time = 01:01:37, elapsed time = 00:20:27, memory = 4346.20 (MB), peak = 4426.96 (MB)
+Total wire length = 3964879 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 898864 um.
+Total wire length on LAYER metal3 = 1227214 um.
+Total wire length on LAYER metal4 = 662741 um.
+Total wire length on LAYER metal5 = 645834 um.
+Total wire length on LAYER metal6 = 388833 um.
+Total wire length on LAYER metal7 = 95822 um.
+Total wire length on LAYER metal8 = 26518 um.
+Total wire length on LAYER metal9 = 18333 um.
+Total wire length on LAYER metal10 = 716 um.
+Total number of vias = 1038408.
+Up-via summary (total 1038408):
+
+------------------
+ active          0
+ metal1     472449
+ metal2     457333
+ metal3      62254
+ metal4      30750
+ metal5      12571
+ metal6       2180
+ metal7        592
+ metal8        267
+ metal9         12
+------------------
+       1038408
+
+
+[INFO DRT-0195] Start 3rd optimization iteration.
+    Completing 10% with 11625 violations.
+    elapsed time = 00:00:58, memory = 4270.45 (MB).
+    Completing 20% with 11625 violations.
+    elapsed time = 00:01:52, memory = 4316.53 (MB).
+    Completing 30% with 8694 violations.
+    elapsed time = 00:02:38, memory = 4329.09 (MB).
+    Completing 40% with 8694 violations.
+    elapsed time = 00:03:25, memory = 4336.67 (MB).
+    Completing 50% with 8694 violations.
+    elapsed time = 00:03:47, memory = 4343.99 (MB).
+    Completing 60% with 6186 violations.
+    elapsed time = 00:04:52, memory = 4352.54 (MB).
+    Completing 70% with 6186 violations.
+    elapsed time = 00:05:50, memory = 4346.39 (MB).
+    Completing 80% with 3215 violations.
+    elapsed time = 00:06:33, memory = 4294.66 (MB).
+    Completing 90% with 3215 violations.
+    elapsed time = 00:07:23, memory = 4300.52 (MB).
+    Completing 100% with 404 violations.
+    elapsed time = 00:08:03, memory = 4289.41 (MB).
+[INFO DRT-0199]   Number of violations = 404.
+Viol/Layer      metal2   via2 metal3 metal4 metal5 metal6
+Cut Spacing          0      6      0      0      0      0
+Metal Spacing       89      0     12      1      0      1
+Short              219      2     41      0     25      8
+[INFO DRT-0267] cpu time = 00:27:05, elapsed time = 00:08:13, memory = 4312.69 (MB), peak = 4426.96 (MB)
+Total wire length = 3966037 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 881467 um.
+Total wire length on LAYER metal3 = 1230456 um.
+Total wire length on LAYER metal4 = 678248 um.
+Total wire length on LAYER metal5 = 644904 um.
+Total wire length on LAYER metal6 = 388945 um.
+Total wire length on LAYER metal7 = 96218 um.
+Total wire length on LAYER metal8 = 26617 um.
+Total wire length on LAYER metal9 = 18461 um.
+Total wire length on LAYER metal10 = 716 um.
+Total number of vias = 1050419.
+Up-via summary (total 1050419):
+
+------------------
+ active          0
+ metal1     472484
+ metal2     463701
+ metal3      67395
+ metal4      30924
+ metal5      12710
+ metal6       2270
+ metal7        630
+ metal8        293
+ metal9         12
+------------------
+       1050419
+
+
+[INFO DRT-0195] Start 4th optimization iteration.
+    Completing 10% with 404 violations.
+    elapsed time = 00:00:03, memory = 4314.29 (MB).
+    Completing 20% with 404 violations.
+    elapsed time = 00:00:08, memory = 4314.30 (MB).
+    Completing 30% with 291 violations.
+    elapsed time = 00:00:09, memory = 4314.34 (MB).
+    Completing 40% with 291 violations.
+    elapsed time = 00:00:13, memory = 4314.69 (MB).
+    Completing 50% with 291 violations.
+    elapsed time = 00:00:14, memory = 4314.69 (MB).
+    Completing 60% with 196 violations.
+    elapsed time = 00:00:19, memory = 4314.77 (MB).
+    Completing 70% with 196 violations.
+    elapsed time = 00:00:23, memory = 4314.78 (MB).
+    Completing 80% with 116 violations.
+    elapsed time = 00:00:25, memory = 4314.84 (MB).
+    Completing 90% with 116 violations.
+    elapsed time = 00:00:28, memory = 4314.84 (MB).
+    Completing 100% with 50 violations.
+    elapsed time = 00:00:31, memory = 4314.88 (MB).
+[INFO DRT-0199]   Number of violations = 50.
+Viol/Layer      metal2   via2 metal3 metal5 metal6
+Cut Spacing          0      2      0      0      0
+Metal Spacing        8      0      3      0      1
+Short               16      0      8      6      6
+[INFO DRT-0267] cpu time = 00:01:46, elapsed time = 00:00:34, memory = 4314.91 (MB), peak = 4426.96 (MB)
+Total wire length = 3966024 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 881114 um.
+Total wire length on LAYER metal3 = 1230444 um.
+Total wire length on LAYER metal4 = 678633 um.
+Total wire length on LAYER metal5 = 644858 um.
+Total wire length on LAYER metal6 = 388924 um.
+Total wire length on LAYER metal7 = 96255 um.
+Total wire length on LAYER metal8 = 26618 um.
+Total wire length on LAYER metal9 = 18458 um.
+Total wire length on LAYER metal10 = 716 um.
+Total number of vias = 1050557.
+Up-via summary (total 1050557):
+
+------------------
+ active          0
+ metal1     472484
+ metal2     463762
+ metal3      67468
+ metal4      30927
+ metal5      12709
+ metal6       2272
+ metal7        630
+ metal8        293
+ metal9         12
+------------------
+       1050557
+
+
+[INFO DRT-0195] Start 5th guides tiles iteration.
+    Completing 10% with 50 violations.
+    elapsed time = 00:00:00, memory = 4336.00 (MB).
+    Completing 20% with 50 violations.
+    elapsed time = 00:00:01, memory = 4445.03 (MB).
+    Completing 30% with 50 violations.
+    elapsed time = 00:00:07, memory = 4339.12 (MB).
+    Completing 40% with 50 violations.
+    elapsed time = 00:00:11, memory = 4226.20 (MB).
+    Completing 50% with 32 violations.
+    elapsed time = 00:00:11, memory = 4226.25 (MB).
+    Completing 60% with 32 violations.
+    elapsed time = 00:00:12, memory = 4357.31 (MB).
+    Completing 70% with 32 violations.
+    elapsed time = 00:00:12, memory = 4357.31 (MB).
+    Completing 80% with 32 violations.
+    elapsed time = 00:00:12, memory = 4357.31 (MB).
+    Completing 90% with 32 violations.
+    elapsed time = 00:00:13, memory = 4226.55 (MB).
+    Completing 100% with 8 violations.
+    elapsed time = 00:00:14, memory = 4226.59 (MB).
+[INFO DRT-0199]   Number of violations = 8.
+Viol/Layer      metal2 metal3
+Metal Spacing        1      0
+Short                1      6
+[INFO DRT-0267] cpu time = 00:00:21, elapsed time = 00:00:15, memory = 4231.32 (MB), peak = 4479.40 (MB)
+Total wire length = 3966032 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 881110 um.
+Total wire length on LAYER metal3 = 1230442 um.
+Total wire length on LAYER metal4 = 678642 um.
+Total wire length on LAYER metal5 = 644646 um.
+Total wire length on LAYER metal6 = 388916 um.
+Total wire length on LAYER metal7 = 96357 um.
+Total wire length on LAYER metal8 = 26638 um.
+Total wire length on LAYER metal9 = 18560 um.
+Total wire length on LAYER metal10 = 716 um.
+Total number of vias = 1050573.
+Up-via summary (total 1050573):
+
+------------------
+ active          0
+ metal1     472485
+ metal2     463759
+ metal3      67467
+ metal4      30935
+ metal5      12702
+ metal6       2276
+ metal7        640
+ metal8        297
+ metal9         12
+------------------
+       1050573
+
+
+[INFO DRT-0195] Start 6th guides tiles iteration.
+    Completing 50% with 8 violations.
+    elapsed time = 00:00:00, memory = 4231.32 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:00, memory = 4231.32 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 4231.32 (MB), peak = 4479.40 (MB)
+Total wire length = 3966031 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 881107 um.
+Total wire length on LAYER metal3 = 1230438 um.
+Total wire length on LAYER metal4 = 678645 um.
+Total wire length on LAYER metal5 = 644648 um.
+Total wire length on LAYER metal6 = 388916 um.
+Total wire length on LAYER metal7 = 96357 um.
+Total wire length on LAYER metal8 = 26638 um.
+Total wire length on LAYER metal9 = 18560 um.
+Total wire length on LAYER metal10 = 716 um.
+Total number of vias = 1050577.
+Up-via summary (total 1050577):
+
+------------------
+ active          0
+ metal1     472485
+ metal2     463757
+ metal3      67471
+ metal4      30937
+ metal5      12702
+ metal6       2276
+ metal7        640
+ metal8        297
+ metal9         12
+------------------
+       1050577
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 3966031 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 881107 um.
+Total wire length on LAYER metal3 = 1230438 um.
+Total wire length on LAYER metal4 = 678645 um.
+Total wire length on LAYER metal5 = 644648 um.
+Total wire length on LAYER metal6 = 388916 um.
+Total wire length on LAYER metal7 = 96357 um.
+Total wire length on LAYER metal8 = 26638 um.
+Total wire length on LAYER metal9 = 18560 um.
+Total wire length on LAYER metal10 = 716 um.
+Total number of vias = 1050577.
+Up-via summary (total 1050577):
+
+------------------
+ active          0
+ metal1     472485
+ metal2     463757
+ metal3      67471
+ metal4      30937
+ metal5      12702
+ metal6       2276
+ metal7        640
+ metal8        297
+ metal9         12
+------------------
+       1050577
+
+
+[INFO DRT-0267] cpu time = 03:59:34, elapsed time = 01:22:24, memory = 4231.62 (MB), peak = 4479.40 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 5478.86s
+Took 5479 seconds: detailed_route -output_drc ./reports/nangate45/mempool_tile/hier/5_route_drc.rpt -output_maze ./results/nangate45/mempool_tile/hier/maze.log -droute_end_iter 64 -verbose 1 -drc_report_iter_step 5
+[WARNING GRT-0246] No diode with LEF class CORE ANTENNACELL found.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Design area 405596 um^2 42% utilization.
+write_db ./results/nangate45/mempool_tile/hier/5_2_route.odb
+Took 18 seconds: write_db ./results/nangate45/mempool_tile/hier/5_2_route.odb
+Elapsed time: 1:33:05.98[h:]min:sec. CPU time: user 15004.25 sys 1317.49 (292%). Peak memory: 4586904KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+5_2_route                 .odb         5585           4479 c0fac9cccd570430a187

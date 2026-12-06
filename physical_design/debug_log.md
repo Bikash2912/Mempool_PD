@@ -217,6 +217,14 @@ A chronological engineering log of every environment issue, tool error, config d
   * **`NUM_CORES=4` ran >2× faster** (`global_route` `197s -> 96s`, `repair_timing` `982s -> 425s`, DPL `16.7s -> 4.35s`) by eliminating VM thread/cache contention — finishing cleanly in **`21:44.51` (`1,304 s`)**, Peak RAM **`2,931 MB`**.
   * **`0 / 0 / 0` congestion overflow** (`28.73%` overall usage, `150,904` nets, `5.04 m` final wirelength), **`0` antenna violations**, **`0` Setup violations (`259.00 MHz` Fmax)**, **`0.498 ns` skew**, **`110.01 mW` power**, `100.00%` DPL (`147,661` cells, `42.30%` util). Residual post-incremental re-route deltas: `2` hold endpoints (`-12 ps` vs `80 ps` uncertainty) + `1` slew/cap (`U58/Z`).
 
+### 27. `2026-12-06 13:13 IST` | Stage `5_2_route` Detailed Routing — `0` DRCs & `0` Antennas in 6 Iterations ✅
+* **Command**: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk NUM_CORES=4 results/nangate45/mempool_tile/hier/5_2_route.odb`
+* **Convergence (`TritonRoute`)**: `38,872` (Iter 0, `22:28`) $\rightarrow$ `13,035` (Iter 1, `30:14`) $\rightarrow$ `11,625` (Iter 2, `20:27`) $\rightarrow$ `404` (Iter 3, `08:13`) $\rightarrow$ `50` (Iter 4, `00:34`) $\rightarrow$ `8` (Iter 5, `00:15`) $\rightarrow$ **`0` violations** (Iter 6, `<1 s`).
+* **Final Verified Output (`5_2_route.odb`, SHA1 `c0fac9cccd570430a187`)**:
+  * **Runtime / Memory:** **`1:33:05.98` (`5,585 s`)**, Peak RAM **`4,479 MB`**, `292%` CPU, **`0` errors**.
+  * **Wirelength & Vias:** **`3,966,031 µm` (`3.97 m`)** (`M1 = 0 µm`, `M2–M10` legal), **`1,050,577` vias** (`M1→2: 472,485`, `M2→3: 463,757`, up through `M9→10: 12`).
+  * **Signoff Reports:** `5_route_drc.rpt` = **`0 B` (`0` DRCs)**, `drt_antennas.log` = **`0 B` (`0` net/pin antenna violations)**; all `848` `DRT-0418` half-grid SRAM pins accessed cleanly (`macroNoAp = 0`).
+
 ---
 
 *Log maintained continuously alongside [progress_tracker.md](progress_tracker.md).*

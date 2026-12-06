@@ -40,9 +40,33 @@ In Step `5_1_grt`, `FastRoute` reserved 3D highway corridors (`route.guide`) acr
 
 ---
 
-## 4. Actual Run Results
+## 4. Actual Run Results (`2026-12-06 13:13 IST` — CLOSED WITH `0` DRCs ✅)
 
-* **Status:** **Ready to Launch (`2026-12-06 10:33 IST`)** — command:
-  ```bash
-  make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk NUM_CORES=4 results/nangate45/mempool_tile/hier/5_2_route.odb
-  ```
+> **Status:** `5_2_route.odb` **COMPLETE** in **`1:33:05.98` (`5,585 s`)**, Peak RAM **`4,479 MB`** (`4,586,904 KB`), **`0` DRC violations**, **`0` antenna violations**, **`0` errors**, SHA1 `c0fac9cccd570430a187` (`NUM_CORES=4`, `292%` CPU).  
+> **Artifacts Archived:** [`5_2_route.json`](artifacts/5_2_route.json) | [`5_2_route.log`](artifacts/5_2_route.log) | [`5_route_drc.rpt`](artifacts/5_route_drc.rpt) (`0 B`) | [`5_route_drc.rpt-5.rpt`](artifacts/5_route_drc.rpt-5.rpt) | [`drt_antennas.log`](artifacts/drt_antennas.log) (`0 B`)
+
+1. **Initialization & Track Assignment (`5_2_route.log`):**
+   * **Pin Access (`05:59`, `1,453.78 MB` peak)** + **Track Assignment (`02:06`, `3,656.74 MB` peak):** Assigned `490,319` vertical + `731,326` horizontal wires across `7` `frboxes`.
+2. **Iterative Detailed Routing Convergence (`151,427` Signal Nets, `6` Iterations Total):**
+
+| Iteration | Elapsed Time | DRC Violations Remaining | Total Wirelength (`µm`) | Total Vias |
+| :---: | :---: | :---: | :---: | :---: |
+| **`0` (`0th opt`)** | `22:28` | `38,872` | `3,983,415` | `1,052,334` |
+| **`1` (`1st opt`)** | `30:14` | `13,035` | `3,968,253` | `1,041,955` |
+| **`2` (`2nd opt`)** | `20:27` | `11,625` | `3,964,879` | `1,038,408` |
+| **`3` (`3rd opt`)** | `08:13` | `404` | `3,966,037` | `1,050,419` |
+| **`4` (`4th opt`)** | `00:34` | `50` | `3,966,024` | `1,050,557` |
+| **`5` (`guides tiles`)** | `00:15` | `8` *(see `5_route_drc.rpt-5.rpt`)* | `3,966,032` | `1,050,573` |
+| **`6` (`guides tiles`)** | **`00:00` (`< 1 s`)** | **`0` ✅** | **`3,966,031` (`3.97 m`)** | **`1,050,577`** |
+
+3. **Final Per-Layer Wirelength & Via Breakdown (`100%` Routed, `0 µm` on `M1`):**
+   * **Wirelength (`3,966,031 µm` = `3.97 m`):** `M1 = 0`, `M2 = 881,107`, `M3 = 1,230,438`, `M4 = 678,645`, `M5 = 644,648`, `M6 = 388,916`, `M7 = 96,357`, `M8 = 26,638`, `M9 = 18,560`, `M10 = 716 µm`.
+   * **Single-Cut Vias (`1,050,577` total):** `M1→2: 472,485` | `M2→3: 463,757` | `M3→4: 67,471` | `M4→5: 30,937` | `M5→6: 12,702` | `M6→7: 2,276` | `M7→8: 640` | `M8→9: 297` | `M9→10: 12`.
+4. **Antennas & Area:** **`0` net violations**, **`0` pin violations** (`0` diodes), **`Design area = 405,596 µm²` (`42%` util)**, `5_route_drc.rpt` = `0 B` (`0` violations).
+
+---
+
+## 5. Visual GUI Inspection (`5_2_route.odb`)
+
+* **[Full-Die Metal Routing Stack (`M2–M10`)](images/step5_2_metal_layers_die.jpg):** Shows all `3.97 m` of routed physical signal & clock copper — horizontal pink `metal5` highways bridging the left I/O pins into the core, cyan `metal6` & purple `metal8` vertical trunks between top and bottom SRAM banks, and dense green/red `M3`/`M2` local cell interconnect.
+* **[Full-Die Routed Overview w/ StdCells & PDN](images/step5_2_full_die_routed.jpg):** Confirms clean physical containment inside the `1000 × 1000 µm` die over the `M1/M4/M7` PDN grid with `0` DRC markers.
