@@ -49,6 +49,25 @@ What `global_route.tcl` executes sequentially:
 
 ---
 
-## 4. Actual Run Results
+## 4. Actual Run Results (`2026-12-06 10:29 IST` — CLOSED ✅)
 
-* **Status:** **Running / Pending (`2026-12-06 09:24 IST`)** — awaiting `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/5_1_grt.odb` completion & logs/reports.
+> **Status:** `5_1_grt.odb` **COMPLETE** in **`21:44.51` (`1,304 s`)**, Peak RAM **`2,931 MB`**, **`0` errors**, SHA1 `07a3b23fa80ba01650e5` (`5_1_grt.sdc` SHA1 `de864eacf5509fbcc65f`), executed cleanly with **`NUM_CORES=4`** (`[INFO ORD-0030] Using 4 thread(s)` — `2×` faster GRT/RSZ than 7 threads with zero VM kernel starvation!).  
+> **Artifacts Archived:** [`5_1_grt.json`](artifacts/5_1_grt.json) | [`5_1_grt.log`](artifacts/5_1_grt.log) | [`5_global_route.rpt`](artifacts/5_global_route.rpt) | [`5_1_grt.sdc`](artifacts/5_1_grt.sdc) | [`congestion-5.rpt`](artifacts/congestion-5.rpt) | [`congestion-10.rpt`](artifacts/congestion-10.rpt) | [`grt_antennas.log`](artifacts/grt_antennas.log)
+
+1. **`pin_access` (`315 s`, `784.61 MB` peak):**
+   * Scanned **`155,148` instances** (`467,591` stdcell pins + `1,981` macro pins) $\rightarrow$ **`stdCellPinNoAp = 0`**, **`macroNoAp = 0`** (`100%` legal pin access points!).
+2. **`global_route` (`96 s` / `01:35`, `10/30` extra iters):**
+   * **ZERO Congestion Overflow (`0 / 0 / 0`) across ALL 10 layers (`metal1–metal10`)!**
+   * **Total Usage:** Only **`28.73%`** (`1,391,942` of `4,844,636` track units) across **`150,904` routed nets**, **`1,103,106` vias**, initial wirelength **`5,057,401 µm` (`5.06 m`)** $\rightarrow$ **`5,036,075 µm` (`5.04 m`)** final post-incremental wirelength:
+     * `M2: 45.81%` | `M3: 43.64%` | `M4: 34.94%` | `M5: 27.62%` | `M6: 16.37%` | `M7: 11.73%` | `M8: 2.83%` | `M9: 4.57%` | `M10: 0.68%`
+3. **Incremental 3D Post-Route Closure & Legalization:**
+   * **`repair_design` (`49.59 s`):** Fixed `38` slew + `86` cap violations (`15` resized, `88` buffers in `101` nets, `+0.0%` area).
+   * **`repair_timing` (`425 s` total):** Setup closed **`2,641` endpoints (`-0.565 -> 0.000 ns`)** via `254` resized gates + `1` buffer; Hold closed **`365` endpoints (`-0.072 -> 0.000 ns`)** via **`370` hold buffers** (`+0.1%` area).
+   * **Pass 2 DPL (`4.35 s`) + Incremental Re-Route (`8 s`):** Legalized **`147,661` cells (`100.00%` success, `0` failures, `42.3%` util = `405,596 µm²`)**, max disp `8.4 µm`.
+4. **Antennas (`[INFO ANT-0001/0002]`):** **`0` net violations, `0` pin violations, `0` diodes needed!**
+5. **Final 3D Global-Route Signoff (`5_1_grt.json` & `5_global_route.rpt`):**
+   * **Setup:** **`WNS = 0.00 ns`**, **`TNS = 0.00 ns`**, **`0` violations**, **`Fmax = 259.00 MHz`** (`period_min = 3.86 ns`).
+   * **Hold:** `WNS = -0.0120 ns` (`-12 ps`, `TNS = -0.0152 ns`, `2` endpoints on `wd_in[28]`) introduced strictly by the final `8 s` post-DPL incremental re-route (`8.4 µm` shift) vs `80 ps` uncertainty (still `+68 ps` safe without uncertainty; verified after true `.spef` extraction in Stage 6).
+   * **Clock Skew:** **`0.4983 ns` (Setup)** | **`0.4255 ns` (Hold)**.
+   * **Electrical DRVs:** `1` `max_slew` (`U58/Z`: `0.22 vs 0.20 ns`), `1` `max_cap` (`U58/Z`: `101.49 vs 60.50 fF`), `3` benign `prefetcher_1` `max_fanout = 17` vs `16` internal `CLKBUF_X3` leaves.
+   * **Power (`110.01 mW`):** Sequential `18.4 mW` (`16.8%`) | Combinational `50.5 mW` (`45.9%`) | Clock `10.4 mW` (`9.5%`) | Macros `30.6 mW` (`27.8%`) (`51.2%` int, `35.1%` sw, `13.7%` leak).

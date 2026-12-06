@@ -2,7 +2,7 @@ OpenROAD 26Q2-2270-g4c26918f5a
 Features included (+) or not (-): +GPU +GUI +Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
-[INFO ORD-0030] Using 7 thread(s).
+[INFO ORD-0030] Using 4 thread(s).
 read_liberty /ORFS/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
 read_liberty ./designs/nangate45/mempool_tile/fakeram45_256x32.lib
 read_liberty ./designs/nangate45/mempool_tile/fakeram45_64x64.lib
@@ -969,8 +969,8 @@ Number of nets:           150948
 #macroValidViaAp       = 0
 #macroNoAp             = 0
 [INFO DRT-0166] Complete pin access.
-[INFO DRT-0267] cpu time = 00:36:56, elapsed time = 00:05:53, memory = 720.28 (MB), peak = 782.29 (MB)
-Took 365 seconds: pin_access
+[INFO DRT-0267] cpu time = 00:20:25, elapsed time = 00:05:07, memory = 722.11 (MB), peak = 784.61 (MB)
+Took 315 seconds: pin_access
 global_route -congestion_report_file ./reports/nangate45/mempool_tile/hier/congestion.rpt -congestion_iterations 30 -congestion_report_iter_step 5 -verbose
 [INFO GRT-0020] Min routing layer: metal2
 [INFO GRT-0021] Max routing layer: metal10
@@ -1043,11 +1043,11 @@ Total          4844636       1391942           28.73%             0 /  0 /  0
 
 [INFO GRT-0018] Total wirelength: 5057401 um
 [INFO GRT-0014] Routed nets: 150904
-[INFO GRT-0303] Global routing runtime = 00:03:17
-Took 197 seconds: global_route -congestion_report_file ./reports/nangate45/mempool_tile/hier/congestion.rpt -congestion_iterations 30 -congestion_report_iter_step 5 -verbose
+[INFO GRT-0303] Global routing runtime = 00:01:35
+Took 96 seconds: global_route -congestion_report_file ./reports/nangate45/mempool_tile/hier/congestion.rpt -congestion_iterations 30 -congestion_report_iter_step 5 -verbose
 [WARNING STA-0450] virtual clock vclk_i can not be propagated.
 estimate_parasitics -global_routing
-Took 12 seconds: estimate_parasitics -global_routing
+Took 5 seconds: estimate_parasitics -global_routing
 Perform buffer insertion and gate resizing...
 repair_design -verbose
 Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
@@ -1264,8 +1264,8 @@ Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
 [INFO RSZ-0036] Found 86 capacitance violations.
 [INFO RSZ-0039] Resized 15 instances.
 [INFO RSZ-0038] Inserted 88 buffers in 101 nets.
-[INFO RSZ-0504] Runtime: 49.59s
-Took 51 seconds: repair_design -verbose
+[INFO RSZ-0504] Runtime: 32.30s
+Took 32 seconds: repair_design -verbose
 global_route -start_incremental
 detailed_placement
 [INFO DPL-0006] Core area: 958861.64 um^2, Instances area: 405081.56 um^2, Utilization: 42.2%
@@ -1280,7 +1280,7 @@ Rip-up and replace Success:        0 (  0.00% of diamond failures)
 Rip-up and replace Failure:        0
 Total Placement Failures:          0
 ---------------------------------------
-[INFO DPL-0500] Runtime: 1.59s
+[INFO DPL-0500] Runtime: 1.53s
 Placement Analysis
 ---------------------------------
 total displacement        248.5 u
@@ -1293,7 +1293,6 @@ delta HPWL                    0 %
 global_route -end_incremental -congestion_report_file ./reports/nangate45/mempool_tile/hier/congestion_post_repair_design.rpt
 Repair setup and hold violations...
 estimate_parasitics -global_routing
-Took 6 seconds: estimate_parasitics -global_routing
 repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
 [INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
 [INFO RSZ-0094] Found 2641 endpoints with setup violations.
@@ -2367,7 +2366,7 @@ repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
 [INFO RSZ-0059] Removed 6 buffers.
 [INFO RSZ-0040] Inserted 1 buffers.
 [INFO RSZ-0051] Resized 254 instances: 254 up, 0 up match, 0 down, 0 VT
-[INFO RSZ-0505] Runtime: 796.36s
+[INFO RSZ-0505] Runtime: 314.34s
 [INFO RSZ-0046] Found 365 endpoints with hold violations.
 Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
 --------------------------------------------------------------------------------------
@@ -2412,8 +2411,8 @@ Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | En
     final |       2 |     370 |            0 |    +0.1% |   0.000 |   0.000 | i_tile/gen_banks_8__mem_bank/genblk1_sram_instance/wd_in[20]
 --------------------------------------------------------------------------------------
 [INFO RSZ-0032] Inserted 370 hold buffers.
-[INFO RSZ-0506] Runtime: 185.29s
-Took 982 seconds: repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+[INFO RSZ-0506] Runtime: 110.43s
+Took 425 seconds: repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
 global_route -start_incremental
 detailed_placement
 [INFO DPL-0006] Core area: 958861.64 um^2, Instances area: 405596.00 um^2, Utilization: 42.3%
@@ -2428,7 +2427,7 @@ Rip-up and replace Success:        0 (  0.00% of diamond failures)
 Rip-up and replace Failure:        0
 Total Placement Failures:          0
 ---------------------------------------
-[INFO DPL-0500] Runtime: 16.66s
+[INFO DPL-0500] Runtime: 4.35s
 Placement Analysis
 ---------------------------------
 total displacement       1687.6 u
@@ -2438,9 +2437,9 @@ original HPWL         3411520.2 u
 legalized HPWL        3412361.4 u
 delta HPWL                    0 %
 
-Took 17 seconds: detailed_placement
+Took 5 seconds: detailed_placement
 global_route -end_incremental -congestion_report_file ./reports/nangate45/mempool_tile/hier/congestion_post_repair_timing.rpt
-Took 19 seconds: global_route -end_incremental -congestion_report_file ./reports/nangate45/mempool_tile/hier/congestion_post_repair_timing.rpt
+Took 8 seconds: global_route -end_incremental -congestion_report_file ./reports/nangate45/mempool_tile/hier/congestion_post_repair_timing.rpt
 global_route -start_incremental
 global_route -end_incremental -congestion_report_file ./reports/nangate45/mempool_tile/hier/congestion_post_recover_power.rpt
 Repair antennas...
@@ -2449,5 +2448,20 @@ Repair antennas...
 [INFO ANT-0001] Found 0 pin violations.
 Estimate parasitics...
 estimate_parasitics -global_routing
-Took 12 seconds: estimate_parasitics -global_routing
+Took 23 seconds: estimate_parasitics -global_routing
 Report metrics stage 5, global route...
+
+==========================================================================
+global route report_design_area
+--------------------------------------------------------------------------
+Design area 405596 um^2 42% utilization.
+[INFO FLW-0007] clock clk_i period 6.800000
+[WARNING FLW-0010] more than one clock found. Skipping sdc update.
+[INFO FLW-0011] Path endpoint path count 39513
+write_db ./results/nangate45/mempool_tile/hier/5_1_grt.odb
+Took 5 seconds: write_db ./results/nangate45/mempool_tile/hier/5_1_grt.odb
+write_sdc -no_timestamp ./results/nangate45/mempool_tile/hier/5_1_grt.sdc
+Elapsed time: 21:44.51[h:]min:sec. CPU time: user 2485.55 sys 853.59 (255%). Peak memory: 3002332KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+5_1_grt                   .odb         1304           2931 07a3b23fa80ba01650e5
+5_1_grt                   .sdc                             de864eacf5509fbcc65f

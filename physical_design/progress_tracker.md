@@ -130,7 +130,7 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
 * **Stages 1, 2, 3 (`3_place.odb`), and 4.1 (`4_1_cts.odb`) are 100% COMPLETE & GUI-Verified ✅**
   * Stage `4_1_cts.odb` finished in **`8:32.26`** (`0` Setup viols / `260.715 MHz` Fmax, `0` Hold viols w/ `3,924` hold bufs, `0.42 ns` skew, `0` slew/cap viols, `100.00%` DPL on `147,182` cells, `42.23%` util, `106.55 mW` power) with **7 GUI screenshots archived** (Clock Tree Viewer, full-die clock flylines, Setup/Hold timing tables, Placement/Power/Estimated Congestion heatmaps).
 * **Immediate Next Step:**
-  * Run **Step 5.1 (`5_1_grt.odb`)**: `FastRoute` 3D global routing, incremental post-GRT timing/power/antenna repair, and `route.guide` generation (`4_cts.odb` already verified up to date ✅).
+  * Run **Step 5.2 (`5_2_route.odb`)** with `NUM_CORES=4`: `TritonRoute` detailed routing across `metal2`–`metal10` (`5_1_grt.odb` + `route.guide` closed with **`0/0/0` overflow** & **`0` antenna violations** ✅).
 
 ---
 
@@ -140,9 +140,9 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
   - ![Step 4.1 Clock Tree Viewer](stage4_cts/images/step4_1_clock_tree_viewer.png)
   - ![Step 4.1 Placement Density Heatmap](stage4_cts/images/step4_1_placement_density.jpg)
 - [x] **Step 4.2: Final `4_cts.odb` Handoff Copy** — *Verified up to date ✅*
-### 🔄 Stage 5: Global & Detailed Routing (`route` — *Starting Step 5.1*)
-- [ ] **Step 5.1: Global Route, 3D Timing/Power Recovery & Antenna Repair (`5_1_grt.odb`)** ([Chapter 5.1 Guide](stage5_routing/chapter_5_1_global_route.md)) — *Running*
-- [ ] **Step 5.2: Detailed Routing & DRC Closure (`5_2_route.odb`)**
+### 🔄 Stage 5: Global & Detailed Routing (`route` — *Step 5.1 COMPLETE ✅; Next Step 5.2*)
+- [x] **Step 5.1: Global Route, 3D Timing/Power Recovery & Antenna Repair (`5_1_grt.odb`)** ([Chapter 5.1 Guide](stage5_routing/chapter_5_1_global_route.md)) — *`0/0/0` overflow (`28.73%` usage), `0` antennas, `259.0 MHz`, `21:44.51`*
+- [ ] **Step 5.2: Detailed Routing & DRC Closure (`5_2_route.odb`)** — *Ready to launch (`NUM_CORES=4`)*
 - [ ] **Step 5.3: Filler Cell Insertion (`5_3_fillcell.odb` $\rightarrow$ `5_route.odb`)**
 ### ⏳ Upcoming Stages
 - [ ] **Stage 6**: Final Signoff Timing, Parasitics & KLayout GDSII Export (`finish`)

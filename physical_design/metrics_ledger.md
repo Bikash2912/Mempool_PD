@@ -1,7 +1,7 @@
 # MemPool Tile — Master Numerical Metrics Ledger (Stages 1–6)
 
 **Design:** `mempool_tile_wrap` (`nangate45`, `1000 × 1000 µm` Die, `6.8 ns` / `147 MHz` Clock)  
-**Last Updated:** `2026-12-04 20:00 IST` *(Added `4_1_cts` full Phase 2 closed metrics from `4_1_cts.json` & `4_cts_final.rpt`!)*
+**Last Updated:** `2026-12-06 10:32 IST` *(Added `5_1_grt` Global Route metrics from `5_1_grt.json` & `5_global_route.rpt`!)*
 
 > This single ledger preserves **every numerical measurement** captured across all ORFS stages so nothing gets lost between logs and chapter markdowns.
 
@@ -22,6 +22,7 @@
 | **3.4 Resize** | `3_4_place_resized.odb` | `153,447` nets checked | `146,086` std + `20` (`+18` bufs) | **`395,902`** / `41.3%` | **`0.000`** / **`258.69 MHz`** | `-0.0355` / **`95.21 mW`** | **`156 s`** / **`848 MB`** |
 | **3.5 Detail Place** | `3_5_place_dp.odb` | `958,861.64` (`0` violations) | `138,140` legal (`0.9µm` avg) | **`395,902`** / `41.3%` | **`0.000`** / **`259.92 MHz`** | `-0.0353` / **`95.19 mW`** | **`178 s`** / **`1,147 MB`** |
 | **4.1 CTS (2-Phase)** | `4_1_cts.odb` | `958,861.64` (`0` DPL viols) | `147,182` legal (`0.1µm` avg) | **`404,918`** / `42.2%` | **`0.000`** / **`260.715 MHz`** | **`0.000`** / **`106.55 mW`** | **`512 s`** / **`1,308 MB`** |
+| **5.1 Global Route** | `5_1_grt.odb` | `28.73%` track usage (`0` overflow) | `147,661` legal (`+370` hold) | **`405,596`** / `42.3%` | **`0.000`** / **`259.00 MHz`** | `-0.012` (`2`) / **`110.01 mW`** | **`1,304 s`** / **`2,931 MB`** |
 
 ---
 
@@ -102,3 +103,12 @@
   * **Area & Counts:** **`404,918.50 µm²`** (`217,728` stdcell + `187,191` macros), **`42.23%` util** (`28.22%` stdcell), **`155,148` instances** (`155,128` std + `20` macros), `150,950` nets, `1,274` IOs.
   * **Power (`106.55 mW`):** Sequential `18.3 mW` (`17.2%`) | Combinational `47.5 mW` (`44.6%`) | Clock **`10.1 mW` (`9.4%`)** | Macros `30.6 mW` (`28.7%`) (`52.6%` int, `33.2%` sw, `14.1%` leak).
   * **Execution:** **`8:32.26` (`512 s`)**, **`1,308 MB` RAM**, **`0` errors**, SHA1 `d4d9f44b9f8d4f309faf`.
+
+### Stage 5.1 — Global Routing & 3D Closure (`5_1_grt.odb`)
+* **Pin Access (`315 s`, `784.6 MB`):** `155,148` instances (`467,591` stdcell + `1,981` macro pins) $\rightarrow$ **`0` unaccessible pins**.
+* **FastRoute 3D Grid (`96 s`, `10/30` extra iters):** **`0 / 0 / 0` overflow across all 10 layers (`M1–M10`)**, **`28.73%` overall track usage** (`1,391,942 / 4,844,636`: `M2 45.81%`, `M3 43.64%`, `M4 34.94%`, `M5 27.62%`, `M6 16.37%`, `M7 11.73%`, `M8 2.83%`, `M9 4.57%`, `M10 0.68%`), `150,904` routed nets, `1,103,106` vias, wirelength `5,057,401` $\rightarrow$ **`5,036,075 µm` (`5.04 m`)**.
+* **Post-GRT Repair (`repair_design 49.59 s` + `repair_timing 425 s` + DPL `4.35 s`):**
+  * `repair_design`: Fixed `38` slew + `86` cap violations (`15` resized, `88` buffers).
+  * `repair_timing`: Closed `2,641` setup endpoints (`-0.565 -> 0.000 ns`, `254` resized, `1` buf) + `365` hold endpoints (`-0.072 -> 0.000 ns`, **`370` hold buffers**, `+0.1%` area).
+  * Pass 2 DPL: **`147,661` legal cells (`100.00%`, `0` failures)**; **`0` antenna violations** (`0` diodes).
+* **Final `5_1_grt.json` / `5_global_route.rpt`:** Setup **`WNS = 0.00 ns`, `TNS = 0.00 ns`, `Fmax = 259.00 MHz`** | Hold `WNS = -0.0120 ns` (`-12 ps`, `2` endpoints post-incremental re-route) | Skew **`0.4983 ns` setup / `0.4255 ns` hold** | DRVs `1` slew / `1` cap (`U58/Z`), `3` fanout (`17 vs 16`) | Area **`405,596 µm²` (`42.30%` util)** (`155,627` insts, `151,429` nets) | Power **`110.01 mW`** (`18.4` seq, `50.5` comb, `10.4` clk, `30.6` macro) | **`21:44.51` (`1,304 s`)**, **`2,931 MB` RAM**, SHA1 `07a3b23fa80ba01650e5`.

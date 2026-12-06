@@ -210,6 +210,13 @@ A chronological engineering log of every environment issue, tool error, config d
   * **Timing Repair (`136 s`):** Setup repaired from `522` endpoints (`-0.073 ns` $\rightarrow$ **`0.000 ns`**, only `7` gates resized, `0` setup buffers); Hold repaired from `4,367` endpoints (`-0.231 ns` $\rightarrow$ **`0.000 ns`**, `3,924` hold buffers).
   * **Signoff Scorecard:** **`0` Setup (`Fmax = 260.715 MHz`)**, **`0` Hold**, Skew **`0.4195 ns` setup / `0.3625 ns` hold**, **`0` max_slew**, **`0` max_cap**, `3` benign `max_fanout = 17` internal `CLKBUF_X3` leaf sub-buffers (`prefetcher_1`), `100.00%` DPL (`147,182` cells, `42.23%` util), `106.55 mW` total power (`Clock = 10.1 mW`).
 
+### 26. `2026-12-06 10:29 IST` | `NUM_CORES=4` VM Thread Fix & Stage `5_1_grt` Closure ✅
+* **Symptom & Root Cause**: First `5_1_grt` attempt defaulted to `[INFO ORD-0030] Using 7 thread(s)`, saturating all VM vCPUs (`dmesg`: `rcu: Unless rcu_preempt kthread gets sufficient CPU time, OOM is now expected behavior`) and crashing the GNOME terminal at `09:53` while computing `5_global_route.rpt`.
+* **Fix**: Closed OpenROAD GUI/heavy apps and launched `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk NUM_CORES=4 results/nangate45/mempool_tile/hier/5_1_grt.odb`.
+* **Result (`5_1_grt.odb` / SHA1 `07a3b23fa80ba01650e5`)**:
+  * **`NUM_CORES=4` ran >2× faster** (`global_route` `197s -> 96s`, `repair_timing` `982s -> 425s`, DPL `16.7s -> 4.35s`) by eliminating VM thread/cache contention — finishing cleanly in **`21:44.51` (`1,304 s`)**, Peak RAM **`2,931 MB`**.
+  * **`0 / 0 / 0` congestion overflow** (`28.73%` overall usage, `150,904` nets, `5.04 m` final wirelength), **`0` antenna violations**, **`0` Setup violations (`259.00 MHz` Fmax)**, **`0.498 ns` skew**, **`110.01 mW` power**, `100.00%` DPL (`147,661` cells, `42.30%` util). Residual post-incremental re-route deltas: `2` hold endpoints (`-12 ps` vs `80 ps` uncertainty) + `1` slew/cap (`U58/Z`).
+
 ---
 
 *Log maintained continuously alongside [progress_tracker.md](progress_tracker.md).*
