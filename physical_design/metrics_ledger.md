@@ -1,7 +1,7 @@
 # MemPool Tile — Master Numerical Metrics Ledger (Stages 1–6)
 
 **Design:** `mempool_tile_wrap` (`nangate45`, `1000 × 1000 µm` Die, `6.8 ns` / `147 MHz` Clock)  
-**Last Updated:** `2026-12-06 13:27 IST` *(Added `5_2_route` Detailed Route zero-DRC metrics from `5_2_route.json` & `5_2_route.log`!)*
+**Last Updated:** `2026-12-06 20:46 IST` *(Added `5_3_fillcell` metrics from `5_3_fillcell.log` & `5_3_fillcell.json` — Stage 5 100% Complete!)*
 
 > This single ledger preserves **every numerical measurement** captured across all ORFS stages so nothing gets lost between logs and chapter markdowns.
 
@@ -24,6 +24,7 @@
 | **4.1 CTS (2-Phase)** | `4_1_cts.odb` | `958,861.64` (`0` DPL viols) | `147,182` legal (`0.1µm` avg) | **`404,918`** / `42.2%` | **`0.000`** / **`260.715 MHz`** | **`0.000`** / **`106.55 mW`** | **`512 s`** / **`1,308 MB`** |
 | **5.1 Global Route** | `5_1_grt.odb` | `28.73%` track usage (`0` overflow) | `147,661` legal (`+370` hold) | **`405,596`** / `42.3%` | **`0.000`** / **`259.00 MHz`** | `-0.012` (`2`) / **`110.01 mW`** | **`1,304 s`** / **`2,931 MB`** |
 | **5.2 Detail Route** | `5_2_route.odb` | **`0` DRCs (`6` iters) / `0` antennas** | `3.97 m` wire / `1,050,577` vias | **`405,596`** / `42.3%` | *(SPEF STA in Stage 6)* | *(SPEF STA in Stage 6)* | **`5,585 s`** / **`4,479 MB`** |
+| **5.3 FillCell** | `5_3_fillcell.odb` | `0` placement viols | `+202,085` `FILLCELL_X*` | **`405,596`** / `42%` | — | — | **`30 s`** / **`887 MB`** |
 
 ---
 
@@ -121,3 +122,7 @@
   * **Total Wirelength:** **`3,966,031 µm` (`3.97 m`)** (`M1 = 0`, `M2 = 881,107`, `M3 = 1,230,438`, `M4 = 678,645`, `M5 = 644,648`, `M6 = 388,916`, `M7 = 96,357`, `M8 = 26,638`, `M9 = 18,560`, `M10 = 716 µm`).
   * **Total Vias:** **`1,050,577` single-cut vias** (`M1→2: 472,485`, `M2→3: 463,757`, `M3→4: 67,471`, `M4→5: 30,937`, `M5→6: 12,702`, `M6→7: 2,276`, `M7→8: 640`, `M8→9: 297`, `M9→10: 12`).
   * **Signoff Checks:** **`0` DRC violations** (`5_route_drc.rpt` `0 B`), **`0` antenna net/pin violations** (`0` diodes, `drt_antennas.log` `0 B`), **`405,596 µm²` (`42%` util)**, **`0` errors**, **`1:33:05.98` (`5,585 s`)**, **`4,479 MB` RAM**, SHA1 `c0fac9cccd570430a187`.
+
+### Stage 5.3 — Standard-Cell Filler Insertion (`5_3_fillcell.odb` $\rightarrow$ `5_route.odb`)
+* **`filler_placement` (`12 s`):** Placed **`202,085` `FILLCELL_X*` instances** (`FILLCELL_X1/2/4/8/16/32`) into all empty cut-row sites.
+* **Checks & Resources (`5_3_fillcell.log` & `5_3_fillcell.json`):** **`0` placement violations (`design__violations = 0`)**, active logic area `405,596 µm²` (`42%` util), **`0` errors**, **`0:30.17` (`30 s`)**, **`887 MB` RAM**, SHA1 `4e73ca0250c3ac99b10e`.

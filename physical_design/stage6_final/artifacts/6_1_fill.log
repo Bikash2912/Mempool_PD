@@ -1,0 +1,17 @@
+OpenROAD 26Q2-2270-g4c26918f5a 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 4 thread(s).
+read_liberty /ORFS/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_liberty ./designs/nangate45/mempool_tile/fakeram45_256x32.lib
+read_liberty ./designs/nangate45/mempool_tile/fakeram45_64x64.lib
+read_db ./results/nangate45/mempool_tile/hier/5_route.odb
+Took 9 seconds: read_db ./results/nangate45/mempool_tile/hier/5_route.odb
+read_sdc ./results/nangate45/mempool_tile/hier/5_route.sdc
+source /ORFS/flow/platforms/nangate45/setRC.tcl
+exec cp ./results/nangate45/mempool_tile/hier/5_route.odb ./results/nangate45/mempool_tile/hier/6_1_fill.odb
+Took 16 seconds: exec cp ./results/nangate45/mempool_tile/hier/5_route.odb ./results/nangate45/mempool_tile/hier/6_1_fill.odb
+Elapsed time: 0:26.52[h:]min:sec. CPU time: user 1.96 sys 24.51 (99%). Peak memory: 555804KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+6_1_fill                  .odb           26            542 4e73ca0250c3ac99b10e

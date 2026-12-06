@@ -125,13 +125,13 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
 
 ---
 
-## 4. Current Status & Next Steps (`2026-12-06 13:27 IST`)
+## 4. Current Status & Next Steps (`2026-12-06 20:46 IST`)
 
-* **Stages 1, 2, 3, 4, `5.1`, and `5.2` (`5_2_route.odb`) are COMPLETE — ZERO DRC & ZERO ANTENNA VIOLATIONS! ✅**
-  * `5_2_route.odb` converged `38,872 -> 0` DRCs in **`6` iterations** (`1:33:05.98` / `5,585 s`, Peak RAM `4,479 MB`), routing **`151,427` nets** across **`3.97 m`** wirelength (`0 µm` on `M1`) and **`1,050,577` vias** with **`0` antenna violations**.
-* **Immediate Next Steps:**
-  1. *(Optional GUI Victory Check!)* Open `5_2_route.odb` (`read_db ./results/nangate45/mempool_tile/hier/5_2_route.odb`) to see real `M2–M10` wires, `M4+` clock H-trees, and every left-edge `metal5` pin connected across the `10.07 µm` gutter!
-  2. Run **Step `5_3_fillcell.odb` $\rightarrow$ `5_route.odb`** (`~10–20 s`) and enter **Stage 6 (`finish`: density fill, SPEF parasitic extraction, IR drop & KLayout GDSII)!**
+* **Stages 1, 2, 3, 4, and ALL OF STAGE 5 (`5_1_grt`, `5_2_route`, `5_3_fillcell` $\rightarrow$ `5_route.odb`) ARE 100% COMPLETE & VERIFIED! ✅**
+  * `5_2_route`: **`0` DRCs** (`6` iters), **`0` antennas**, **`3.97 m`** wirelength (`0 µm` `M1`), **`1,050,577` vias** (`1:33:05.98`, `8` GUI views + `200 nm` zoom video verified).
+  * `5_3_fillcell`: Placed **`202,085` `FILLCELL_X*`** silicon fillers in **`0:30.17`** (`0` placement viols, SHA1 `4e73ca0250c3ac99b10e`).
+* **Immediate Next Step — Stage 6 (`finish`):**
+  * Run dummy metal density fill (`6_1_fill`), full post-route `.spef` RC extraction + final signoff timing/power/IR drop (`6_report`), and KLayout **`6_final.gds`** export!
 
 ---
 
@@ -141,14 +141,15 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
   - ![Step 4.1 Clock Tree Viewer](stage4_cts/images/step4_1_clock_tree_viewer.png)
   - ![Step 4.1 Placement Density Heatmap](stage4_cts/images/step4_1_placement_density.jpg)
 - [x] **Step 4.2: Final `4_cts.odb` Handoff Copy** — *Verified up to date ✅*
-### 🔄 Stage 5: Global & Detailed Routing (`route` — *Step 5.2 COMPLETE (`0` DRCs!) ✅; Next `5_3_fillcell`*)
+### ✅ Stage 5: Global & Detailed Routing (`route` — *100% COMPLETE & GUI-Verified ✅*)
 - [x] **Step 5.1: Global Route, 3D Timing/Power Recovery & Antenna Repair (`5_1_grt.odb`)** ([Chapter 5.1 Guide](stage5_routing/chapter_5_1_global_route.md)) — *`0/0/0` overflow (`28.73%` usage), `0` antennas, `259.0 MHz`, `21:44.51`, 5 GUI views archived*
   - ![Step 5.1 Full-Die Global Route & PDN](stage5_routing/images/step5_1_global_route_die_and_pdn.jpg)
   - ![Step 5.1 Routing Congestion Heatmap](stage5_routing/images/step5_1_routing_congestion.jpg)
   - ![Step 5.1 Left I/O Pins Before Detailed Route](stage5_routing/images/step5_1_io_pins_before_detail_route.png)
 - [x] **Step 5.2: Detailed Routing & DRC Closure (`5_2_route.odb`)** ([Chapter 5.2 Guide](stage5_routing/chapter_5_2_detail_route.md)) — *`38,872 -> 0` DRCs in `6` iters, `0` antennas, `3.97 m` wirelength, `1,050,577` vias, `1:33:05.98`*
   - ![Step 5.2 Physical Metal Layers Stack](stage5_routing/images/step5_2_metal_layers_die.jpg)
+  - ![Step 5.2 Physical Clock Tree Copper](stage5_routing/images/step5_2_clock_metal_routes.jpg)
   - ![Step 5.2 Full-Die Routed Layout](stage5_routing/images/step5_2_full_die_routed.jpg)
-- [ ] **Step 5.3: Filler Cell Insertion (`5_3_fillcell.odb` $\rightarrow$ `5_route.odb`)** ([Chapter 5.3 Guide](stage5_routing/chapter_5_3_fillcell.md)) — *Ready*
-### ⏳ Upcoming Stages
-- [ ] **Stage 6**: Final Signoff Timing, Parasitics & KLayout GDSII Export (`finish`)
+- [x] **Step 5.3: Filler Cell Insertion (`5_3_fillcell.odb` $\rightarrow$ `5_route.odb`)** ([Chapter 5.3 Guide](stage5_routing/chapter_5_3_fillcell.md)) — *`202,085` `FILLCELL_X*` placed, `0` viols, `0:30.17`*
+### ⏳ Upcoming Final Stage
+- [ ] **Stage 6 (`finish`)**: Dummy Metal Fill (`6_1_fill`), True `.spef` Parasitic Extraction + Signoff Timing/IR Drop (`6_report`) & KLayout **`6_final.gds`** Export

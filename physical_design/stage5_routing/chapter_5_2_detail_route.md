@@ -69,4 +69,5 @@ In Step `5_1_grt`, `FastRoute` reserved 3D highway corridors (`route.guide`) acr
 ## 5. Visual GUI Inspection (`5_2_route.odb`)
 
 * **[Full-Die Metal Routing Stack (`M2–M10`)](images/step5_2_metal_layers_die.jpg):** Shows all `3.97 m` of routed physical signal & clock copper — horizontal pink `metal5` highways bridging the left I/O pins into the core, cyan `metal6` & purple `metal8` vertical trunks between top and bottom SRAM banks, and dense green/red `M3`/`M2` local cell interconnect.
-* **[Full-Die Routed Overview w/ StdCells & PDN](images/step5_2_full_die_routed.jpg):** Confirms clean physical containment inside the `1000 × 1000 µm` die over the `M1/M4/M7` PDN grid with `0` DRC markers.
+* **[Physical Copper Clock Tree (`Nets -> Clock`)](images/step5_2_clock_metal_routes.jpg):** Isolates the actual routed `metal4–metal10` clock trunks (`clk_i` entering top-left, symmetrical core branches, `gen_prefetcher` cluster, and all `20` SRAM clock pins).
+* **[Full-Die Routed Overview w/ StdCells & PDN](images/step5_2_full_die_routed.jpg):** Confirms clean physical containment inside the `1000 × 1000 µm` die over the `M1/M4/M7` PDN grid with `0` DRC markers. *(Plus video zoom to `200 nm` scale verified individual `metal3`/`metal5` stdcell & off-grid SRAM pin hookups cleanly wired.)*

@@ -1,0 +1,1625 @@
+
+==========================================================================
+finish report_tns
+--------------------------------------------------------------------------
+tns max -2.30
+
+==========================================================================
+finish report_wns
+--------------------------------------------------------------------------
+wns max -0.03
+
+==========================================================================
+finish report_worst_slack
+--------------------------------------------------------------------------
+worst slack max -0.03
+
+==========================================================================
+finish report_clock_min_period
+--------------------------------------------------------------------------
+clk_i period_min = 3.92 fmax = 255.27
+vclk_i period_min = 0.00 fmax = inf
+
+==========================================================================
+finish report_clock_skew
+--------------------------------------------------------------------------
+Clock clk_i
+   0.88 source latency i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.data_reg_3__159_/G ^
+  -0.47 target latency i_tile/gen_banks_9__i_tcdm_adapter.sc_successful_q_reg/CK ^
+   0.08 clock uncertainty
+   0.00 CRPR
+--------------
+   0.49 setup skew
+
+Clock vclk_i
+No launch/capture paths found.
+
+
+==========================================================================
+finish report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: rst_ni (input port clocked by vclk_i)
+Endpoint: i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_snitch_icache_l0.tag_reg_3__tag__24_
+          (removal check against rising-edge clock clk_i)
+Path Group: asynchronous
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock vclk_i (rise edge)
+                          0.07    0.07   clock network delay (ideal)
+                          1.20    1.27 ^ input external delay
+     1    2.94    0.00    0.00    1.27 ^ rst_ni (in)
+                                         rst_ni (net)
+                  0.00    0.00    1.27 ^ input988/A (BUF_X2)
+     8  103.08    0.08    0.08    1.35 ^ input988/Z (BUF_X2)
+                                         net987 (net)
+                  0.15    0.09    1.44 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_snitch_icache_l0.tag_reg_3__tag__24_/RN (DFFR_X1)
+                                  1.44   data arrival time
+
+                          0.00    0.00   clock clk_i (rise edge)
+                          0.00    0.00   clock source latency
+     1   46.02    0.00    0.00    0.00 ^ clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    0.01 ^ wire24537/A (BUF_X16)
+     2   56.17    0.01    0.02    0.04 ^ wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.03    0.02    0.06 ^ clkbuf_regs_0_clk_i/A (CLKBUF_X3)
+     1    1.73    0.01    0.03    0.09 ^ clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+                                         clk_i_regs (net)
+                  0.01    0.00    0.09 ^ clkbuf_0_clk_i_regs/A (CLKBUF_X3)
+     2   34.59    0.03    0.05    0.14 ^ clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_0_clk_i_regs (net)
+                  0.03    0.01    0.15 ^ clkbuf_1_1_0_clk_i_regs/A (CLKBUF_X3)
+     2   29.61    0.02    0.06    0.21 ^ clkbuf_1_1_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_1_1_0_clk_i_regs (net)
+                  0.02    0.00    0.21 ^ clkbuf_2_2_0_clk_i_regs/A (CLKBUF_X3)
+     4   33.05    0.03    0.06    0.27 ^ clkbuf_2_2_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_2_2_0_clk_i_regs (net)
+                  0.03    0.00    0.27 ^ clkbuf_4_9_0_clk_i_regs/A (CLKBUF_X3)
+     8   68.42    0.05    0.08    0.35 ^ clkbuf_4_9_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_4_9_0_clk_i_regs (net)
+                  0.05    0.02    0.37 ^ clkbuf_7_78_0_clk_i_regs/A (CLKBUF_X3)
+     2   11.24    0.01    0.05    0.42 ^ clkbuf_7_78_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_7_78_0_clk_i_regs (net)
+                  0.01    0.00    0.42 ^ clkbuf_8_156__f_clk_i_regs/A (CLKBUF_X3)
+    12   32.48    0.03    0.06    0.48 ^ clkbuf_8_156__f_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_8_156__leaf_clk_i_regs (net)
+                  0.03    0.00    0.48 ^ clkbuf_leaf_294_clk_i_regs/A (CLKBUF_X3)
+     8   11.29    0.01    0.04    0.52 ^ clkbuf_leaf_294_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_294_clk_i_regs (net)
+                  0.01    0.00    0.53 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_snitch_icache_l0.tag_reg_3__tag__24_/CK (DFFR_X1)
+                          0.08    0.61   clock uncertainty
+                          0.00    0.61   clock reconvergence pessimism
+                          0.37    0.98   library removal time
+                                  0.98   data required time
+-----------------------------------------------------------------------------
+                                  0.98   data required time
+                                 -1.44   data arrival time
+-----------------------------------------------------------------------------
+                                  0.46   slack (MET)
+
+
+Startpoint: i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_13__CG_Inst.clk_en_reg
+            (negative level-sensitive latch clocked by clk_i)
+Endpoint: i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_13__CG_Inst.U2
+          (rising clock gating-check end-point clocked by clk_i)
+Path Group: gated clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          3.40    3.40   clock clk_i (fall edge)
+                          0.00    3.40   clock source latency
+     1   44.61    0.00    0.00    3.40 v clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    3.41 v wire24537/A (BUF_X16)
+     2   55.83    0.01    0.03    3.44 v wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.03    0.02    3.46 v clkbuf_0_clk_i/A (CLKBUF_X3)
+     2   23.89    0.02    0.06    3.52 v clkbuf_0_clk_i/Z (CLKBUF_X3)
+                                         clknet_0_clk_i (net)
+                  0.02    0.00    3.52 v clkbuf_1_1_0_clk_i/A (CLKBUF_X3)
+     2    8.94    0.01    0.04    3.56 v clkbuf_1_1_0_clk_i/Z (CLKBUF_X3)
+                                         clknet_1_1_0_clk_i (net)
+                  0.01    0.00    3.56 v max_length24539/A (BUF_X8)
+     2   56.16    0.01    0.03    3.59 v max_length24539/Z (BUF_X8)
+                                         net24538 (net)
+                  0.03    0.02    3.61 v clkbuf_leaf_1_clk_i/A (CLKBUF_X3)
+     4   67.27    0.05    0.10    3.71 v clkbuf_leaf_1_clk_i/Z (CLKBUF_X3)
+                                         clknet_leaf_1_clk_i (net)
+                  0.05    0.00    3.71 v i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_WE_GLOBAL.U2/A2 (AND2_X1)
+     2    5.42    0.01    0.06    3.77 v i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_WE_GLOBAL.U2/ZN (AND2_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i (net)
+                  0.01    0.00    3.77 v delaybuf_4_clk_i/A (CLKBUF_X3)
+     1    1.54    0.01    0.03    3.80 v delaybuf_4_clk_i/Z (CLKBUF_X3)
+                                         delaynet_4_clk_i (net)
+                  0.01    0.00    3.80 v delaybuf_5_clk_i/A (CLKBUF_X3)
+     1    1.63    0.01    0.03    3.83 v delaybuf_5_clk_i/Z (CLKBUF_X3)
+                                         delaynet_5_clk_i (net)
+                  0.01    0.00    3.83 v delaybuf_6_clk_i/A (CLKBUF_X3)
+     1    1.53    0.01    0.03    3.85 v delaybuf_6_clk_i/Z (CLKBUF_X3)
+                                         delaynet_6_clk_i (net)
+                  0.01    0.00    3.85 v delaybuf_7_clk_i/A (CLKBUF_X3)
+     1    1.80    0.01    0.03    3.88 v delaybuf_7_clk_i/Z (CLKBUF_X3)
+                                         delaynet_7_clk_i (net)
+                  0.01    0.00    3.88 v clkbuf_regs_1_clk_i/A (CLKBUF_X3)
+     1    1.28    0.01    0.03    3.90 v clkbuf_regs_1_clk_i/Z (CLKBUF_X3)
+                                         i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i_regs (net)
+                  0.01    0.00    3.90 v clkbuf_0_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i_regs/A (CLKBUF_X3)
+     4    8.28    0.01    0.03    3.94 v clkbuf_0_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_0_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i_regs (net)
+                  0.01    0.00    3.94 v clkbuf_2_2__f_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i_regs/A (CLKBUF_X3)
+     8    9.98    0.01    0.04    3.98 v clkbuf_2_2__f_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_2_2__leaf_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i_regs (net)
+                  0.01    0.00    3.98 v i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_13__CG_Inst.clk_en_reg/GN (DLL_X1)
+     1    4.85    0.02    0.06    4.04 ^ i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_13__CG_Inst.clk_en_reg/Q (DLL_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_13__CG_Inst.clk_en (net)
+                  0.02    0.00    4.04 ^ i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_13__CG_Inst.U2/A1 (AND2_X1)
+                                  4.04   data arrival time
+
+                          3.40    3.40   clock clk_i (fall edge)
+                          0.00    3.40   clock source latency
+     1   44.61    0.00    0.00    3.40 v clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    3.41 v wire24537/A (BUF_X16)
+     2   55.83    0.01    0.03    3.44 v wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.03    0.02    3.46 v clkbuf_0_clk_i/A (CLKBUF_X3)
+     2   23.89    0.02    0.06    3.52 v clkbuf_0_clk_i/Z (CLKBUF_X3)
+                                         clknet_0_clk_i (net)
+                  0.02    0.00    3.52 v clkbuf_1_1_0_clk_i/A (CLKBUF_X3)
+     2    8.94    0.01    0.04    3.56 v clkbuf_1_1_0_clk_i/Z (CLKBUF_X3)
+                                         clknet_1_1_0_clk_i (net)
+                  0.01    0.00    3.56 v max_length24539/A (BUF_X8)
+     2   56.16    0.01    0.03    3.59 v max_length24539/Z (BUF_X8)
+                                         net24538 (net)
+                  0.03    0.02    3.61 v clkbuf_leaf_1_clk_i/A (CLKBUF_X3)
+     4   67.27    0.05    0.10    3.71 v clkbuf_leaf_1_clk_i/Z (CLKBUF_X3)
+                                         clknet_leaf_1_clk_i (net)
+                  0.05    0.00    3.71 v i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_WE_GLOBAL.U2/A2 (AND2_X1)
+     2    5.42    0.01    0.06    3.77 v i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_WE_GLOBAL.U2/ZN (AND2_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i (net)
+                  0.01    0.00    3.77 v clkbuf_0_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i/A (CLKBUF_X3)
+     2    3.53    0.01    0.03    3.80 v clkbuf_0_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i/Z (CLKBUF_X3)
+                                         clknet_0_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i (net)
+                  0.01    0.00    3.80 v clkbuf_1_1__f_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i/A (CLKBUF_X3)
+     4    8.82    0.01    0.03    3.84 v clkbuf_1_1__f_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i/Z (CLKBUF_X3)
+                                         clknet_1_1__leaf_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i (net)
+                  0.01    0.00    3.84 v clkbuf_leaf_6_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i/A (CLKBUF_X3)
+     4    5.10    0.01    0.03    3.87 v clkbuf_leaf_6_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i/Z (CLKBUF_X3)
+                                         clknet_leaf_6_i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_i (net)
+                  0.01    0.00    3.87 v i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_13__CG_Inst.U2/A2 (AND2_X1)
+                          0.08    3.95   clock uncertainty
+                          0.00    3.95   clock reconvergence pessimism
+                          0.00    3.95   clock gating hold time
+                                  3.95   data required time
+-----------------------------------------------------------------------------
+                                  3.95   data required time
+                                 -4.04   data arrival time
+-----------------------------------------------------------------------------
+                                  0.09   slack (MET)
+
+
+Startpoint: i_tile/gen_banks_15__i_tcdm_adapter.amo_operand_b_q_reg_14_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: i_tile/gen_banks_15__mem_bank/genblk1_sram_instance
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk_i (rise edge)
+                          0.00    0.00   clock source latency
+     1   46.02    0.00    0.00    0.00 ^ clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    0.01 ^ wire24537/A (BUF_X16)
+     2   56.17    0.01    0.02    0.04 ^ wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.03    0.02    0.06 ^ clkbuf_regs_0_clk_i/A (CLKBUF_X3)
+     1    1.73    0.01    0.03    0.09 ^ clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+                                         clk_i_regs (net)
+                  0.01    0.00    0.09 ^ clkbuf_0_clk_i_regs/A (CLKBUF_X3)
+     2   34.59    0.03    0.05    0.14 ^ clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_0_clk_i_regs (net)
+                  0.03    0.01    0.15 ^ clkbuf_1_1_0_clk_i_regs/A (CLKBUF_X3)
+     2   29.61    0.02    0.06    0.21 ^ clkbuf_1_1_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_1_1_0_clk_i_regs (net)
+                  0.02    0.00    0.21 ^ clkbuf_2_3_0_clk_i_regs/A (CLKBUF_X3)
+     4   34.14    0.03    0.06    0.27 ^ clkbuf_2_3_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_2_3_0_clk_i_regs (net)
+                  0.03    0.00    0.27 ^ clkbuf_4_15_0_clk_i_regs/A (CLKBUF_X3)
+     8   47.18    0.04    0.07    0.34 ^ clkbuf_4_15_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_4_15_0_clk_i_regs (net)
+                  0.04    0.01    0.35 ^ clkbuf_7_126_0_clk_i_regs/A (CLKBUF_X3)
+     2   16.80    0.02    0.05    0.40 ^ clkbuf_7_126_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_7_126_0_clk_i_regs (net)
+                  0.02    0.00    0.40 ^ clkbuf_8_253__f_clk_i_regs/A (CLKBUF_X3)
+     5   19.11    0.02    0.05    0.45 ^ clkbuf_8_253__f_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_8_253__leaf_clk_i_regs (net)
+                  0.02    0.00    0.45 ^ clkbuf_leaf_1076_clk_i_regs/A (CLKBUF_X3)
+     6    8.02    0.01    0.04    0.49 ^ clkbuf_leaf_1076_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_1076_clk_i_regs (net)
+                  0.01    0.00    0.49 ^ i_tile/gen_banks_15__i_tcdm_adapter.amo_operand_b_q_reg_14_/CK (DFFR_X1)
+     5    8.99    0.01    0.10    0.59 v i_tile/gen_banks_15__i_tcdm_adapter.amo_operand_b_q_reg_14_/Q (DFFR_X1)
+                                         i_tile/gen_banks_15__i_tcdm_adapter.amo_operand_b_q_14_ (net)
+                  0.01    0.00    0.59 v i_tile/gen_banks_15__i_tcdm_adapter.U35/A1 (NOR2_X1)
+     1    1.63    0.02    0.02    0.61 ^ i_tile/gen_banks_15__i_tcdm_adapter.U35/ZN (NOR2_X1)
+                                         i_tile/gen_banks_15__i_tcdm_adapter.n12 (net)
+                  0.02    0.00    0.61 ^ i_tile/gen_banks_15__i_tcdm_adapter.U492/B2 (OAI21_X1)
+     1    1.65    0.01    0.02    0.63 v i_tile/gen_banks_15__i_tcdm_adapter.U492/ZN (OAI21_X1)
+                                         i_tile/gen_banks_15__i_tcdm_adapter.n555 (net)
+                  0.01    0.00    0.63 v i_tile/gen_banks_15__i_tcdm_adapter.U496/A2 (NAND4_X1)
+     1   21.78    0.05    0.07    0.70 ^ i_tile/gen_banks_15__i_tcdm_adapter.U496/ZN (NAND4_X1)
+                                         i_tile/gen_banks_15__i_tcdm_adapter.out_wdata_o_14_ (net)
+                  0.08    0.00    0.70 ^ i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[14] (fakeram45_256x32)
+                                  0.70   data arrival time
+
+                          0.00    0.00   clock clk_i (rise edge)
+                          0.00    0.00   clock source latency
+     1   46.02    0.00    0.00    0.00 ^ clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    0.01 ^ wire24537/A (BUF_X16)
+     2   56.17    0.01    0.02    0.04 ^ wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.03    0.02    0.06 ^ clkbuf_0_clk_i/A (CLKBUF_X3)
+     2   24.24    0.02    0.05    0.11 ^ clkbuf_0_clk_i/Z (CLKBUF_X3)
+                                         clknet_0_clk_i (net)
+                  0.02    0.00    0.12 ^ clkbuf_1_1_0_clk_i/A (CLKBUF_X3)
+     2    9.89    0.01    0.04    0.16 ^ clkbuf_1_1_0_clk_i/Z (CLKBUF_X3)
+                                         clknet_1_1_0_clk_i (net)
+                  0.01    0.00    0.16 ^ delaybuf_28_clk_i/A (CLKBUF_X3)
+     1    3.63    0.01    0.03    0.19 ^ delaybuf_28_clk_i/Z (CLKBUF_X3)
+                                         delaynet_28_clk_i (net)
+                  0.01    0.00    0.19 ^ delaybuf_29_clk_i/A (CLKBUF_X3)
+     1    3.26    0.01    0.03    0.21 ^ delaybuf_29_clk_i/Z (CLKBUF_X3)
+                                         delaynet_29_clk_i (net)
+                  0.01    0.00    0.21 ^ delaybuf_30_clk_i/A (CLKBUF_X3)
+     1    3.38    0.01    0.03    0.24 ^ delaybuf_30_clk_i/Z (CLKBUF_X3)
+                                         delaynet_30_clk_i (net)
+                  0.01    0.00    0.24 ^ delaybuf_31_clk_i/A (CLKBUF_X3)
+     1    3.36    0.01    0.03    0.27 ^ delaybuf_31_clk_i/Z (CLKBUF_X3)
+                                         delaynet_31_clk_i (net)
+                  0.01    0.00    0.27 ^ delaybuf_32_clk_i/A (CLKBUF_X3)
+     1    3.21    0.01    0.03    0.30 ^ delaybuf_32_clk_i/Z (CLKBUF_X3)
+                                         delaynet_32_clk_i (net)
+                  0.01    0.00    0.30 ^ delaybuf_33_clk_i/A (CLKBUF_X3)
+     1    3.15    0.01    0.03    0.32 ^ delaybuf_33_clk_i/Z (CLKBUF_X3)
+                                         delaynet_33_clk_i (net)
+                  0.01    0.00    0.33 ^ delaybuf_34_clk_i/A (CLKBUF_X3)
+     1    2.70    0.01    0.03    0.35 ^ delaybuf_34_clk_i/Z (CLKBUF_X3)
+                                         delaynet_34_clk_i (net)
+                  0.01    0.00    0.35 ^ delaybuf_35_clk_i/A (CLKBUF_X3)
+     1    2.88    0.01    0.03    0.38 ^ delaybuf_35_clk_i/Z (CLKBUF_X3)
+                                         delaynet_35_clk_i (net)
+                  0.01    0.00    0.38 ^ delaybuf_36_clk_i/A (CLKBUF_X3)
+     1    3.42    0.01    0.03    0.41 ^ delaybuf_36_clk_i/Z (CLKBUF_X3)
+                                         delaynet_36_clk_i (net)
+                  0.01    0.00    0.41 ^ delaybuf_37_clk_i/A (CLKBUF_X3)
+     1    8.46    0.01    0.03    0.44 ^ delaybuf_37_clk_i/Z (CLKBUF_X3)
+                                         delaynet_37_clk_i (net)
+                  0.01    0.00    0.44 ^ wire24538/A (BUF_X8)
+     2   44.56    0.01    0.03    0.47 ^ wire24538/Z (BUF_X8)
+                                         net24537 (net)
+                  0.02    0.01    0.48 ^ clkbuf_leaf_3_clk_i/A (CLKBUF_X3)
+     3  101.57    0.08    0.11    0.59 ^ clkbuf_leaf_3_clk_i/Z (CLKBUF_X3)
+                                         clknet_leaf_3_clk_i (net)
+                  0.12    0.00    0.60 ^ i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/clk (fakeram45_256x32)
+                          0.08    0.68   clock uncertainty
+                          0.00    0.68   clock reconvergence pessimism
+                          0.05    0.73   library hold time
+                                  0.73   data required time
+-----------------------------------------------------------------------------
+                                  0.73   data required time
+                                 -0.70   data arrival time
+-----------------------------------------------------------------------------
+                                 -0.03   slack (VIOLATED)
+
+
+
+==========================================================================
+finish report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: rst_ni (input port clocked by vclk_i)
+Endpoint: i_tile/gen_banks_7__i_tcdm_adapter.addr_q_reg_6_
+          (recovery check against rising-edge clock clk_i)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock vclk_i (rise edge)
+                          0.07    0.07   clock network delay (ideal)
+                          1.20    1.27 ^ input external delay
+     1    2.94    0.00    0.00    1.27 ^ rst_ni (in)
+                                         rst_ni (net)
+                  0.00    0.00    1.27 ^ input988/A (BUF_X2)
+     8  103.08    0.08    0.08    1.35 ^ input988/Z (BUF_X2)
+                                         net987 (net)
+                  0.15    0.09    1.44 ^ i_tile/place24352/A (BUF_X1)
+     2    2.73    0.01    0.04    1.48 ^ i_tile/place24352/Z (BUF_X1)
+                                         i_tile/net24351 (net)
+                  0.01    0.00    1.48 ^ i_tile/place24351/A (BUF_X1)
+    10   40.43    0.09    0.11    1.59 ^ i_tile/place24351/Z (BUF_X1)
+                                         i_tile/net24350 (net)
+                  0.09    0.00    1.60 ^ i_tile/max_cap24504/A (BUF_X4)
+     3   51.07    0.03    0.05    1.64 ^ i_tile/max_cap24504/Z (BUF_X4)
+                                         i_tile/net24503 (net)
+                  0.03    0.01    1.66 ^ i_tile/place24349/A (BUF_X1)
+    11   48.91    0.11    0.13    1.79 ^ i_tile/place24349/Z (BUF_X1)
+                                         i_tile/net24348 (net)
+                  0.11    0.00    1.79 ^ i_tile/place24348/A (BUF_X2)
+    16   47.38    0.05    0.08    1.88 ^ i_tile/place24348/Z (BUF_X2)
+                                         i_tile/net24347 (net)
+                  0.05    0.01    1.88 ^ i_tile/place24306/A (BUF_X2)
+    11   46.40    0.05    0.08    1.96 ^ i_tile/place24306/Z (BUF_X2)
+                                         i_tile/net24305 (net)
+                  0.05    0.01    1.97 ^ i_tile/place24305/A (BUF_X1)
+    11   24.41    0.06    0.08    2.06 ^ i_tile/place24305/Z (BUF_X1)
+                                         i_tile/net24304 (net)
+                  0.06    0.01    2.06 ^ i_tile/place24304/A (BUF_X1)
+    10   21.43    0.05    0.08    2.14 ^ i_tile/place24304/Z (BUF_X1)
+                                         i_tile/net24303 (net)
+                  0.05    0.00    2.14 ^ i_tile/place24303/A (BUF_X1)
+    13   32.44    0.07    0.10    2.24 ^ i_tile/place24303/Z (BUF_X1)
+                                         i_tile/net24302 (net)
+                  0.07    0.01    2.25 ^ i_tile/place24302/A (BUF_X1)
+    14   31.09    0.07    0.10    2.35 ^ i_tile/place24302/Z (BUF_X1)
+                                         i_tile/net24301 (net)
+                  0.07    0.00    2.35 ^ i_tile/place24301/A (BUF_X1)
+    10   29.00    0.07    0.10    2.45 ^ i_tile/place24301/Z (BUF_X1)
+                                         i_tile/net24300 (net)
+                  0.07    0.00    2.45 ^ i_tile/place24299/A (BUF_X1)
+    13   29.81    0.07    0.10    2.55 ^ i_tile/place24299/Z (BUF_X1)
+                                         i_tile/net24298 (net)
+                  0.07    0.01    2.56 ^ i_tile/place24298/A (BUF_X1)
+    15   33.55    0.08    0.11    2.66 ^ i_tile/place24298/Z (BUF_X1)
+                                         i_tile/net24297 (net)
+                  0.08    0.00    2.67 ^ i_tile/gen_banks_7__i_tcdm_adapter.addr_q_reg_6_/RN (DFFR_X1)
+                                  2.67   data arrival time
+
+                          6.80    6.80   clock clk_i (rise edge)
+                          0.00    6.80   clock source latency
+     1   46.02    0.00    0.00    6.80 ^ clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    6.81 ^ wire24537/A (BUF_X16)
+     2   56.17    0.01    0.02    6.84 ^ wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.03    0.02    6.86 ^ clkbuf_regs_0_clk_i/A (CLKBUF_X3)
+     1    1.73    0.01    0.03    6.89 ^ clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+                                         clk_i_regs (net)
+                  0.01    0.00    6.89 ^ clkbuf_0_clk_i_regs/A (CLKBUF_X3)
+     2   34.59    0.03    0.05    6.94 ^ clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_0_clk_i_regs (net)
+                  0.03    0.00    6.95 ^ clkbuf_1_0_0_clk_i_regs/A (CLKBUF_X3)
+     2   30.79    0.03    0.06    7.01 ^ clkbuf_1_0_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_0_clk_i_regs (net)
+                  0.03    0.00    7.01 ^ clkbuf_2_1_0_clk_i_regs/A (CLKBUF_X3)
+     4   36.94    0.03    0.06    7.07 ^ clkbuf_2_1_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_2_1_0_clk_i_regs (net)
+                  0.03    0.01    7.08 ^ clkbuf_4_5_0_clk_i_regs/A (CLKBUF_X3)
+     8   60.29    0.05    0.08    7.16 ^ clkbuf_4_5_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_4_5_0_clk_i_regs (net)
+                  0.05    0.01    7.16 ^ clkbuf_7_43_0_clk_i_regs/A (CLKBUF_X3)
+     2   10.25    0.01    0.05    7.21 ^ clkbuf_7_43_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_7_43_0_clk_i_regs (net)
+                  0.01    0.00    7.21 ^ clkbuf_8_87__f_clk_i_regs/A (CLKBUF_X3)
+    10   27.08    0.02    0.05    7.26 ^ clkbuf_8_87__f_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_8_87__leaf_clk_i_regs (net)
+                  0.02    0.00    7.27 ^ clkbuf_leaf_1501_clk_i_regs/A (CLKBUF_X3)
+     7    9.91    0.01    0.04    7.31 ^ clkbuf_leaf_1501_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_1501_clk_i_regs (net)
+                  0.01    0.00    7.31 ^ i_tile/gen_banks_7__i_tcdm_adapter.addr_q_reg_6_/CK (DFFR_X1)
+                         -0.08    7.23   clock uncertainty
+                          0.00    7.23   clock reconvergence pessimism
+                          0.05    7.27   library recovery time
+                                  7.27   data required time
+-----------------------------------------------------------------------------
+                                  7.27   data required time
+                                 -2.67   data arrival time
+-----------------------------------------------------------------------------
+                                  4.61   slack (MET)
+
+
+Startpoint: i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.clk_en_reg
+            (negative level-sensitive latch clocked by clk_i')
+Endpoint: i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.U2
+          (rising clock gating-check end-point clocked by clk_i')
+Path Group: gated clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk_i' (fall edge)
+                          0.00    0.00   clock source latency
+     1   46.02    0.00    0.00    0.00 ^ clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    0.01 ^ wire24537/A (BUF_X16)
+     2   56.17    0.01    0.02    0.04 ^ wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.03    0.02    0.06 ^ clkbuf_regs_0_clk_i/A (CLKBUF_X3)
+     1    1.73    0.01    0.03    0.09 ^ clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+                                         clk_i_regs (net)
+                  0.01    0.00    0.09 ^ clkbuf_0_clk_i_regs/A (CLKBUF_X3)
+     2   34.59    0.03    0.05    0.14 ^ clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_0_clk_i_regs (net)
+                  0.03    0.00    0.15 ^ clkbuf_1_0_0_clk_i_regs/A (CLKBUF_X3)
+     2   30.79    0.03    0.06    0.21 ^ clkbuf_1_0_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_0_clk_i_regs (net)
+                  0.03    0.00    0.21 ^ clkbuf_2_0_0_clk_i_regs/A (CLKBUF_X3)
+     4   31.85    0.03    0.06    0.27 ^ clkbuf_2_0_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_0_clk_i_regs (net)
+                  0.03    0.00    0.27 ^ clkbuf_4_3_0_clk_i_regs/A (CLKBUF_X3)
+     8   92.47    0.06    0.09    0.36 ^ clkbuf_4_3_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_4_3_0_clk_i_regs (net)
+                  0.06    0.00    0.37 ^ clkbuf_7_28_0_clk_i_regs/A (CLKBUF_X3)
+     2    7.80    0.01    0.05    0.42 ^ clkbuf_7_28_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_7_28_0_clk_i_regs (net)
+                  0.01    0.00    0.42 ^ clkbuf_8_57__f_clk_i_regs/A (CLKBUF_X3)
+     4   13.30    0.01    0.04    0.46 ^ clkbuf_8_57__f_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_8_57__leaf_clk_i_regs (net)
+                  0.01    0.00    0.46 ^ clkbuf_leaf_238_clk_i_regs/A (CLKBUF_X3)
+     6   10.22    0.01    0.04    0.49 ^ clkbuf_leaf_238_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_238_clk_i_regs (net)
+                  0.01    0.00    0.49 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.i_clk_inv.U1_24525/A (INV_X1)
+     1    1.26    0.00    0.01    0.50 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.i_clk_inv.U1_24525/ZN (INV_X1)
+                                         net24524 (net)
+                  0.00    0.00    0.50 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.clk_en_reg/GN (DLL_X1)
+                          1.14    1.64   time given to startpoint
+                  0.01    0.00    1.64 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.clk_en_reg/D (DLL_X1)
+     1   49.40    0.05    0.11    1.75 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.clk_en_reg/Q (DLL_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.clk_en (net)
+                  0.06    0.03    1.78 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.U2/A1 (AND2_X1)
+                                  1.78   data arrival time
+
+                          3.40    3.40   clock clk_i' (rise edge)
+                          0.00    3.40   clock source latency
+     1   44.61    0.00    0.00    3.40 v clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    3.41 v wire24537/A (BUF_X16)
+     2   55.83    0.01    0.03    3.44 v wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.02    0.02    3.46 v clkbuf_regs_0_clk_i/A (CLKBUF_X3)
+     1    1.56    0.01    0.04    3.50 v clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+                                         clk_i_regs (net)
+                  0.01    0.00    3.50 v clkbuf_0_clk_i_regs/A (CLKBUF_X3)
+     2   34.25    0.03    0.05    3.55 v clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_0_clk_i_regs (net)
+                  0.03    0.00    3.56 v clkbuf_1_0_0_clk_i_regs/A (CLKBUF_X3)
+     2   30.44    0.02    0.06    3.62 v clkbuf_1_0_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_0_clk_i_regs (net)
+                  0.03    0.00    3.62 v clkbuf_2_0_0_clk_i_regs/A (CLKBUF_X3)
+     4   31.16    0.02    0.06    3.68 v clkbuf_2_0_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_0_clk_i_regs (net)
+                  0.03    0.00    3.69 v clkbuf_4_3_0_clk_i_regs/A (CLKBUF_X3)
+     8   91.09    0.06    0.10    3.78 v clkbuf_4_3_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_4_3_0_clk_i_regs (net)
+                  0.08    0.04    3.82 v clkbuf_7_24_0_clk_i_regs/A (CLKBUF_X3)
+     2    9.74    0.01    0.06    3.89 v clkbuf_7_24_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_7_24_0_clk_i_regs (net)
+                  0.01    0.00    3.89 v clkbuf_8_49__f_clk_i_regs/A (CLKBUF_X3)
+     5   12.99    0.01    0.04    3.93 v clkbuf_8_49__f_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_8_49__leaf_clk_i_regs (net)
+                  0.01    0.00    3.93 v clkbuf_leaf_282_clk_i_regs/A (CLKBUF_X3)
+     3    6.60    0.01    0.04    3.96 v clkbuf_leaf_282_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_282_clk_i_regs (net)
+                  0.01    0.00    3.96 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.i_clk_inv.U1_24526/A (INV_X1)
+     1   17.01    0.04    0.05    4.01 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.i_clk_inv.U1_24526/ZN (INV_X1)
+                                         net24525 (net)
+                  0.04    0.00    4.02 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.U2/A2 (AND2_X1)
+                         -0.08    3.94   clock uncertainty
+                          0.00    3.94   clock reconvergence pessimism
+                          0.00    3.94   clock gating setup time
+                                  3.94   data required time
+-----------------------------------------------------------------------------
+                                  3.94   data required time
+                                 -1.78   data arrival time
+-----------------------------------------------------------------------------
+                                  2.16   slack (MET)
+
+
+Startpoint: i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.data_reg_2__117_
+            (positive level-sensitive latch clocked by clk_i')
+Endpoint: i_tile/gen_banks_11__i_tcdm_adapter.amo_operand_b_q_reg_14_
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          3.40    3.40   clock clk_i' (rise edge)
+                          0.00    3.40   clock source latency
+     1   44.61    0.00    0.00    3.40 v clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    3.41 v wire24537/A (BUF_X16)
+     2   55.83    0.01    0.03    3.44 v wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.02    0.02    3.46 v clkbuf_regs_0_clk_i/A (CLKBUF_X3)
+     1    1.56    0.01    0.04    3.50 v clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+                                         clk_i_regs (net)
+                  0.01    0.00    3.50 v clkbuf_0_clk_i_regs/A (CLKBUF_X3)
+     2   34.25    0.03    0.05    3.55 v clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_0_clk_i_regs (net)
+                  0.03    0.00    3.56 v clkbuf_1_1_0_clk_i_regs/A (CLKBUF_X3)
+     2   29.26    0.02    0.06    3.62 v clkbuf_1_1_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_1_1_0_clk_i_regs (net)
+                  0.02    0.00    3.62 v clkbuf_2_2_0_clk_i_regs/A (CLKBUF_X3)
+     4   32.36    0.03    0.06    3.68 v clkbuf_2_2_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_2_2_0_clk_i_regs (net)
+                  0.03    0.00    3.69 v clkbuf_4_9_0_clk_i_regs/A (CLKBUF_X3)
+     8   67.04    0.05    0.09    3.77 v clkbuf_4_9_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_4_9_0_clk_i_regs (net)
+                  0.05    0.01    3.78 v clkbuf_7_77_0_clk_i_regs/A (CLKBUF_X3)
+     2    8.36    0.01    0.05    3.83 v clkbuf_7_77_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_7_77_0_clk_i_regs (net)
+                  0.01    0.00    3.84 v clkbuf_8_154__f_clk_i_regs/A (CLKBUF_X3)
+     9   26.05    0.02    0.05    3.89 v clkbuf_8_154__f_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_8_154__leaf_clk_i_regs (net)
+                  0.02    0.00    3.89 v clkbuf_leaf_521_clk_i_regs/A (CLKBUF_X3)
+     8   10.74    0.01    0.04    3.93 v clkbuf_leaf_521_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_521_clk_i_regs (net)
+                  0.01    0.00    3.93 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.i_clk_inv.U1_24532/A (INV_X1)
+     1   36.33    0.08    0.09    4.03 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.i_clk_inv.U1_24532/ZN (INV_X1)
+                                         net24531 (net)
+                  0.08    0.01    4.04 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_i_clk_gate.U2/A2 (AND2_X1)
+     1    1.75    0.01    0.05    4.08 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_i_clk_gate.U2/ZN (AND2_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld (net)
+                  0.01    0.00    4.08 ^ clkbuf_0_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/A (CLKBUF_X3)
+     4   23.93    0.02    0.05    4.13 ^ clkbuf_0_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/Z (CLKBUF_X3)
+                                         clknet_0_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld (net)
+                  0.02    0.00    4.13 ^ clkbuf_2_0__f_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/A (CLKBUF_X3)
+    11   38.05    0.03    0.06    4.19 ^ clkbuf_2_0__f_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/Z (CLKBUF_X3)
+                                         clknet_2_0__leaf_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld (net)
+                  0.03    0.00    4.19 ^ clkbuf_leaf_0_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/A (CLKBUF_X3)
+     6    9.58    0.01    0.04    4.24 ^ clkbuf_leaf_0_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/Z (CLKBUF_X3)
+                                         clknet_leaf_0_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld (net)
+                  0.01    0.00    4.24 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.data_reg_2__117_/G (DLH_X1)
+     1    1.90    0.01    0.06    4.30 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.data_reg_2__117_/Q (DLH_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.data_2__117_ (net)
+                  0.01    0.00    4.30 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2437/A2 (NAND2_X1)
+     1    2.30    0.02    0.02    4.32 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2437/ZN (NAND2_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.n4088 (net)
+                  0.02    0.00    4.32 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2439/A3 (NAND4_X1)
+     1    2.12    0.02    0.03    4.35 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2439/ZN (NAND4_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.n4091 (net)
+                  0.02    0.00    4.35 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2440/A1 (NAND2_X1)
+     1    2.48    0.01    0.02    4.37 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2440/ZN (NAND2_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.n4092 (net)
+                  0.01    0.00    4.37 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2441/A2 (NAND2_X1)
+     1    2.17    0.01    0.02    4.39 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2441/ZN (NAND2_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.n4094 (net)
+                  0.01    0.00    4.39 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U68/A4 (OR4_X2)
+     2   18.63    0.03    0.13    4.51 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U68/ZN (OR4_X2)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.inst_data_i_21_ (net)
+                  0.03    0.00    4.52 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1259/A2 (AND2_X1)
+     8   15.63    0.02    0.06    4.58 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1259/ZN (AND2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/n616 (net)
+                  0.02    0.00    4.58 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U26/A2 (AND2_X1)
+    11   43.02    0.05    0.09    4.66 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U26/ZN (AND2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/n2313 (net)
+                  0.05    0.01    4.67 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/place20759/A (BUF_X1)
+     7   19.08    0.02    0.07    4.74 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/place20759/Z (BUF_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/net20758 (net)
+                  0.02    0.00    4.74 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1922/B1 (AOI22_X1)
+     1    1.87    0.03    0.05    4.79 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1922/ZN (AOI22_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/n1290 (net)
+                  0.03    0.00    4.79 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1924/A3 (AND4_X1)
+     1    5.82    0.02    0.07    4.86 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1924/ZN (AND4_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/n1301 (net)
+                  0.02    0.00    4.86 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U438/A3 (NAND4_X1)
+     2   32.68    0.11    0.15    5.01 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U438/ZN (NAND4_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.acc_req_d_data_argb__7_ (net)
+                  0.11    0.00    5.01 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1037/A2 (NAND2_X1)
+     1    2.33    0.03    0.05    5.06 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1037/ZN (NAND2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n653 (net)
+                  0.03    0.00    5.06 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U151/A1 (AND3_X2)
+     3   12.90    0.02    0.06    5.12 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U151/ZN (AND3_X2)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n656 (net)
+                  0.02    0.00    5.12 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U554/A (INV_X1)
+     2    3.22    0.01    0.01    5.14 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U554/ZN (INV_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n260 (net)
+                  0.01    0.00    5.14 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U615/A1 (NAND2_X1)
+     1    1.85    0.01    0.01    5.15 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U615/ZN (NAND2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n659 (net)
+                  0.01    0.00    5.15 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1039/A2 (NAND2_X1)
+     2    2.03    0.01    0.02    5.17 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1039/ZN (NAND2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n735 (net)
+                  0.01    0.00    5.17 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U556/A2 (AND2_X1)
+     3    5.41    0.01    0.04    5.20 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U556/ZN (AND2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n1037 (net)
+                  0.01    0.00    5.20 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1117/B2 (AOI21_X1)
+     3    4.82    0.04    0.05    5.25 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1117/ZN (AOI21_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n1049 (net)
+                  0.04    0.00    5.25 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1121/B1 (OAI21_X1)
+     3    6.96    0.02    0.03    5.29 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1121/ZN (OAI21_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n1056 (net)
+                  0.02    0.00    5.29 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1127/B2 (AOI21_X1)
+     1    1.78    0.02    0.04    5.32 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1127/ZN (AOI21_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n753 (net)
+                  0.02    0.00    5.32 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1128/A (OAI21_X1)
+     2    8.32    0.02    0.04    5.36 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1128/ZN (OAI21_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n900 (net)
+                  0.02    0.00    5.36 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U231/A (INV_X2)
+    16   33.01    0.04    0.05    5.41 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U231/ZN (INV_X2)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n1072 (net)
+                  0.04    0.00    5.42 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1382/B1 (OAI21_X1)
+     1    2.62    0.01    0.02    5.44 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1382/ZN (OAI21_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n1012 (net)
+                  0.01    0.00    5.44 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1384/A (XNOR2_X1)
+     2    3.14    0.01    0.04    5.48 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1384/ZN (XNOR2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n2236 (net)
+                  0.01    0.00    5.48 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U2502/A2 (NAND2_X1)
+     1    1.78    0.01    0.02    5.50 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U2502/ZN (NAND2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n2237 (net)
+                  0.01    0.00    5.50 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U2503/A (OAI21_X1)
+     1    1.97    0.01    0.02    5.52 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U2503/ZN (OAI21_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n2249 (net)
+                  0.01    0.00    5.52 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U262/A2 (OR4_X1)
+     2    7.37    0.02    0.12    5.64 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U262/ZN (OR4_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_lsu.lsu_qaddr_i_23_ (net)
+                  0.02    0.00    5.64 v i_tile/place19472/A (BUF_X1)
+     3    5.88    0.01    0.04    5.68 v i_tile/place19472/Z (BUF_X1)
+                                         i_tile/net19471 (net)
+                  0.01    0.00    5.68 v i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U228/A2 (NOR2_X1)
+     1    1.04    0.02    0.02    5.71 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U228/ZN (NOR2_X1)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.n178 (net)
+                  0.02    0.00    5.71 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U230/A3 (AND4_X1)
+     1    1.15    0.01    0.06    5.76 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U230/ZN (AND4_X1)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.n182 (net)
+                  0.01    0.00    5.76 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U44/A2 (AND3_X1)
+     3   20.50    0.05    0.09    5.85 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U44/ZN (AND3_X1)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.addr_match_1_ (net)
+                  0.05    0.00    5.86 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U211/A3 (AND3_X1)
+     1    9.52    0.03    0.07    5.93 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U211/ZN (AND3_X1)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.addr_match_0_ (net)
+                  0.03    0.00    5.93 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.find_slave_select.U3/A (INV_X1)
+     2    5.07    0.01    0.02    5.95 v i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.find_slave_select.U3/ZN (INV_X1)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.find_slave_select.n2 (net)
+                  0.01    0.00    5.95 v i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.find_slave_select.U2/A1 (AND2_X2)
+     4   19.55    0.01    0.04    5.98 v i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.find_slave_select.U2/ZN (AND2_X2)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.find_slave_select.first_one_o_1_ (net)
+                  0.01    0.00    5.99 v i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U210/A1 (NOR2_X1)
+     1    1.10    0.01    0.02    6.01 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U210/ZN (NOR2_X1)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.i_req_demux.oup_sel_i_0_ (net)
+                  0.01    0.00    6.01 ^ i_tile/place18923/A (BUF_X1)
+     2   17.92    0.04    0.06    6.07 ^ i_tile/place18923/Z (BUF_X1)
+                                         i_tile/net18922 (net)
+                  0.04    0.00    6.07 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.i_req_demux.U2/A1 (AND2_X2)
+     1   21.23    0.03    0.06    6.13 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.i_req_demux.U2/ZN (AND2_X2)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.i_req_demux.oup_valid_o_1_ (net)
+                  0.03    0.00    6.14 ^ i_tile/i_local_req_interco/place18436/A (BUF_X2)
+     2   36.24    0.04    0.06    6.20 ^ i_tile/i_local_req_interco/place18436/Z (BUF_X2)
+                                         i_tile/i_local_req_interco/net18435 (net)
+                  0.04    0.01    6.21 ^ i_tile/i_local_req_interco/place18435/A (BUF_X1)
+     3    5.91    0.02    0.04    6.25 ^ i_tile/i_local_req_interco/place18435/Z (BUF_X1)
+                                         i_tile/i_local_req_interco/net18434 (net)
+                  0.02    0.00    6.25 ^ i_tile/i_local_req_interco/gen_inps_3__i_stream_demux.U18/A1 (AND2_X2)
+     4   18.75    0.02    0.05    6.30 ^ i_tile/i_local_req_interco/gen_inps_3__i_stream_demux.U18/ZN (AND2_X2)
+                                         i_tile/i_local_req_interco/gen_inps_3__i_stream_demux.n7 (net)
+                  0.02    0.00    6.30 ^ i_tile/i_local_req_interco/gen_inps_3__i_stream_demux.U6/A1 (AND2_X2)
+     5    9.95    0.02    0.04    6.34 ^ i_tile/i_local_req_interco/gen_inps_3__i_stream_demux.U6/ZN (AND2_X2)
+                                         i_tile/i_local_req_interco/gen_inps_3__i_stream_demux.oup_valid_o_11_ (net)
+                  0.02    0.00    6.34 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U51/A1 (OR2_X1)
+     1    1.85    0.01    0.03    6.37 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U51/ZN (OR2_X1)
+                                         i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.n38 (net)
+                  0.01    0.00    6.37 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U52/A3 (NOR3_X1)
+     1    1.54    0.01    0.01    6.38 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U52/ZN (NOR3_X1)
+                                         i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.n39 (net)
+                  0.01    0.00    6.38 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U9/A1 (OR2_X2)
+    11   19.66    0.02    0.06    6.44 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U9/ZN (OR2_X2)
+                                         i_tile/gen_banks_11__i_tcdm_adapter.i_metadata_register.data_i_ini_addr__2_ (net)
+                  0.02    0.00    6.44 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U114/A1 (AND2_X1)
+     5   11.05    0.01    0.05    6.48 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U114/ZN (AND2_X1)
+                                         i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.n856 (net)
+                  0.01    0.00    6.48 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U170/A (INV_X1)
+    12   29.46    0.07    0.08    6.56 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U170/ZN (INV_X1)
+                                         i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.n819 (net)
+                  0.07    0.00    6.57 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U771/B1 (OAI22_X1)
+     1    1.79    0.02    0.03    6.59 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U771/ZN (OAI22_X1)
+                                         i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.n710 (net)
+                  0.02    0.00    6.59 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U772/A4 (NOR4_X1)
+     1   10.30    0.12    0.17    6.77 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U772/ZN (NOR4_X1)
+                                         i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.n717 (net)
+                  0.12    0.00    6.77 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U776/A (OAI211_X1)
+     2    4.42    0.03    0.06    6.83 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U776/ZN (OAI211_X1)
+                                         i_tile/bank_req_payload_11__wdata__amo__0_ (net)
+                  0.03    0.00    6.83 v i_tile/gen_banks_11__i_tcdm_adapter.U557/A2 (NOR2_X1)
+     1    1.22    0.02    0.03    6.86 ^ i_tile/gen_banks_11__i_tcdm_adapter.U557/ZN (NOR2_X1)
+                                         i_tile/gen_banks_11__i_tcdm_adapter.n619 (net)
+                  0.02    0.00    6.86 ^ i_tile/gen_banks_11__i_tcdm_adapter.U558/A (MUX2_X1)
+     2    3.80    0.01    0.04    6.91 ^ i_tile/gen_banks_11__i_tcdm_adapter.U558/Z (MUX2_X1)
+                                         i_tile/gen_banks_11__i_tcdm_adapter.n629 (net)
+                  0.01    0.00    6.91 ^ i_tile/gen_banks_11__i_tcdm_adapter.U560/A1 (NAND2_X1)
+     3   44.83    0.08    0.09    7.00 v i_tile/gen_banks_11__i_tcdm_adapter.U560/ZN (NAND2_X1)
+                                         i_tile/gen_banks_11__i_tcdm_adapter.n620 (net)
+                  0.08    0.01    7.02 v i_tile/gen_banks_11__i_tcdm_adapter.U4/A1 (AND2_X2)
+     5   28.17    0.02    0.07    7.09 v i_tile/gen_banks_11__i_tcdm_adapter.U4/ZN (AND2_X2)
+                                         i_tile/gen_banks_11__i_tcdm_adapter.n657 (net)
+                  0.02    0.00    7.09 v i_tile/place16545/A (BUF_X8)
+    10   43.44    0.01    0.03    7.12 v i_tile/place16545/Z (BUF_X8)
+                                         i_tile/net16544 (net)
+                  0.02    0.01    7.13 v i_tile/gen_banks_11__i_tcdm_adapter.U615/S (MUX2_X1)
+     1    1.49    0.01    0.05    7.18 v i_tile/gen_banks_11__i_tcdm_adapter.U615/Z (MUX2_X1)
+                                         i_tile/gen_banks_11__i_tcdm_adapter.n701 (net)
+                  0.01    0.00    7.18 v i_tile/gen_banks_11__i_tcdm_adapter.amo_operand_b_q_reg_14_/D (DFFR_X1)
+                                  7.18   data arrival time
+
+                          6.80    6.80   clock clk_i (rise edge)
+                          0.00    6.80   clock source latency
+     1   46.02    0.00    0.00    6.80 ^ clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    6.81 ^ wire24537/A (BUF_X16)
+     2   56.17    0.01    0.02    6.84 ^ wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.03    0.02    6.86 ^ clkbuf_regs_0_clk_i/A (CLKBUF_X3)
+     1    1.73    0.01    0.03    6.89 ^ clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+                                         clk_i_regs (net)
+                  0.01    0.00    6.89 ^ clkbuf_0_clk_i_regs/A (CLKBUF_X3)
+     2   34.59    0.03    0.05    6.94 ^ clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_0_clk_i_regs (net)
+                  0.03    0.01    6.95 ^ clkbuf_1_1_0_clk_i_regs/A (CLKBUF_X3)
+     2   29.61    0.02    0.06    7.01 ^ clkbuf_1_1_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_1_1_0_clk_i_regs (net)
+                  0.02    0.00    7.01 ^ clkbuf_2_3_0_clk_i_regs/A (CLKBUF_X3)
+     4   34.14    0.03    0.06    7.07 ^ clkbuf_2_3_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_2_3_0_clk_i_regs (net)
+                  0.03    0.00    7.07 ^ clkbuf_4_15_0_clk_i_regs/A (CLKBUF_X3)
+     8   47.18    0.04    0.07    7.14 ^ clkbuf_4_15_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_4_15_0_clk_i_regs (net)
+                  0.04    0.01    7.15 ^ clkbuf_7_125_0_clk_i_regs/A (CLKBUF_X3)
+     2    9.37    0.01    0.05    7.19 ^ clkbuf_7_125_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_7_125_0_clk_i_regs (net)
+                  0.01    0.00    7.19 ^ clkbuf_8_251__f_clk_i_regs/A (CLKBUF_X3)
+     4   17.37    0.02    0.04    7.24 ^ clkbuf_8_251__f_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_8_251__leaf_clk_i_regs (net)
+                  0.02    0.00    7.24 ^ clkbuf_leaf_1037_clk_i_regs/A (CLKBUF_X3)
+     5    8.44    0.01    0.04    7.27 ^ clkbuf_leaf_1037_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_1037_clk_i_regs (net)
+                  0.01    0.00    7.27 ^ i_tile/gen_banks_11__i_tcdm_adapter.amo_operand_b_q_reg_14_/CK (DFFR_X1)
+                         -0.08    7.19   clock uncertainty
+                          0.00    7.19   clock reconvergence pessimism
+                         -0.04    7.16   library setup time
+                                  7.16   data required time
+-----------------------------------------------------------------------------
+                                  7.16   data required time
+                                 -7.18   data arrival time
+-----------------------------------------------------------------------------
+                                 -0.03   slack (VIOLATED)
+
+
+
+==========================================================================
+finish report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: rst_ni (input port clocked by vclk_i)
+Endpoint: i_tile/gen_banks_7__i_tcdm_adapter.addr_q_reg_6_
+          (recovery check against rising-edge clock clk_i)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock vclk_i (rise edge)
+                          0.07    0.07   clock network delay (ideal)
+                          1.20    1.27 ^ input external delay
+     1    2.94    0.00    0.00    1.27 ^ rst_ni (in)
+                                         rst_ni (net)
+                  0.00    0.00    1.27 ^ input988/A (BUF_X2)
+     8  103.08    0.08    0.08    1.35 ^ input988/Z (BUF_X2)
+                                         net987 (net)
+                  0.15    0.09    1.44 ^ i_tile/place24352/A (BUF_X1)
+     2    2.73    0.01    0.04    1.48 ^ i_tile/place24352/Z (BUF_X1)
+                                         i_tile/net24351 (net)
+                  0.01    0.00    1.48 ^ i_tile/place24351/A (BUF_X1)
+    10   40.43    0.09    0.11    1.59 ^ i_tile/place24351/Z (BUF_X1)
+                                         i_tile/net24350 (net)
+                  0.09    0.00    1.60 ^ i_tile/max_cap24504/A (BUF_X4)
+     3   51.07    0.03    0.05    1.64 ^ i_tile/max_cap24504/Z (BUF_X4)
+                                         i_tile/net24503 (net)
+                  0.03    0.01    1.66 ^ i_tile/place24349/A (BUF_X1)
+    11   48.91    0.11    0.13    1.79 ^ i_tile/place24349/Z (BUF_X1)
+                                         i_tile/net24348 (net)
+                  0.11    0.00    1.79 ^ i_tile/place24348/A (BUF_X2)
+    16   47.38    0.05    0.08    1.88 ^ i_tile/place24348/Z (BUF_X2)
+                                         i_tile/net24347 (net)
+                  0.05    0.01    1.88 ^ i_tile/place24306/A (BUF_X2)
+    11   46.40    0.05    0.08    1.96 ^ i_tile/place24306/Z (BUF_X2)
+                                         i_tile/net24305 (net)
+                  0.05    0.01    1.97 ^ i_tile/place24305/A (BUF_X1)
+    11   24.41    0.06    0.08    2.06 ^ i_tile/place24305/Z (BUF_X1)
+                                         i_tile/net24304 (net)
+                  0.06    0.01    2.06 ^ i_tile/place24304/A (BUF_X1)
+    10   21.43    0.05    0.08    2.14 ^ i_tile/place24304/Z (BUF_X1)
+                                         i_tile/net24303 (net)
+                  0.05    0.00    2.14 ^ i_tile/place24303/A (BUF_X1)
+    13   32.44    0.07    0.10    2.24 ^ i_tile/place24303/Z (BUF_X1)
+                                         i_tile/net24302 (net)
+                  0.07    0.01    2.25 ^ i_tile/place24302/A (BUF_X1)
+    14   31.09    0.07    0.10    2.35 ^ i_tile/place24302/Z (BUF_X1)
+                                         i_tile/net24301 (net)
+                  0.07    0.00    2.35 ^ i_tile/place24301/A (BUF_X1)
+    10   29.00    0.07    0.10    2.45 ^ i_tile/place24301/Z (BUF_X1)
+                                         i_tile/net24300 (net)
+                  0.07    0.00    2.45 ^ i_tile/place24299/A (BUF_X1)
+    13   29.81    0.07    0.10    2.55 ^ i_tile/place24299/Z (BUF_X1)
+                                         i_tile/net24298 (net)
+                  0.07    0.01    2.56 ^ i_tile/place24298/A (BUF_X1)
+    15   33.55    0.08    0.11    2.66 ^ i_tile/place24298/Z (BUF_X1)
+                                         i_tile/net24297 (net)
+                  0.08    0.00    2.67 ^ i_tile/gen_banks_7__i_tcdm_adapter.addr_q_reg_6_/RN (DFFR_X1)
+                                  2.67   data arrival time
+
+                          6.80    6.80   clock clk_i (rise edge)
+                          0.00    6.80   clock source latency
+     1   46.02    0.00    0.00    6.80 ^ clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    6.81 ^ wire24537/A (BUF_X16)
+     2   56.17    0.01    0.02    6.84 ^ wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.03    0.02    6.86 ^ clkbuf_regs_0_clk_i/A (CLKBUF_X3)
+     1    1.73    0.01    0.03    6.89 ^ clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+                                         clk_i_regs (net)
+                  0.01    0.00    6.89 ^ clkbuf_0_clk_i_regs/A (CLKBUF_X3)
+     2   34.59    0.03    0.05    6.94 ^ clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_0_clk_i_regs (net)
+                  0.03    0.00    6.95 ^ clkbuf_1_0_0_clk_i_regs/A (CLKBUF_X3)
+     2   30.79    0.03    0.06    7.01 ^ clkbuf_1_0_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_0_clk_i_regs (net)
+                  0.03    0.00    7.01 ^ clkbuf_2_1_0_clk_i_regs/A (CLKBUF_X3)
+     4   36.94    0.03    0.06    7.07 ^ clkbuf_2_1_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_2_1_0_clk_i_regs (net)
+                  0.03    0.01    7.08 ^ clkbuf_4_5_0_clk_i_regs/A (CLKBUF_X3)
+     8   60.29    0.05    0.08    7.16 ^ clkbuf_4_5_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_4_5_0_clk_i_regs (net)
+                  0.05    0.01    7.16 ^ clkbuf_7_43_0_clk_i_regs/A (CLKBUF_X3)
+     2   10.25    0.01    0.05    7.21 ^ clkbuf_7_43_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_7_43_0_clk_i_regs (net)
+                  0.01    0.00    7.21 ^ clkbuf_8_87__f_clk_i_regs/A (CLKBUF_X3)
+    10   27.08    0.02    0.05    7.26 ^ clkbuf_8_87__f_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_8_87__leaf_clk_i_regs (net)
+                  0.02    0.00    7.27 ^ clkbuf_leaf_1501_clk_i_regs/A (CLKBUF_X3)
+     7    9.91    0.01    0.04    7.31 ^ clkbuf_leaf_1501_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_1501_clk_i_regs (net)
+                  0.01    0.00    7.31 ^ i_tile/gen_banks_7__i_tcdm_adapter.addr_q_reg_6_/CK (DFFR_X1)
+                         -0.08    7.23   clock uncertainty
+                          0.00    7.23   clock reconvergence pessimism
+                          0.05    7.27   library recovery time
+                                  7.27   data required time
+-----------------------------------------------------------------------------
+                                  7.27   data required time
+                                 -2.67   data arrival time
+-----------------------------------------------------------------------------
+                                  4.61   slack (MET)
+
+
+Startpoint: i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.clk_en_reg
+            (negative level-sensitive latch clocked by clk_i')
+Endpoint: i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.U2
+          (rising clock gating-check end-point clocked by clk_i')
+Path Group: gated clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk_i' (fall edge)
+                          0.00    0.00   clock source latency
+     1   46.02    0.00    0.00    0.00 ^ clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    0.01 ^ wire24537/A (BUF_X16)
+     2   56.17    0.01    0.02    0.04 ^ wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.03    0.02    0.06 ^ clkbuf_regs_0_clk_i/A (CLKBUF_X3)
+     1    1.73    0.01    0.03    0.09 ^ clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+                                         clk_i_regs (net)
+                  0.01    0.00    0.09 ^ clkbuf_0_clk_i_regs/A (CLKBUF_X3)
+     2   34.59    0.03    0.05    0.14 ^ clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_0_clk_i_regs (net)
+                  0.03    0.00    0.15 ^ clkbuf_1_0_0_clk_i_regs/A (CLKBUF_X3)
+     2   30.79    0.03    0.06    0.21 ^ clkbuf_1_0_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_0_clk_i_regs (net)
+                  0.03    0.00    0.21 ^ clkbuf_2_0_0_clk_i_regs/A (CLKBUF_X3)
+     4   31.85    0.03    0.06    0.27 ^ clkbuf_2_0_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_0_clk_i_regs (net)
+                  0.03    0.00    0.27 ^ clkbuf_4_3_0_clk_i_regs/A (CLKBUF_X3)
+     8   92.47    0.06    0.09    0.36 ^ clkbuf_4_3_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_4_3_0_clk_i_regs (net)
+                  0.06    0.00    0.37 ^ clkbuf_7_28_0_clk_i_regs/A (CLKBUF_X3)
+     2    7.80    0.01    0.05    0.42 ^ clkbuf_7_28_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_7_28_0_clk_i_regs (net)
+                  0.01    0.00    0.42 ^ clkbuf_8_57__f_clk_i_regs/A (CLKBUF_X3)
+     4   13.30    0.01    0.04    0.46 ^ clkbuf_8_57__f_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_8_57__leaf_clk_i_regs (net)
+                  0.01    0.00    0.46 ^ clkbuf_leaf_238_clk_i_regs/A (CLKBUF_X3)
+     6   10.22    0.01    0.04    0.49 ^ clkbuf_leaf_238_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_238_clk_i_regs (net)
+                  0.01    0.00    0.49 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.i_clk_inv.U1_24525/A (INV_X1)
+     1    1.26    0.00    0.01    0.50 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.i_clk_inv.U1_24525/ZN (INV_X1)
+                                         net24524 (net)
+                  0.00    0.00    0.50 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.clk_en_reg/GN (DLL_X1)
+                          1.14    1.64   time given to startpoint
+                  0.01    0.00    1.64 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.clk_en_reg/D (DLL_X1)
+     1   49.40    0.05    0.11    1.75 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.clk_en_reg/Q (DLL_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.clk_en (net)
+                  0.06    0.03    1.78 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.U2/A1 (AND2_X1)
+                                  1.78   data arrival time
+
+                          3.40    3.40   clock clk_i' (rise edge)
+                          0.00    3.40   clock source latency
+     1   44.61    0.00    0.00    3.40 v clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    3.41 v wire24537/A (BUF_X16)
+     2   55.83    0.01    0.03    3.44 v wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.02    0.02    3.46 v clkbuf_regs_0_clk_i/A (CLKBUF_X3)
+     1    1.56    0.01    0.04    3.50 v clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+                                         clk_i_regs (net)
+                  0.01    0.00    3.50 v clkbuf_0_clk_i_regs/A (CLKBUF_X3)
+     2   34.25    0.03    0.05    3.55 v clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_0_clk_i_regs (net)
+                  0.03    0.00    3.56 v clkbuf_1_0_0_clk_i_regs/A (CLKBUF_X3)
+     2   30.44    0.02    0.06    3.62 v clkbuf_1_0_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_0_clk_i_regs (net)
+                  0.03    0.00    3.62 v clkbuf_2_0_0_clk_i_regs/A (CLKBUF_X3)
+     4   31.16    0.02    0.06    3.68 v clkbuf_2_0_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_0_clk_i_regs (net)
+                  0.03    0.00    3.69 v clkbuf_4_3_0_clk_i_regs/A (CLKBUF_X3)
+     8   91.09    0.06    0.10    3.78 v clkbuf_4_3_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_4_3_0_clk_i_regs (net)
+                  0.08    0.04    3.82 v clkbuf_7_24_0_clk_i_regs/A (CLKBUF_X3)
+     2    9.74    0.01    0.06    3.89 v clkbuf_7_24_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_7_24_0_clk_i_regs (net)
+                  0.01    0.00    3.89 v clkbuf_8_49__f_clk_i_regs/A (CLKBUF_X3)
+     5   12.99    0.01    0.04    3.93 v clkbuf_8_49__f_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_8_49__leaf_clk_i_regs (net)
+                  0.01    0.00    3.93 v clkbuf_leaf_282_clk_i_regs/A (CLKBUF_X3)
+     3    6.60    0.01    0.04    3.96 v clkbuf_leaf_282_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_282_clk_i_regs (net)
+                  0.01    0.00    3.96 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.i_clk_inv.U1_24526/A (INV_X1)
+     1   17.01    0.04    0.05    4.01 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.i_clk_inv.U1_24526/ZN (INV_X1)
+                                         net24525 (net)
+                  0.04    0.00    4.02 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_i_clk_gate.U2/A2 (AND2_X1)
+                         -0.08    3.94   clock uncertainty
+                          0.00    3.94   clock reconvergence pessimism
+                          0.00    3.94   clock gating setup time
+                                  3.94   data required time
+-----------------------------------------------------------------------------
+                                  3.94   data required time
+                                 -1.78   data arrival time
+-----------------------------------------------------------------------------
+                                  2.16   slack (MET)
+
+
+Startpoint: i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.data_reg_2__117_
+            (positive level-sensitive latch clocked by clk_i')
+Endpoint: i_tile/gen_banks_11__i_tcdm_adapter.amo_operand_b_q_reg_14_
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          3.40    3.40   clock clk_i' (rise edge)
+                          0.00    3.40   clock source latency
+     1   44.61    0.00    0.00    3.40 v clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    3.41 v wire24537/A (BUF_X16)
+     2   55.83    0.01    0.03    3.44 v wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.02    0.02    3.46 v clkbuf_regs_0_clk_i/A (CLKBUF_X3)
+     1    1.56    0.01    0.04    3.50 v clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+                                         clk_i_regs (net)
+                  0.01    0.00    3.50 v clkbuf_0_clk_i_regs/A (CLKBUF_X3)
+     2   34.25    0.03    0.05    3.55 v clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_0_clk_i_regs (net)
+                  0.03    0.00    3.56 v clkbuf_1_1_0_clk_i_regs/A (CLKBUF_X3)
+     2   29.26    0.02    0.06    3.62 v clkbuf_1_1_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_1_1_0_clk_i_regs (net)
+                  0.02    0.00    3.62 v clkbuf_2_2_0_clk_i_regs/A (CLKBUF_X3)
+     4   32.36    0.03    0.06    3.68 v clkbuf_2_2_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_2_2_0_clk_i_regs (net)
+                  0.03    0.00    3.69 v clkbuf_4_9_0_clk_i_regs/A (CLKBUF_X3)
+     8   67.04    0.05    0.09    3.77 v clkbuf_4_9_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_4_9_0_clk_i_regs (net)
+                  0.05    0.01    3.78 v clkbuf_7_77_0_clk_i_regs/A (CLKBUF_X3)
+     2    8.36    0.01    0.05    3.83 v clkbuf_7_77_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_7_77_0_clk_i_regs (net)
+                  0.01    0.00    3.84 v clkbuf_8_154__f_clk_i_regs/A (CLKBUF_X3)
+     9   26.05    0.02    0.05    3.89 v clkbuf_8_154__f_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_8_154__leaf_clk_i_regs (net)
+                  0.02    0.00    3.89 v clkbuf_leaf_521_clk_i_regs/A (CLKBUF_X3)
+     8   10.74    0.01    0.04    3.93 v clkbuf_leaf_521_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_521_clk_i_regs (net)
+                  0.01    0.00    3.93 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.i_clk_inv.U1_24532/A (INV_X1)
+     1   36.33    0.08    0.09    4.03 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.i_clk_inv.U1_24532/ZN (INV_X1)
+                                         net24531 (net)
+                  0.08    0.01    4.04 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_i_clk_gate.U2/A2 (AND2_X1)
+     1    1.75    0.01    0.05    4.08 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_i_clk_gate.U2/ZN (AND2_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld (net)
+                  0.01    0.00    4.08 ^ clkbuf_0_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/A (CLKBUF_X3)
+     4   23.93    0.02    0.05    4.13 ^ clkbuf_0_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/Z (CLKBUF_X3)
+                                         clknet_0_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld (net)
+                  0.02    0.00    4.13 ^ clkbuf_2_0__f_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/A (CLKBUF_X3)
+    11   38.05    0.03    0.06    4.19 ^ clkbuf_2_0__f_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/Z (CLKBUF_X3)
+                                         clknet_2_0__leaf_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld (net)
+                  0.03    0.00    4.19 ^ clkbuf_leaf_0_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/A (CLKBUF_X3)
+     6    9.58    0.01    0.04    4.24 ^ clkbuf_leaf_0_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/Z (CLKBUF_X3)
+                                         clknet_leaf_0_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld (net)
+                  0.01    0.00    4.24 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.data_reg_2__117_/G (DLH_X1)
+     1    1.90    0.01    0.06    4.30 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.data_reg_2__117_/Q (DLH_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.data_2__117_ (net)
+                  0.01    0.00    4.30 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2437/A2 (NAND2_X1)
+     1    2.30    0.02    0.02    4.32 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2437/ZN (NAND2_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.n4088 (net)
+                  0.02    0.00    4.32 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2439/A3 (NAND4_X1)
+     1    2.12    0.02    0.03    4.35 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2439/ZN (NAND4_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.n4091 (net)
+                  0.02    0.00    4.35 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2440/A1 (NAND2_X1)
+     1    2.48    0.01    0.02    4.37 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2440/ZN (NAND2_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.n4092 (net)
+                  0.01    0.00    4.37 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2441/A2 (NAND2_X1)
+     1    2.17    0.01    0.02    4.39 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2441/ZN (NAND2_X1)
+                                         i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.n4094 (net)
+                  0.01    0.00    4.39 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U68/A4 (OR4_X2)
+     2   18.63    0.03    0.13    4.51 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U68/ZN (OR4_X2)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.inst_data_i_21_ (net)
+                  0.03    0.00    4.52 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1259/A2 (AND2_X1)
+     8   15.63    0.02    0.06    4.58 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1259/ZN (AND2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/n616 (net)
+                  0.02    0.00    4.58 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U26/A2 (AND2_X1)
+    11   43.02    0.05    0.09    4.66 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U26/ZN (AND2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/n2313 (net)
+                  0.05    0.01    4.67 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/place20759/A (BUF_X1)
+     7   19.08    0.02    0.07    4.74 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/place20759/Z (BUF_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/net20758 (net)
+                  0.02    0.00    4.74 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1922/B1 (AOI22_X1)
+     1    1.87    0.03    0.05    4.79 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1922/ZN (AOI22_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/n1290 (net)
+                  0.03    0.00    4.79 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1924/A3 (AND4_X1)
+     1    5.82    0.02    0.07    4.86 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1924/ZN (AND4_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/n1301 (net)
+                  0.02    0.00    4.86 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U438/A3 (NAND4_X1)
+     2   32.68    0.11    0.15    5.01 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U438/ZN (NAND4_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.acc_req_d_data_argb__7_ (net)
+                  0.11    0.00    5.01 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1037/A2 (NAND2_X1)
+     1    2.33    0.03    0.05    5.06 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1037/ZN (NAND2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n653 (net)
+                  0.03    0.00    5.06 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U151/A1 (AND3_X2)
+     3   12.90    0.02    0.06    5.12 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U151/ZN (AND3_X2)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n656 (net)
+                  0.02    0.00    5.12 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U554/A (INV_X1)
+     2    3.22    0.01    0.01    5.14 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U554/ZN (INV_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n260 (net)
+                  0.01    0.00    5.14 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U615/A1 (NAND2_X1)
+     1    1.85    0.01    0.01    5.15 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U615/ZN (NAND2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n659 (net)
+                  0.01    0.00    5.15 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1039/A2 (NAND2_X1)
+     2    2.03    0.01    0.02    5.17 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1039/ZN (NAND2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n735 (net)
+                  0.01    0.00    5.17 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U556/A2 (AND2_X1)
+     3    5.41    0.01    0.04    5.20 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U556/ZN (AND2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n1037 (net)
+                  0.01    0.00    5.20 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1117/B2 (AOI21_X1)
+     3    4.82    0.04    0.05    5.25 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1117/ZN (AOI21_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n1049 (net)
+                  0.04    0.00    5.25 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1121/B1 (OAI21_X1)
+     3    6.96    0.02    0.03    5.29 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1121/ZN (OAI21_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n1056 (net)
+                  0.02    0.00    5.29 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1127/B2 (AOI21_X1)
+     1    1.78    0.02    0.04    5.32 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1127/ZN (AOI21_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n753 (net)
+                  0.02    0.00    5.32 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1128/A (OAI21_X1)
+     2    8.32    0.02    0.04    5.36 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1128/ZN (OAI21_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n900 (net)
+                  0.02    0.00    5.36 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U231/A (INV_X2)
+    16   33.01    0.04    0.05    5.41 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U231/ZN (INV_X2)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n1072 (net)
+                  0.04    0.00    5.42 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1382/B1 (OAI21_X1)
+     1    2.62    0.01    0.02    5.44 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1382/ZN (OAI21_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n1012 (net)
+                  0.01    0.00    5.44 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1384/A (XNOR2_X1)
+     2    3.14    0.01    0.04    5.48 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1384/ZN (XNOR2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n2236 (net)
+                  0.01    0.00    5.48 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U2502/A2 (NAND2_X1)
+     1    1.78    0.01    0.02    5.50 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U2502/ZN (NAND2_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n2237 (net)
+                  0.01    0.00    5.50 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U2503/A (OAI21_X1)
+     1    1.97    0.01    0.02    5.52 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U2503/ZN (OAI21_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.n2249 (net)
+                  0.01    0.00    5.52 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U262/A2 (OR4_X1)
+     2    7.37    0.02    0.12    5.64 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U262/ZN (OR4_X1)
+                                         i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_lsu.lsu_qaddr_i_23_ (net)
+                  0.02    0.00    5.64 v i_tile/place19472/A (BUF_X1)
+     3    5.88    0.01    0.04    5.68 v i_tile/place19472/Z (BUF_X1)
+                                         i_tile/net19471 (net)
+                  0.01    0.00    5.68 v i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U228/A2 (NOR2_X1)
+     1    1.04    0.02    0.02    5.71 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U228/ZN (NOR2_X1)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.n178 (net)
+                  0.02    0.00    5.71 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U230/A3 (AND4_X1)
+     1    1.15    0.01    0.06    5.76 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U230/ZN (AND4_X1)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.n182 (net)
+                  0.01    0.00    5.76 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U44/A2 (AND3_X1)
+     3   20.50    0.05    0.09    5.85 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U44/ZN (AND3_X1)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.addr_match_1_ (net)
+                  0.05    0.00    5.86 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U211/A3 (AND3_X1)
+     1    9.52    0.03    0.07    5.93 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U211/ZN (AND3_X1)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.addr_match_0_ (net)
+                  0.03    0.00    5.93 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.find_slave_select.U3/A (INV_X1)
+     2    5.07    0.01    0.02    5.95 v i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.find_slave_select.U3/ZN (INV_X1)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.find_slave_select.n2 (net)
+                  0.01    0.00    5.95 v i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.find_slave_select.U2/A1 (AND2_X2)
+     4   19.55    0.01    0.04    5.98 v i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.find_slave_select.U2/ZN (AND2_X2)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.find_slave_select.first_one_o_1_ (net)
+                  0.01    0.00    5.99 v i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U210/A1 (NOR2_X1)
+     1    1.10    0.01    0.02    6.01 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U210/ZN (NOR2_X1)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.i_req_demux.oup_sel_i_0_ (net)
+                  0.01    0.00    6.01 ^ i_tile/place18923/A (BUF_X1)
+     2   17.92    0.04    0.06    6.07 ^ i_tile/place18923/Z (BUF_X1)
+                                         i_tile/net18922 (net)
+                  0.04    0.00    6.07 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.i_req_demux.U2/A1 (AND2_X2)
+     1   21.23    0.03    0.06    6.13 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.i_req_demux.U2/ZN (AND2_X2)
+                                         i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.i_req_demux.oup_valid_o_1_ (net)
+                  0.03    0.00    6.14 ^ i_tile/i_local_req_interco/place18436/A (BUF_X2)
+     2   36.24    0.04    0.06    6.20 ^ i_tile/i_local_req_interco/place18436/Z (BUF_X2)
+                                         i_tile/i_local_req_interco/net18435 (net)
+                  0.04    0.01    6.21 ^ i_tile/i_local_req_interco/place18435/A (BUF_X1)
+     3    5.91    0.02    0.04    6.25 ^ i_tile/i_local_req_interco/place18435/Z (BUF_X1)
+                                         i_tile/i_local_req_interco/net18434 (net)
+                  0.02    0.00    6.25 ^ i_tile/i_local_req_interco/gen_inps_3__i_stream_demux.U18/A1 (AND2_X2)
+     4   18.75    0.02    0.05    6.30 ^ i_tile/i_local_req_interco/gen_inps_3__i_stream_demux.U18/ZN (AND2_X2)
+                                         i_tile/i_local_req_interco/gen_inps_3__i_stream_demux.n7 (net)
+                  0.02    0.00    6.30 ^ i_tile/i_local_req_interco/gen_inps_3__i_stream_demux.U6/A1 (AND2_X2)
+     5    9.95    0.02    0.04    6.34 ^ i_tile/i_local_req_interco/gen_inps_3__i_stream_demux.U6/ZN (AND2_X2)
+                                         i_tile/i_local_req_interco/gen_inps_3__i_stream_demux.oup_valid_o_11_ (net)
+                  0.02    0.00    6.34 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U51/A1 (OR2_X1)
+     1    1.85    0.01    0.03    6.37 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U51/ZN (OR2_X1)
+                                         i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.n38 (net)
+                  0.01    0.00    6.37 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U52/A3 (NOR3_X1)
+     1    1.54    0.01    0.01    6.38 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U52/ZN (NOR3_X1)
+                                         i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.n39 (net)
+                  0.01    0.00    6.38 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U9/A1 (OR2_X2)
+    11   19.66    0.02    0.06    6.44 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U9/ZN (OR2_X2)
+                                         i_tile/gen_banks_11__i_tcdm_adapter.i_metadata_register.data_i_ini_addr__2_ (net)
+                  0.02    0.00    6.44 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U114/A1 (AND2_X1)
+     5   11.05    0.01    0.05    6.48 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U114/ZN (AND2_X1)
+                                         i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.n856 (net)
+                  0.01    0.00    6.48 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U170/A (INV_X1)
+    12   29.46    0.07    0.08    6.56 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U170/ZN (INV_X1)
+                                         i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.n819 (net)
+                  0.07    0.00    6.57 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U771/B1 (OAI22_X1)
+     1    1.79    0.02    0.03    6.59 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U771/ZN (OAI22_X1)
+                                         i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.n710 (net)
+                  0.02    0.00    6.59 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U772/A4 (NOR4_X1)
+     1   10.30    0.12    0.17    6.77 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U772/ZN (NOR4_X1)
+                                         i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.n717 (net)
+                  0.12    0.00    6.77 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U776/A (OAI211_X1)
+     2    4.42    0.03    0.06    6.83 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U776/ZN (OAI211_X1)
+                                         i_tile/bank_req_payload_11__wdata__amo__0_ (net)
+                  0.03    0.00    6.83 v i_tile/gen_banks_11__i_tcdm_adapter.U557/A2 (NOR2_X1)
+     1    1.22    0.02    0.03    6.86 ^ i_tile/gen_banks_11__i_tcdm_adapter.U557/ZN (NOR2_X1)
+                                         i_tile/gen_banks_11__i_tcdm_adapter.n619 (net)
+                  0.02    0.00    6.86 ^ i_tile/gen_banks_11__i_tcdm_adapter.U558/A (MUX2_X1)
+     2    3.80    0.01    0.04    6.91 ^ i_tile/gen_banks_11__i_tcdm_adapter.U558/Z (MUX2_X1)
+                                         i_tile/gen_banks_11__i_tcdm_adapter.n629 (net)
+                  0.01    0.00    6.91 ^ i_tile/gen_banks_11__i_tcdm_adapter.U560/A1 (NAND2_X1)
+     3   44.83    0.08    0.09    7.00 v i_tile/gen_banks_11__i_tcdm_adapter.U560/ZN (NAND2_X1)
+                                         i_tile/gen_banks_11__i_tcdm_adapter.n620 (net)
+                  0.08    0.01    7.02 v i_tile/gen_banks_11__i_tcdm_adapter.U4/A1 (AND2_X2)
+     5   28.17    0.02    0.07    7.09 v i_tile/gen_banks_11__i_tcdm_adapter.U4/ZN (AND2_X2)
+                                         i_tile/gen_banks_11__i_tcdm_adapter.n657 (net)
+                  0.02    0.00    7.09 v i_tile/place16545/A (BUF_X8)
+    10   43.44    0.01    0.03    7.12 v i_tile/place16545/Z (BUF_X8)
+                                         i_tile/net16544 (net)
+                  0.02    0.01    7.13 v i_tile/gen_banks_11__i_tcdm_adapter.U615/S (MUX2_X1)
+     1    1.49    0.01    0.05    7.18 v i_tile/gen_banks_11__i_tcdm_adapter.U615/Z (MUX2_X1)
+                                         i_tile/gen_banks_11__i_tcdm_adapter.n701 (net)
+                  0.01    0.00    7.18 v i_tile/gen_banks_11__i_tcdm_adapter.amo_operand_b_q_reg_14_/D (DFFR_X1)
+                                  7.18   data arrival time
+
+                          6.80    6.80   clock clk_i (rise edge)
+                          0.00    6.80   clock source latency
+     1   46.02    0.00    0.00    6.80 ^ clk_i (in)
+                                         clk_i (net)
+                  0.02    0.01    6.81 ^ wire24537/A (BUF_X16)
+     2   56.17    0.01    0.02    6.84 ^ wire24537/Z (BUF_X16)
+                                         net24536 (net)
+                  0.03    0.02    6.86 ^ clkbuf_regs_0_clk_i/A (CLKBUF_X3)
+     1    1.73    0.01    0.03    6.89 ^ clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+                                         clk_i_regs (net)
+                  0.01    0.00    6.89 ^ clkbuf_0_clk_i_regs/A (CLKBUF_X3)
+     2   34.59    0.03    0.05    6.94 ^ clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_0_clk_i_regs (net)
+                  0.03    0.01    6.95 ^ clkbuf_1_1_0_clk_i_regs/A (CLKBUF_X3)
+     2   29.61    0.02    0.06    7.01 ^ clkbuf_1_1_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_1_1_0_clk_i_regs (net)
+                  0.02    0.00    7.01 ^ clkbuf_2_3_0_clk_i_regs/A (CLKBUF_X3)
+     4   34.14    0.03    0.06    7.07 ^ clkbuf_2_3_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_2_3_0_clk_i_regs (net)
+                  0.03    0.00    7.07 ^ clkbuf_4_15_0_clk_i_regs/A (CLKBUF_X3)
+     8   47.18    0.04    0.07    7.14 ^ clkbuf_4_15_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_4_15_0_clk_i_regs (net)
+                  0.04    0.01    7.15 ^ clkbuf_7_125_0_clk_i_regs/A (CLKBUF_X3)
+     2    9.37    0.01    0.05    7.19 ^ clkbuf_7_125_0_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_7_125_0_clk_i_regs (net)
+                  0.01    0.00    7.19 ^ clkbuf_8_251__f_clk_i_regs/A (CLKBUF_X3)
+     4   17.37    0.02    0.04    7.24 ^ clkbuf_8_251__f_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_8_251__leaf_clk_i_regs (net)
+                  0.02    0.00    7.24 ^ clkbuf_leaf_1037_clk_i_regs/A (CLKBUF_X3)
+     5    8.44    0.01    0.04    7.27 ^ clkbuf_leaf_1037_clk_i_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_1037_clk_i_regs (net)
+                  0.01    0.00    7.27 ^ i_tile/gen_banks_11__i_tcdm_adapter.amo_operand_b_q_reg_14_/CK (DFFR_X1)
+                         -0.08    7.19   clock uncertainty
+                          0.00    7.19   clock reconvergence pessimism
+                         -0.04    7.16   library setup time
+                                  7.16   data required time
+-----------------------------------------------------------------------------
+                                  7.16   data required time
+                                 -7.18   data arrival time
+-----------------------------------------------------------------------------
+                                 -0.03   slack (VIOLATED)
+
+
+
+==========================================================================
+finish report_check_types -max_slew -max_cap -max_fanout -violators
+--------------------------------------------------------------------------
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+clkbuf_2_3__f_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld/Z     16     17        (VIOLATED)
+clkbuf_2_3__f_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld/Z     16     17        (VIOLATED)
+clkbuf_2_3__f_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/Z     16     17        (VIOLATED)
+
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+i_tile/place24464/Z                    60.65   68.40   -7.75 (VIOLATED)
+
+i_tile/gen_caches_0__i_snitch_icache/hold25988/Z   60.73   66.91   -6.18 (VIOLATED)
+
+i_tile/i_local_req_interco/gen_outs_7__i_rr_arb_tree.U569/ZN   25.56   31.17   -5.61 (VIOLATED)
+
+i_tile/gen_cores_2__gen_mempool_cc_riscv_core.i_snitch.i_snitch_lsu.U345/ZN   58.36   63.74   -5.37 (VIOLATED)
+
+i_tile/i_local_req_interco/place22497/Z   60.65   65.23   -4.58 (VIOLATED)
+
+i_tile/i_local_req_interco/place22543/Z   60.65   64.75   -4.09 (VIOLATED)
+
+i_tile/place18493/Z                    60.65   64.60   -3.94 (VIOLATED)
+
+i_tile/gen_caches_0__i_snitch_icache/place22783/Z   60.65   63.88   -3.22 (VIOLATED)
+
+i_tile/i_local_req_interco/gen_outs_12__i_rr_arb_tree.U860/ZN   25.56   28.59   -3.04 (VIOLATED)
+
+i_tile/place19873/Z                    60.65   63.56   -2.91 (VIOLATED)
+
+i_tile/gen_caches_0__i_snitch_icache/place22147/Z   60.65   63.21   -2.56 (VIOLATED)
+
+i_tile/i_local_req_interco/gen_outs_5__i_rr_arb_tree.U792/ZN   25.56   27.98   -2.42 (VIOLATED)
+
+i_tile/i_local_req_interco/gen_outs_7__i_rr_arb_tree.U550/ZN   10.47   12.53   -2.05 (VIOLATED)
+
+i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U679/ZN   10.47   12.35   -1.88 (VIOLATED)
+
+i_tile/place19196/Z                    60.65   62.53   -1.88 (VIOLATED)
+
+i_tile/place18770/Z                    60.65   62.46   -1.81 (VIOLATED)
+
+i_tile/i_local_req_interco/gen_outs_6__i_rr_arb_tree.U752/ZN   25.56   27.33   -1.77 (VIOLATED)
+
+i_tile/i_local_req_interco/gen_outs_5__i_rr_arb_tree.U287/ZN   10.47   12.07   -1.60 (VIOLATED)
+
+i_tile/i_local_req_interco/gen_outs_7__i_rr_arb_tree.U535/ZN   10.47   11.93   -1.46 (VIOLATED)
+
+i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/place19715/Z   60.65   62.10   -1.44 (VIOLATED)
+
+i_tile/i_local_req_interco/gen_outs_6__i_rr_arb_tree.U588/ZN   25.56   27.00   -1.44 (VIOLATED)
+
+i_tile/i_local_req_interco/gen_outs_4__i_rr_arb_tree.U390/ZN   10.47   11.89   -1.42 (VIOLATED)
+
+i_tile/i_local_req_interco/gen_outs_7__i_rr_arb_tree.U654/ZN   10.47   11.78   -1.30 (VIOLATED)
+
+i_tile/i_local_req_interco/gen_outs_14__i_rr_arb_tree.U238/ZN   10.47   11.77   -1.30 (VIOLATED)
+
+i_tile/i_local_resp_interco.gen_outs_4__i_rr_arb_tree.U33/ZN   60.42   61.72   -1.30 (VIOLATED)
+
+i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.U80/ZN   60.73   61.95   -1.22 (VIOLATED)
+
+i_tile/gen_caches_0__i_snitch_icache/hold24811/Z   60.73   61.95   -1.22 (VIOLATED)
+
+i_tile/gen_banks_12__i_tcdm_adapter.U56/ZN   26.70   27.92   -1.21 (VIOLATED)
+
+
+==========================================================================
+finish max_slew_check_slack
+--------------------------------------------------------------------------
+0.04054003208875656
+
+==========================================================================
+finish max_slew_check_limit
+--------------------------------------------------------------------------
+0.1985349953174591
+
+==========================================================================
+finish max_slew_check_slack_limit
+--------------------------------------------------------------------------
+0.2042
+
+==========================================================================
+finish max_fanout_check_slack
+--------------------------------------------------------------------------
+-1.0
+
+==========================================================================
+finish max_fanout_check_limit
+--------------------------------------------------------------------------
+16.0
+
+==========================================================================
+finish max_fanout_check_slack_limit
+--------------------------------------------------------------------------
+-0.0625
+
+==========================================================================
+finish max_capacitance_check_slack
+--------------------------------------------------------------------------
+-7.749815940856934
+
+==========================================================================
+finish max_capacitance_check_limit
+--------------------------------------------------------------------------
+60.65370559692383
+
+==========================================================================
+finish max_capacitance_check_slack_limit
+--------------------------------------------------------------------------
+-0.1278
+
+==========================================================================
+finish max_slew_violation_count
+--------------------------------------------------------------------------
+max slew violation count 0
+
+==========================================================================
+finish max_fanout_violation_count
+--------------------------------------------------------------------------
+max fanout violation count 3
+
+==========================================================================
+finish max_cap_violation_count
+--------------------------------------------------------------------------
+max cap violation count 28
+
+==========================================================================
+finish setup_violation_count
+--------------------------------------------------------------------------
+setup violation count 221
+
+==========================================================================
+finish hold_violation_count
+--------------------------------------------------------------------------
+hold violation count 279
+
+==========================================================================
+finish report_checks -path_delay max reg to reg
+--------------------------------------------------------------------------
+Startpoint: i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.data_reg_2__117_
+            (positive level-sensitive latch clocked by clk_i')
+Endpoint: i_tile/gen_banks_11__i_tcdm_adapter.amo_operand_b_q_reg_14_
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   3.40    3.40   clock clk_i' (rise edge)
+   0.00    3.40   clock source latency
+   0.00    3.40 v clk_i (in)
+   0.04    3.44 v wire24537/Z (BUF_X16)
+   0.06    3.50 v clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+   0.05    3.55 v clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+   0.07    3.62 v clkbuf_1_1_0_clk_i_regs/Z (CLKBUF_X3)
+   0.07    3.68 v clkbuf_2_2_0_clk_i_regs/Z (CLKBUF_X3)
+   0.09    3.77 v clkbuf_4_9_0_clk_i_regs/Z (CLKBUF_X3)
+   0.06    3.83 v clkbuf_7_77_0_clk_i_regs/Z (CLKBUF_X3)
+   0.05    3.89 v clkbuf_8_154__f_clk_i_regs/Z (CLKBUF_X3)
+   0.05    3.93 v clkbuf_leaf_521_clk_i_regs/Z (CLKBUF_X3)
+   0.09    4.03 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.i_clk_inv.U1_24532/ZN (INV_X1)
+   0.06    4.08 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_i_clk_gate.U2/ZN (AND2_X1)
+   0.05    4.13 ^ clkbuf_0_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/Z (CLKBUF_X3)
+   0.06    4.19 ^ clkbuf_2_0__f_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/Z (CLKBUF_X3)
+   0.04    4.24 ^ clkbuf_leaf_0_i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld/Z (CLKBUF_X3)
+   0.00    4.24 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.data_reg_2__117_/G (DLH_X1)
+   0.06    4.30 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.data_reg_2__117_/Q (DLH_X1)
+   0.02    4.32 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2437/ZN (NAND2_X1)
+   0.03    4.35 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2439/ZN (NAND4_X1)
+   0.02    4.37 ^ i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2440/ZN (NAND2_X1)
+   0.02    4.39 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U2441/ZN (NAND2_X1)
+   0.13    4.51 v i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_3__i_snitch_icache_l0.U68/ZN (OR4_X2)
+   0.06    4.58 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1259/ZN (AND2_X1)
+   0.09    4.66 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U26/ZN (AND2_X1)
+   0.07    4.74 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/place20759/Z (BUF_X1)
+   0.05    4.79 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1922/ZN (AOI22_X1)
+   0.07    4.86 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U1924/ZN (AND4_X1)
+   0.15    5.01 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.i_snitch_regfile/U438/ZN (NAND4_X1)
+   0.05    5.06 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1037/ZN (NAND2_X1)
+   0.06    5.12 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U151/ZN (AND3_X2)
+   0.01    5.14 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U554/ZN (INV_X1)
+   0.01    5.15 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U615/ZN (NAND2_X1)
+   0.02    5.17 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1039/ZN (NAND2_X1)
+   0.04    5.20 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U556/ZN (AND2_X1)
+   0.05    5.25 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1117/ZN (AOI21_X1)
+   0.03    5.29 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1121/ZN (OAI21_X1)
+   0.04    5.32 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1127/ZN (AOI21_X1)
+   0.04    5.36 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1128/ZN (OAI21_X1)
+   0.06    5.41 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U231/ZN (INV_X2)
+   0.02    5.44 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1382/ZN (OAI21_X1)
+   0.04    5.48 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U1384/ZN (XNOR2_X1)
+   0.02    5.50 ^ i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U2502/ZN (NAND2_X1)
+   0.02    5.52 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U2503/ZN (OAI21_X1)
+   0.12    5.64 v i_tile/gen_cores_3__gen_mempool_cc_riscv_core.i_snitch.U262/ZN (OR4_X1)
+   0.04    5.68 v i_tile/place19472/Z (BUF_X1)
+   0.03    5.71 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U228/ZN (NOR2_X1)
+   0.06    5.76 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U230/ZN (AND4_X1)
+   0.09    5.85 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U44/ZN (AND3_X1)
+   0.08    5.93 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U211/ZN (AND3_X1)
+   0.02    5.95 v i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.find_slave_select.U3/ZN (INV_X1)
+   0.04    5.98 v i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.find_slave_select.U2/ZN (AND2_X2)
+   0.02    6.01 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.U210/ZN (NOR2_X1)
+   0.06    6.07 ^ i_tile/place18923/Z (BUF_X1)
+   0.06    6.13 ^ i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.i_req_demux.U2/ZN (AND2_X2)
+   0.06    6.20 ^ i_tile/i_local_req_interco/place18436/Z (BUF_X2)
+   0.05    6.25 ^ i_tile/i_local_req_interco/place18435/Z (BUF_X1)
+   0.05    6.30 ^ i_tile/i_local_req_interco/gen_inps_3__i_stream_demux.U18/ZN (AND2_X2)
+   0.04    6.34 ^ i_tile/i_local_req_interco/gen_inps_3__i_stream_demux.U6/ZN (AND2_X2)
+   0.03    6.37 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U51/ZN (OR2_X1)
+   0.01    6.38 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U52/ZN (NOR3_X1)
+   0.06    6.44 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U9/ZN (OR2_X2)
+   0.05    6.48 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U114/ZN (AND2_X1)
+   0.08    6.56 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U170/ZN (INV_X1)
+   0.03    6.59 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U771/ZN (OAI22_X1)
+   0.17    6.77 ^ i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U772/ZN (NOR4_X1)
+   0.06    6.83 v i_tile/i_local_req_interco/gen_outs_11__i_rr_arb_tree.U776/ZN (OAI211_X1)
+   0.03    6.86 ^ i_tile/gen_banks_11__i_tcdm_adapter.U557/ZN (NOR2_X1)
+   0.04    6.91 ^ i_tile/gen_banks_11__i_tcdm_adapter.U558/Z (MUX2_X1)
+   0.09    7.00 v i_tile/gen_banks_11__i_tcdm_adapter.U560/ZN (NAND2_X1)
+   0.09    7.09 v i_tile/gen_banks_11__i_tcdm_adapter.U4/ZN (AND2_X2)
+   0.03    7.12 v i_tile/place16545/Z (BUF_X8)
+   0.06    7.18 v i_tile/gen_banks_11__i_tcdm_adapter.U615/Z (MUX2_X1)
+   0.00    7.18 v i_tile/gen_banks_11__i_tcdm_adapter.amo_operand_b_q_reg_14_/D (DFFR_X1)
+           7.18   data arrival time
+
+   6.80    6.80   clock clk_i (rise edge)
+   0.00    6.80   clock source latency
+   0.00    6.80 ^ clk_i (in)
+   0.04    6.84 ^ wire24537/Z (BUF_X16)
+   0.05    6.89 ^ clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+   0.05    6.94 ^ clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+   0.06    7.01 ^ clkbuf_1_1_0_clk_i_regs/Z (CLKBUF_X3)
+   0.06    7.07 ^ clkbuf_2_3_0_clk_i_regs/Z (CLKBUF_X3)
+   0.07    7.14 ^ clkbuf_4_15_0_clk_i_regs/Z (CLKBUF_X3)
+   0.05    7.19 ^ clkbuf_7_125_0_clk_i_regs/Z (CLKBUF_X3)
+   0.04    7.24 ^ clkbuf_8_251__f_clk_i_regs/Z (CLKBUF_X3)
+   0.04    7.27 ^ clkbuf_leaf_1037_clk_i_regs/Z (CLKBUF_X3)
+   0.00    7.27 ^ i_tile/gen_banks_11__i_tcdm_adapter.amo_operand_b_q_reg_14_/CK (DFFR_X1)
+  -0.08    7.19   clock uncertainty
+   0.00    7.19   clock reconvergence pessimism
+  -0.04    7.16   library setup time
+           7.16   data required time
+---------------------------------------------------------
+           7.16   data required time
+          -7.18   data arrival time
+---------------------------------------------------------
+          -0.03   slack (VIOLATED)
+
+
+
+==========================================================================
+finish report_checks -path_delay min reg to reg
+--------------------------------------------------------------------------
+Startpoint: i_tile/gen_banks_15__i_tcdm_adapter.amo_operand_b_q_reg_14_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: i_tile/gen_banks_15__mem_bank/genblk1_sram_instance
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk_i (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk_i (in)
+   0.04    0.04 ^ wire24537/Z (BUF_X16)
+   0.05    0.09 ^ clkbuf_regs_0_clk_i/Z (CLKBUF_X3)
+   0.05    0.14 ^ clkbuf_0_clk_i_regs/Z (CLKBUF_X3)
+   0.06    0.21 ^ clkbuf_1_1_0_clk_i_regs/Z (CLKBUF_X3)
+   0.06    0.27 ^ clkbuf_2_3_0_clk_i_regs/Z (CLKBUF_X3)
+   0.07    0.34 ^ clkbuf_4_15_0_clk_i_regs/Z (CLKBUF_X3)
+   0.06    0.40 ^ clkbuf_7_126_0_clk_i_regs/Z (CLKBUF_X3)
+   0.05    0.45 ^ clkbuf_8_253__f_clk_i_regs/Z (CLKBUF_X3)
+   0.04    0.49 ^ clkbuf_leaf_1076_clk_i_regs/Z (CLKBUF_X3)
+   0.00    0.49 ^ i_tile/gen_banks_15__i_tcdm_adapter.amo_operand_b_q_reg_14_/CK (DFFR_X1)
+   0.10    0.59 v i_tile/gen_banks_15__i_tcdm_adapter.amo_operand_b_q_reg_14_/Q (DFFR_X1)
+   0.03    0.61 ^ i_tile/gen_banks_15__i_tcdm_adapter.U35/ZN (NOR2_X1)
+   0.02    0.63 v i_tile/gen_banks_15__i_tcdm_adapter.U492/ZN (OAI21_X1)
+   0.07    0.70 ^ i_tile/gen_banks_15__i_tcdm_adapter.U496/ZN (NAND4_X1)
+   0.00    0.70 ^ i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/wd_in[14] (fakeram45_256x32)
+           0.70   data arrival time
+
+   0.00    0.00   clock clk_i (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk_i (in)
+   0.04    0.04 ^ wire24537/Z (BUF_X16)
+   0.07    0.11 ^ clkbuf_0_clk_i/Z (CLKBUF_X3)
+   0.04    0.16 ^ clkbuf_1_1_0_clk_i/Z (CLKBUF_X3)
+   0.03    0.19 ^ delaybuf_28_clk_i/Z (CLKBUF_X3)
+   0.03    0.21 ^ delaybuf_29_clk_i/Z (CLKBUF_X3)
+   0.03    0.24 ^ delaybuf_30_clk_i/Z (CLKBUF_X3)
+   0.03    0.27 ^ delaybuf_31_clk_i/Z (CLKBUF_X3)
+   0.03    0.30 ^ delaybuf_32_clk_i/Z (CLKBUF_X3)
+   0.03    0.32 ^ delaybuf_33_clk_i/Z (CLKBUF_X3)
+   0.03    0.35 ^ delaybuf_34_clk_i/Z (CLKBUF_X3)
+   0.03    0.38 ^ delaybuf_35_clk_i/Z (CLKBUF_X3)
+   0.03    0.41 ^ delaybuf_36_clk_i/Z (CLKBUF_X3)
+   0.03    0.44 ^ delaybuf_37_clk_i/Z (CLKBUF_X3)
+   0.03    0.47 ^ wire24538/Z (BUF_X8)
+   0.13    0.59 ^ clkbuf_leaf_3_clk_i/Z (CLKBUF_X3)
+   0.00    0.60 ^ i_tile/gen_banks_15__mem_bank/genblk1_sram_instance/clk (fakeram45_256x32)
+   0.08    0.68   clock uncertainty
+   0.00    0.68   clock reconvergence pessimism
+   0.05    0.73   library hold time
+           0.73   data required time
+---------------------------------------------------------
+           0.73   data required time
+          -0.70   data arrival time
+---------------------------------------------------------
+          -0.03   slack (VIOLATED)
+
+
+
+==========================================================================
+finish critical path target clock latency max path
+--------------------------------------------------------------------------
+0.5071
+
+==========================================================================
+finish critical path target clock latency min path
+--------------------------------------------------------------------------
+0.5253
+
+==========================================================================
+finish critical path source clock latency min path
+--------------------------------------------------------------------------
+0.0700
+
+==========================================================================
+finish critical path delay
+--------------------------------------------------------------------------
+7.1833
+
+==========================================================================
+finish critical path slack
+--------------------------------------------------------------------------
+-0.0260
+
+==========================================================================
+finish slack div critical path delay
+--------------------------------------------------------------------------
+-0.361951
+
+==========================================================================
+finish report_power
+--------------------------------------------------------------------------
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.57e-02   1.41e-03   1.21e-03   1.84e-02  16.7%
+Combinational          1.62e-02   3.14e-02   2.99e-03   5.05e-02  46.1%
+Clock                  4.55e-03   5.47e-03   1.44e-04   1.02e-02   9.3%
+Macro                  1.99e-02   0.00e+00   1.07e-02   3.06e-02  27.9%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  5.64e-02   3.82e-02   1.51e-02   1.10e-01 100.0%
+                          51.4%      34.9%      13.8%
