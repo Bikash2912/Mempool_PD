@@ -1183,4 +1183,10 @@ Yes — you nailed the exact sequence! After Stage 3 Placement (`3_4_resize` $\r
   1. **Step `5_1_grt` (`FastRoute`)** only assigns coarse **3D GCell corridor guides** (`route.guide`) and Steiner topology estimates (`pin_access` computed legal entry points, zero physical shapes drawn yet!).
   2. **Step `5_2_route` (`TritonRoute`)** is the engine that actually draws real **physical `metal5` tracks, `via4`/`via3`/`via2` stacks, and `metal2/metal3` pin-access stubs** connecting every single `1,272` left-edge I/O pin cleanly across the `10.07 µm` gutter into your core cells!
 
+### Q56: Are the `5` markers in `Global route - iter 10` (`congestion-10.rpt`) physical DRC violations that remain?
+* **Date / Time:** `2026-12-06 11:26 IST` | **Topic:** Stage 5.1 — Mid-Iteration Congestion Checkpoints vs. Final `0/0/0` Overflow & Real Physical DRCs
+* **Answer:** **They are ALREADY GONE (`0`)!** Two things to understand:
+  1. **`congestion-10.rpt` (`4` Horiz + `1` Vert = `5` markers) is a mid-run *congestion* checkpoint, NOT a physical DRC violation:** `-congestion_report_iter_step 5` dumps snapshots during extra iterations (`congestion-5.rpt` = `143 KB` $\rightarrow$ `congestion-10.rpt` = `4.5 KB`). By the end of Iteration `10` inside [`5_1_grt.log`](stage5_routing/artifacts/5_1_grt.log), `FastRoute` cleared all `5` tiles down to **`0 / 0 / 0` overflow** across all `10` layers! (OpenROAD GUI simply loaded the last snapshot file `congestion-10.rpt` automatically.)
+  2. **Actual physical DRC rules** (wire shorts, min spacing, via cuts, min area) are checked and resolved to **`0`** next in **Step `5_2_route` (`TritonRoute` $\rightarrow$ `5_route_drc.rpt`)**.
+
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
