@@ -1,0 +1,888 @@
+violation type: Horizontal congestion
+	srcs: net:i_tile/net18689 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.data_1__143_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2134 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3154 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4502 net:i_tile/gen_caches_0__i_snitch_icache/net22167 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n101 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n103 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n95 net:i_tile/net19190 net:i_tile/gen_caches_0__i_snitch_icache/net22779 net:i_tile/net18675 net:i_tile/net22944 net:clknet_leaf_10_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net24955 net:i_tile/gen_caches_0__i_snitch_icache/net25366 net:i_tile/gen_caches_0__i_snitch_icache/net25396 net:i_tile/gen_caches_0__i_snitch_icache/net26335 net:i_tile/gen_caches_0__i_snitch_icache/net26560 net:i_tile/gen_caches_0__i_snitch_icache/net26683
+	comment: capacity:19 usage:21 congestion:2
+	bbox = (219.4500, 493.0500) - (222.3000, 495.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19295 net:i_tile/net18667 net:i_tile/net18671 net:i_tile/gen_caches_0__i_snitch_icache/net22242 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__137_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__142_ net:i_tile/gen_caches_0__i_snitch_icache/net24629 net:i_tile/gen_caches_0__i_snitch_icache/net24697
+	comment: capacity:7 usage:8 congestion:1
+	bbox = (247.9500, 441.7500) - (250.8000, 444.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (205.2000, 453.1500) - (208.0500, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/net19185 net:i_tile/gen_caches_0__i_snitch_icache/net25082 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net25875 net:i_tile/gen_caches_0__i_snitch_icache/net26341 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:12 usage:13 congestion:1
+	bbox = (205.2000, 507.3000) - (208.0500, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net18771 net:i_tile/net19992 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_2__addr__14__BAR net:i_tile/net18443 net:i_tile/net18317 net:i_tile/net23293 net:i_tile/gen_caches_0__i_snitch_icache/net22784 net:i_tile/net23310
+	comment: capacity:7 usage:8 congestion:1
+	bbox = (245.1000, 387.6000) - (247.9500, 390.4500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (213.7500, 532.9500) - (216.6000, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__170_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:8 congestion:1
+	bbox = (219.4500, 467.4000) - (222.3000, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_19__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_23__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_22__CG_Inst.clk_o
+	comment: capacity:20 usage:306 congestion:286
+	bbox = (245.1000, 923.4000) - (247.9500, 926.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (210.9000, 453.1500) - (213.7500, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (219.4500, 453.1500) - (222.3000, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__addr__8_ net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:10 congestion:2
+	bbox = (199.5000, 532.9500) - (202.3500, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__data__19_ net:net24519 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21 net:i_tile/gen_caches_0__i_snitch_icache/net25000
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (216.6000, 478.8000) - (219.4500, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (393.3000, 598.5000) - (396.1500, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/net19555 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:12 congestion:2
+	bbox = (222.3000, 518.7000) - (225.1500, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__144_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__177_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__56_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.data_1__140_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.data_3__140_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2134 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2386 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2387 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3154 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4875 net:i_tile/gen_caches_0__i_snitch_icache/net22167 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n101 net:i_tile/net19190 net:i_tile/gen_caches_0__i_snitch_icache/net22779 net:i_tile/net18675 net:clknet_leaf_9_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net24843 net:i_tile/gen_caches_0__i_snitch_icache/net24958 net:i_tile/gen_caches_0__i_snitch_icache/net26049 net:i_tile/gen_caches_0__i_snitch_icache/net26335
+	comment: capacity:19 usage:21 congestion:2
+	bbox = (239.4000, 493.0500) - (242.2500, 495.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24441 net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_2__amo__1__BAR net:i_tile/net24452 net:i_tile/net24479 net:i_tile/net24448 net:i_tile/net19326 net:i_tile/net19396 net:i_tile/net19328 net:i_tile/gen_caches_0__i_snitch_icache/net25300 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net25860
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (239.4000, 524.4000) - (242.2500, 527.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (424.6500, 535.8000) - (427.5000, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/net22253 net:i_tile/gen_caches_0__i_snitch_icache/net22254 net:i_tile/net19292 net:i_tile/net19291 net:i_tile/net19203 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2400 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3244 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4911 net:i_tile/net17627 net:i_tile/net17628 net:i_tile/gen_caches_0__i_snitch_icache/net22247 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__145_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__172_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n111 net:clknet_leaf_11_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24693 net:i_tile/gen_caches_0__i_snitch_icache/net24857 net:i_tile/gen_caches_0__i_snitch_icache/net24972 net:i_tile/gen_caches_0__i_snitch_icache/net24975 net:i_tile/gen_caches_0__i_snitch_icache/net25638 net:i_tile/gen_caches_0__i_snitch_icache/net25866
+	comment: capacity:20 usage:21 congestion:1
+	bbox = (225.1500, 487.3500) - (228.0000, 490.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (225.1500, 453.1500) - (228.0000, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18688 net:i_tile/net18325 net:i_tile/net17624 net:i_tile/net19185 net:i_tile/net19184 net:i_tile/net18673 net:i_tile/gen_caches_0__i_snitch_icache/net25293 net:i_tile/gen_caches_0__i_snitch_icache/net25396 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25461 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26335 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:17 congestion:1
+	bbox = (253.6500, 507.3000) - (256.5000, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/net19191 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__data__19_ net:clknet_leaf_6_clk_i net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (228.0000, 478.8000) - (230.8500, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/net19555 net:i_tile/net22944 net:i_tile/gen_caches_0__i_snitch_icache/net25082
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (247.9500, 518.7000) - (250.8000, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_handler.write_data_o_140_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:11 congestion:2
+	bbox = (239.4000, 453.1500) - (242.2500, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/net22253 net:i_tile/gen_caches_0__i_snitch_icache/net22254 net:i_tile/net19292 net:i_tile/net19291 net:i_tile/i_snitch_demux_data.genblk3_i_onehot_to_bin.onehot_1_ net:i_tile/net19203 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2415 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4911 net:i_tile/net17627 net:i_tile/net17628 net:i_tile/gen_caches_0__i_snitch_icache/net22247 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__145_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__147_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__172_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n111 net:clknet_leaf_11_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24693 net:i_tile/gen_caches_0__i_snitch_icache/net24869 net:i_tile/gen_caches_0__i_snitch_icache/net24972 net:i_tile/gen_caches_0__i_snitch_icache/net25047 net:i_tile/gen_caches_0__i_snitch_icache/net25866
+	comment: capacity:20 usage:21 congestion:1
+	bbox = (219.4500, 487.3500) - (222.3000, 490.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__data__19_ net:clknet_leaf_6_clk_i net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21 net:i_tile/gen_caches_0__i_snitch_icache/net25000
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (219.4500, 478.8000) - (222.3000, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (421.8000, 535.8000) - (424.6500, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19295 net:i_tile/net18667 net:i_tile/net18671 net:i_tile/gen_caches_0__i_snitch_icache/net22242 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__137_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__142_ net:i_tile/gen_caches_0__i_snitch_icache/net24629 net:i_tile/gen_caches_0__i_snitch_icache/net24697
+	comment: capacity:7 usage:8 congestion:1
+	bbox = (250.8000, 441.7500) - (253.6500, 444.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19555 net:i_tile/net19301 net:i_tile/net18676 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/net17630 net:i_tile/net19185 net:i_tile/gen_caches_0__i_snitch_icache/net24742 net:i_tile/gen_caches_0__i_snitch_icache/net25082 net:i_tile/gen_caches_0__i_snitch_icache/net25229 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26341 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:17 congestion:1
+	bbox = (213.7500, 507.3000) - (216.6000, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (228.0000, 532.9500) - (230.8500, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/net18687 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__186_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:9 congestion:2
+	bbox = (250.8000, 467.4000) - (253.6500, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (256.5000, 447.4500) - (259.3500, 450.3000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (233.7000, 453.1500) - (236.5500, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/net22253 net:i_tile/gen_cores_1__gen_mempool_cc_riscv_core.i_snitch.inst_data_i_12_ net:i_tile/gen_caches_0__i_snitch_icache/net22254 net:i_tile/net19292 net:i_tile/net19291 net:i_tile/gen_caches_0__i_snitch_icache/net19635 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3244 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3249 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3256 net:i_tile/net17627 net:i_tile/net17628 net:i_tile/gen_caches_0__i_snitch_icache/net22247 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__145_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__172_ net:i_tile/gen_caches_0__i_snitch_icache/net22161 net:i_tile/gen_caches_0__i_snitch_icache/net24620 net:i_tile/gen_caches_0__i_snitch_icache/net24693 net:i_tile/gen_caches_0__i_snitch_icache/net24958 net:i_tile/gen_caches_0__i_snitch_icache/net24972 net:i_tile/gen_caches_0__i_snitch_icache/net24975
+	comment: capacity:19 usage:20 congestion:1
+	bbox = (233.7000, 487.3500) - (236.5500, 490.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (407.5500, 535.8000) - (410.4000, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_handler.write_data_o_140_ net:i_tile/gen_caches_0__i_snitch_icache/i_handler.write_data_o_144_ net:i_tile/net23155 net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24638
+	comment: capacity:6 usage:7 congestion:1
+	bbox = (247.9500, 447.4500) - (250.8000, 450.3000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:20 usage:309 congestion:289
+	bbox = (222.3000, 484.5000) - (225.1500, 487.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/net23054 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__144_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__177_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__56_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2134 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3154 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4875 net:i_tile/gen_caches_0__i_snitch_icache/net22167 net:i_tile/gen_caches_0__i_snitch_icache/i_handler.n1354 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n101 net:i_tile/net19190 net:i_tile/gen_caches_0__i_snitch_icache/net22779 net:i_tile/net18675 net:i_tile/gen_caches_0__i_snitch_icache/net24676 net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net24766 net:i_tile/gen_caches_0__i_snitch_icache/net24843 net:i_tile/gen_caches_0__i_snitch_icache/net24958 net:i_tile/gen_caches_0__i_snitch_icache/net26049 net:i_tile/gen_caches_0__i_snitch_icache/net26335
+	comment: capacity:19 usage:20 congestion:1
+	bbox = (242.2500, 493.0500) - (245.1000, 495.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/net19191 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__data__19_ net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.i_req_demux.oup_valid_o_1_ net:clknet_leaf_6_clk_i net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21
+	comment: capacity:9 usage:11 congestion:2
+	bbox = (250.8000, 478.8000) - (253.6500, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/net22254 net:i_tile/net19292 net:i_tile/net19291 net:i_tile/i_snitch_demux_data.genblk3_i_onehot_to_bin.onehot_1_ net:i_tile/gen_caches_0__i_snitch_icache/net19635 net:i_tile/net19203 net:i_tile/gen_caches_0__i_snitch_icache/net19632 net:i_tile/gen_caches_0__i_snitch_icache/net19633 net:i_tile/gen_caches_0__i_snitch_icache/net19631 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3280 net:i_tile/net17627 net:i_tile/net17628 net:i_tile/gen_caches_0__i_snitch_icache/net22247 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__144_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__145_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__147_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__172_ net:i_tile/gen_caches_0__i_snitch_icache/net22161 net:i_tile/gen_caches_0__i_snitch_icache/net19634 net:i_tile/gen_caches_0__i_snitch_icache/net24620 net:i_tile/gen_caches_0__i_snitch_icache/net24972
+	comment: capacity:20 usage:21 congestion:1
+	bbox = (247.9500, 487.3500) - (250.8000, 490.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/gen_caches_0__i_snitch_icache/net25480 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (250.8000, 532.9500) - (253.6500, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18676 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/gen_caches_0__i_snitch_icache/net22162 net:i_tile/net19185 net:i_tile/gen_caches_0__i_snitch_icache/net24742 net:i_tile/gen_caches_0__i_snitch_icache/net25082 net:i_tile/gen_caches_0__i_snitch_icache/net25197 net:i_tile/gen_caches_0__i_snitch_icache/net25229 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26341 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:17 congestion:1
+	bbox = (216.6000, 507.3000) - (219.4500, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (421.8000, 598.5000) - (424.6500, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (213.7500, 453.1500) - (216.6000, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19194 net:i_tile/net24476 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__135_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__138_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__141_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__148_ net:i_tile/net19198 net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net25594
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (250.8000, 444.6000) - (253.6500, 447.4500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/net22253 net:i_tile/net19292 net:i_tile/net19291 net:i_tile/net19203 net:i_tile/net18686 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.data_3__44_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2417 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3244 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4911 net:i_tile/net17627 net:i_tile/net17628 net:i_tile/gen_caches_0__i_snitch_icache/net22247 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__145_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__172_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n111 net:clknet_leaf_11_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24693 net:i_tile/gen_caches_0__i_snitch_icache/net24857 net:i_tile/gen_caches_0__i_snitch_icache/net24972 net:i_tile/gen_caches_0__i_snitch_icache/net25047 net:i_tile/gen_caches_0__i_snitch_icache/net25866
+	comment: capacity:20 usage:21 congestion:1
+	bbox = (222.3000, 487.3500) - (225.1500, 490.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/net19555 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:12 congestion:2
+	bbox = (228.0000, 518.7000) - (230.8500, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/net19191 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__data__19_ net:clknet_leaf_6_clk_i net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (242.2500, 478.8000) - (245.1000, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/gen_caches_0__i_snitch_icache/net22162 net:i_tile/net19185 net:i_tile/net18673 net:delaynet_38_clk_i net:i_tile/gen_caches_0__i_snitch_icache/net24742 net:i_tile/gen_caches_0__i_snitch_icache/net24880 net:i_tile/gen_caches_0__i_snitch_icache/net25082 net:i_tile/gen_caches_0__i_snitch_icache/net25396 net:i_tile/gen_caches_0__i_snitch_icache/net25461 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:18 congestion:2
+	bbox = (233.7000, 507.3000) - (236.5500, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/net19191 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__data__19_ net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.i_req_demux.oup_valid_o_1_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3444 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (253.6500, 478.8000) - (256.5000, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (208.0500, 532.9500) - (210.9000, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/gen_caches_0__i_snitch_icache/net22162 net:i_tile/net19185 net:i_tile/net18673 net:i_tile/net22944 net:i_tile/gen_caches_0__i_snitch_icache/net24880 net:i_tile/gen_caches_0__i_snitch_icache/net25396 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25461 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:17 congestion:1
+	bbox = (242.2500, 507.3000) - (245.1000, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/net22253 net:i_tile/gen_caches_0__i_snitch_icache/net23054 net:i_tile/i_snitch_demux_data.i_stream_arbiter_req.i_arb.gen_rr_arb_i_arbiter.n318 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__144_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__145_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__177_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n1891 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2757 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3154 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3444 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4875 net:i_tile/gen_caches_0__i_snitch_icache/net22167 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__178_ net:i_tile/gen_caches_0__i_snitch_icache/net22785 net:i_tile/net19190 net:i_tile/net18675 net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net24766 net:i_tile/gen_caches_0__i_snitch_icache/net24843 net:i_tile/gen_caches_0__i_snitch_icache/net24958
+	comment: capacity:19 usage:20 congestion:1
+	bbox = (250.8000, 493.0500) - (253.6500, 495.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (208.0500, 518.7000) - (210.9000, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/net17624 net:i_tile/gen_caches_0__i_snitch_icache/net22248 net:i_tile/net19185 net:i_tile/net18673 net:i_tile/gen_caches_0__i_snitch_icache/net24880 net:i_tile/gen_caches_0__i_snitch_icache/net25396 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25461 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:17 congestion:1
+	bbox = (247.9500, 507.3000) - (250.8000, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/net18687 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__186_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:9 congestion:2
+	bbox = (239.4000, 467.4000) - (242.2500, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_2__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_2__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_2__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:22 usage:309 congestion:287
+	bbox = (387.6000, 450.3000) - (390.4500, 453.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (219.4500, 532.9500) - (222.3000, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/net19191 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__data__19_ net:clknet_leaf_6_clk_i net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (233.7000, 478.8000) - (236.5500, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_snitch_demux_data.genblk3_i_onehot_to_bin.onehot_1_ net:i_tile/gen_caches_0__i_snitch_icache/net19630 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__144_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__177_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2134 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3154 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3323 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3365 net:i_tile/gen_caches_0__i_snitch_icache/net22167 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__147_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n101 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n95 net:i_tile/net19190 net:i_tile/gen_caches_0__i_snitch_icache/net22166 net:i_tile/gen_caches_0__i_snitch_icache/net22779 net:i_tile/net18675 net:i_tile/net22944 net:clknet_leaf_9_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net24955 net:i_tile/gen_caches_0__i_snitch_icache/net26335
+	comment: capacity:19 usage:21 congestion:2
+	bbox = (230.8500, 493.0500) - (233.7000, 495.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_core_mux_1__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__addr__4_ net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.n149 net:i_tile/gen_cores_2__gen_mempool_cc_riscv_core.data_req_d_data__2_ net:i_tile/net19544 net:i_tile/net18476 net:i_tile/net18472 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3153 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4453 net:i_tile/net18316 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4844 net:net719 net:net730 net:net741 net:net752 net:net763 net:i_tile/gen_caches_0__i_snitch_icache/net22782
+	comment: capacity:14 usage:16 congestion:2
+	bbox = (253.6500, 381.9000) - (256.5000, 384.7500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_snitch_demux_data.genblk3_i_onehot_to_bin.onehot_1_ net:i_tile/gen_caches_0__i_snitch_icache/net19630 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.data_1__108_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2134 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3154 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3323 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3365 net:i_tile/gen_caches_0__i_snitch_icache/net22167 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__147_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n101 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n95 net:i_tile/net19190 net:i_tile/gen_caches_0__i_snitch_icache/net22166 net:i_tile/gen_caches_0__i_snitch_icache/net22779 net:i_tile/net18675 net:i_tile/net22944 net:clknet_leaf_9_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net24955 net:i_tile/gen_caches_0__i_snitch_icache/net26335 net:i_tile/gen_caches_0__i_snitch_icache/net26560
+	comment: capacity:19 usage:21 congestion:2
+	bbox = (228.0000, 493.0500) - (230.8500, 495.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (410.4000, 598.5000) - (413.2500, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/net19555 net:i_tile/gen_caches_0__i_snitch_icache/net26619 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (236.5500, 518.7000) - (239.4000, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_handler.write_data_o_140_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:11 congestion:2
+	bbox = (245.1000, 453.1500) - (247.9500, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_cores_2__gen_mempool_cc_riscv_core.i_snitch.inst_data_i_31_ net:i_tile/gen_cores_2__gen_mempool_cc_riscv_core.i_snitch.n1501 net:i_tile/gen_cores_2__gen_mempool_cc_riscv_core.i_snitch.n1503 net:i_tile/gen_cores_2__gen_mempool_cc_riscv_core.i_snitch.n2685 net:i_tile/gen_cores_2__gen_mempool_cc_riscv_core.i_snitch.n357 net:i_tile/gen_cores_2__gen_mempool_cc_riscv_core.i_snitch.n358 net:i_tile/net21674 net:i_tile/gen_tcdm_registers_1__i_tcdm_slave_resp_register.ready_o net:i_tile/gen_caches_0__i_snitch_icache/net19596 net:i_tile/gen_caches_0__i_snitch_icache/net19597 net:tcdm_slave_local_req_i_wdata__core_id__1_ net:i_tile/net18474 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2091 net:i_tile/net21754 net:i_tile/net23149 net:i_tile/net18678 net:i_tile/i_local_req_interco/net22552 net:i_tile/net23296 net:i_tile/net23420 net:clknet_8_48__leaf_clk_i_regs
+	comment: capacity:19 usage:20 congestion:1
+	bbox = (262.2000, 350.5500) - (265.0500, 353.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24404 net:i_tile/net24431 net:i_tile/net24400 net:i_tile/net19315 net:i_tile/net19208 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3519 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__134_ net:i_tile/net24350 net:i_tile/net19195
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (245.1000, 427.5000) - (247.9500, 430.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (410.4000, 535.8000) - (413.2500, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/net19555 net:i_tile/gen_caches_0__i_snitch_icache/net25082 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (245.1000, 518.7000) - (247.9500, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/net19555 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:12 congestion:2
+	bbox = (219.4500, 518.7000) - (222.3000, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:17 usage:306 congestion:289
+	bbox = (430.3500, 598.5000) - (433.2000, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.n140 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/gen_caches_0__i_snitch_icache/net22162 net:i_tile/net19185 net:i_tile/net18673 net:i_tile/gen_caches_0__i_snitch_icache/net24742 net:i_tile/gen_caches_0__i_snitch_icache/net24880 net:i_tile/gen_caches_0__i_snitch_icache/net25082 net:i_tile/gen_caches_0__i_snitch_icache/net25396 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26341 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:18 congestion:2
+	bbox = (222.3000, 507.3000) - (225.1500, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/net19191 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__data__19_ net:clknet_leaf_6_clk_i net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (230.8500, 478.8000) - (233.7000, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (399.0000, 598.5000) - (401.8500, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/net22253 net:i_tile/gen_caches_0__i_snitch_icache/net23054 net:i_tile/i_snitch_demux_data.i_stream_arbiter_req.i_arb.gen_rr_arb_i_arbiter.n318 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__144_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__145_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__177_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__56_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2757 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3154 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4875 net:i_tile/gen_caches_0__i_snitch_icache/net22167 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__177_ net:i_tile/gen_caches_0__i_snitch_icache/net22785 net:i_tile/net19190 net:i_tile/net18675 net:delaynet_38_clk_i net:i_tile/gen_caches_0__i_snitch_icache/net24676 net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net24766 net:i_tile/gen_caches_0__i_snitch_icache/net24843 net:i_tile/gen_caches_0__i_snitch_icache/net24958
+	comment: capacity:19 usage:21 congestion:2
+	bbox = (247.9500, 493.0500) - (250.8000, 495.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (205.2000, 532.9500) - (208.0500, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (213.7500, 518.7000) - (216.6000, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24404 net:i_tile/net24431 net:i_tile/net24400 net:i_tile/net19315 net:i_tile/net19208 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3519 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__134_ net:i_tile/net24350 net:i_tile/net19195
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (239.4000, 427.5000) - (242.2500, 430.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (404.7000, 535.8000) - (407.5500, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (418.9500, 535.8000) - (421.8000, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (310.6500, 538.6500) - (313.5000, 541.5000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24460 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (202.3500, 518.7000) - (205.2000, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net20524 net:i_tile/net24469 net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net19714 net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net19716 net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net19742 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4857 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__143_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__153_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__188_ net:i_tile/net19187
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (247.9500, 473.1000) - (250.8000, 475.9500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (407.5500, 598.5000) - (410.4000, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/net19555 net:net788 net:net789 net:net790 net:net791 net:net792 net:net793 net:i_tile/net22944 net:i_tile/gen_caches_0__i_snitch_icache/net24880 net:i_tile/gen_caches_0__i_snitch_icache/net25082
+	comment: capacity:16 usage:17 congestion:1
+	bbox = (253.6500, 518.7000) - (256.5000, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:18 usage:306 congestion:288
+	bbox = (401.8500, 535.8000) - (404.7000, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/net19191 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__data__19_ net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.i_req_demux.oup_valid_o_1_ net:clknet_leaf_6_clk_i net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21
+	comment: capacity:9 usage:11 congestion:2
+	bbox = (245.1000, 478.8000) - (247.9500, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.n140 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18676 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/gen_caches_0__i_snitch_icache/net22162 net:i_tile/net19185 net:i_tile/net18673 net:i_tile/gen_caches_0__i_snitch_icache/net24742 net:i_tile/gen_caches_0__i_snitch_icache/net25082 net:i_tile/gen_caches_0__i_snitch_icache/net25229 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26341 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:18 congestion:2
+	bbox = (219.4500, 507.3000) - (222.3000, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/net19555 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net26619 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:12 congestion:2
+	bbox = (233.7000, 518.7000) - (236.5500, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19194 net:i_tile/net24476 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3515 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__135_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__138_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__141_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__148_ net:i_tile/net19198 net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net25594
+	comment: capacity:10 usage:12 congestion:2
+	bbox = (247.9500, 444.6000) - (250.8000, 447.4500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__170_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__186_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:9 congestion:2
+	bbox = (233.7000, 467.4000) - (236.5500, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (316.3500, 538.6500) - (319.2000, 541.5000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/net19555 net:i_tile/gen_caches_0__i_snitch_icache/net25082 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (239.4000, 518.7000) - (242.2500, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19180 net:i_tile/gen_caches_0__i_snitch_icache/net23052 net:i_tile/gen_caches_0__i_snitch_icache/net22769 net:i_tile/gen_caches_0__i_snitch_icache/net22766 net:i_tile/net18330 net:i_tile/net18485 net:i_tile/net18469 net:i_tile/net18478 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4310 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4328 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4341 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4355 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_multihit_detection_i_onehot_hit_early.d_i_1_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.gen_multihit_detection_i_onehot_hit_early.d_i_3_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.n2094 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_2__i_snitch_icache_l0.n4326 net:i_tile/gen_caches_0__i_snitch_icache/net21823 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__132_ net:i_tile/net18526 net:i_tile/net23306 net:i_tile/gen_caches_0__i_snitch_icache/net24792
+	comment: capacity:20 usage:21 congestion:1
+	bbox = (253.6500, 376.2000) - (256.5000, 379.0500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/net17624 net:i_tile/net19185 net:i_tile/net18673 net:i_tile/net22944 net:i_tile/gen_caches_0__i_snitch_icache/net24880 net:i_tile/gen_caches_0__i_snitch_icache/net25396 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25461 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:17 congestion:1
+	bbox = (245.1000, 507.3000) - (247.9500, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_13__CG_Inst.clk_o net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_15__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_3__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_15__CG_Inst.clk_o
+	comment: capacity:21 usage:309 congestion:288
+	bbox = (242.2500, 920.5500) - (245.1000, 923.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__170_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:8 congestion:1
+	bbox = (228.0000, 467.4000) - (230.8500, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/net19555 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:12 congestion:2
+	bbox = (216.6000, 518.7000) - (219.4500, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:tcdm_slave_east_req_i_wdata__amo__1_ net:i_tile/net18682 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__54_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__168_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__174_ net:i_tile/gen_caches_0__i_snitch_icache/i_handler.write_data_o_179_ net:i_tile/gen_caches_0__i_snitch_icache/net24648 net:i_tile/gen_caches_0__i_snitch_icache/net24673
+	comment: capacity:6 usage:8 congestion:2
+	bbox = (250.8000, 461.7000) - (253.6500, 464.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/gen_caches_0__i_snitch_icache/net25480 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (247.9500, 532.9500) - (250.8000, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (399.0000, 535.8000) - (401.8500, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (245.1000, 532.9500) - (247.9500, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__data__19_ net:clknet_leaf_6_clk_i net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21 net:i_tile/gen_caches_0__i_snitch_icache/net25000 net:i_tile/gen_caches_0__i_snitch_icache/net25529
+	comment: capacity:9 usage:11 congestion:2
+	bbox = (222.3000, 478.8000) - (225.1500, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (416.1000, 535.8000) - (418.9500, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (222.3000, 532.9500) - (225.1500, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:tcdm_slave_east_req_i_wdata__core_id__0_ net:i_tile/net19991 net:i_tile/net24408 net:i_tile/net24433 net:tcdm_slave_local_req_i_wdata__meta_id__2_ net:i_tile/net18669 net:i_tile/net18769
+	comment: capacity:6 usage:7 congestion:1
+	bbox = (250.8000, 416.1000) - (253.6500, 418.9500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (390.4500, 535.8000) - (393.3000, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_2__addr__14__BAR net:i_tile/i_snitch_demux_data.genblk3_i_onehot_to_bin.onehot_1_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__144_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__177_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.data_2__172_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2134 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3154 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3255 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3323 net:i_tile/gen_caches_0__i_snitch_icache/net22167 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n101 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n95 net:i_tile/net19190 net:i_tile/gen_caches_0__i_snitch_icache/net22779 net:i_tile/net18675 net:clknet_leaf_9_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_leaf_9_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net24955 net:i_tile/gen_caches_0__i_snitch_icache/net26049 net:i_tile/gen_caches_0__i_snitch_icache/net26335
+	comment: capacity:19 usage:21 congestion:2
+	bbox = (236.5500, 493.0500) - (239.4000, 495.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (396.1500, 535.8000) - (399.0000, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_snitch_demux_data.genblk3_i_onehot_to_bin.onehot_1_ net:i_tile/net18689 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2134 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3154 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3365 net:i_tile/gen_caches_0__i_snitch_icache/net22167 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__147_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n101 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n103 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n95 net:i_tile/net19190 net:i_tile/gen_caches_0__i_snitch_icache/net22166 net:i_tile/gen_caches_0__i_snitch_icache/net22779 net:i_tile/net18675 net:i_tile/net22944 net:clknet_leaf_10_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net24955 net:i_tile/gen_caches_0__i_snitch_icache/net25366 net:i_tile/gen_caches_0__i_snitch_icache/net26335 net:i_tile/gen_caches_0__i_snitch_icache/net26560
+	comment: capacity:19 usage:21 congestion:2
+	bbox = (225.1500, 493.0500) - (228.0000, 495.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24441 net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_2__amo__1__BAR net:i_tile/net24452 net:i_tile/net24479 net:i_tile/net24448 net:i_tile/net19326 net:i_tile/net19396 net:i_tile/net19328 net:i_tile/gen_caches_0__i_snitch_icache/net25300 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net25860
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (236.5500, 524.4000) - (239.4000, 527.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/gen_caches_0__i_snitch_icache/net22162 net:i_tile/net19185 net:i_tile/net18673 net:delaynet_38_clk_i net:i_tile/gen_caches_0__i_snitch_icache/net24742 net:i_tile/gen_caches_0__i_snitch_icache/net24880 net:i_tile/gen_caches_0__i_snitch_icache/net25396 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25461 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:18 congestion:2
+	bbox = (236.5500, 507.3000) - (239.4000, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/net19191 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__data__19_ net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.i_req_demux.oup_valid_o_1_ net:clknet_leaf_6_clk_i net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21
+	comment: capacity:9 usage:11 congestion:2
+	bbox = (247.9500, 478.8000) - (250.8000, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (424.6500, 598.5000) - (427.5000, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (222.3000, 453.1500) - (225.1500, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_snitch_demux_data.genblk3_i_onehot_to_bin.onehot_1_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__144_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__177_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3154 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3365 net:i_tile/gen_caches_0__i_snitch_icache/net22167 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__147_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n101 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n95 net:i_tile/net19190 net:i_tile/gen_caches_0__i_snitch_icache/net22166 net:i_tile/gen_caches_0__i_snitch_icache/net22779 net:i_tile/net18675 net:clknet_leaf_9_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net24955 net:i_tile/gen_caches_0__i_snitch_icache/net26049 net:i_tile/gen_caches_0__i_snitch_icache/net26335
+	comment: capacity:16 usage:18 congestion:2
+	bbox = (233.7000, 493.0500) - (236.5500, 495.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/net19191 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__data__19_ net:clknet_leaf_6_clk_i net:i_tile/net18689 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21
+	comment: capacity:9 usage:11 congestion:2
+	bbox = (236.5500, 478.8000) - (239.4000, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_handler.write_data_o_140_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:11 congestion:2
+	bbox = (242.2500, 453.1500) - (245.1000, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21 net:clknet_2_0__leaf_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24659 net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net24972
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (199.5000, 478.8000) - (202.3500, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/gen_caches_0__i_snitch_icache/net22116 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21 net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net25000
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (210.9000, 478.8000) - (213.7500, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/net19555 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:12 congestion:2
+	bbox = (225.1500, 518.7000) - (228.0000, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net18771 net:i_tile/net19992 net:i_tile/gen_core_mux_1__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__addr__2_ net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_2__addr__14__BAR net:i_tile/net18443 net:i_tile/net18317 net:i_tile/gen_caches_0__i_snitch_icache/net22165 net:i_tile/net23293 net:i_tile/gen_caches_0__i_snitch_icache/net22784
+	comment: capacity:7 usage:9 congestion:2
+	bbox = (247.9500, 387.6000) - (250.8000, 390.4500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (210.9000, 532.9500) - (213.7500, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:20 usage:309 congestion:289
+	bbox = (225.1500, 484.5000) - (228.0000, 487.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (302.1000, 538.6500) - (304.9500, 541.5000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24441 net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_2__amo__1__BAR net:i_tile/net24452 net:i_tile/net24479 net:i_tile/net24448 net:i_tile/net19326 net:i_tile/net19396 net:i_tile/net19328 net:i_tile/gen_caches_0__i_snitch_icache/net25069 net:i_tile/gen_caches_0__i_snitch_icache/net25300 net:i_tile/gen_caches_0__i_snitch_icache/net25860
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (216.6000, 524.4000) - (219.4500, 527.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3515 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:11 congestion:2
+	bbox = (250.8000, 453.1500) - (253.6500, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24404 net:i_tile/net24431 net:i_tile/net24400 net:i_tile/net19315 net:i_tile/net19208 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3519 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__134_ net:i_tile/net24350 net:i_tile/net19195
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (233.7000, 427.5000) - (236.5500, 430.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19555 net:i_tile/net19301 net:i_tile/net18676 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3411 net:i_tile/net17630 net:i_tile/net19185 net:i_tile/gen_caches_0__i_snitch_icache/net24742 net:i_tile/gen_caches_0__i_snitch_icache/net25082 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26341 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:17 congestion:1
+	bbox = (210.9000, 507.3000) - (213.7500, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (247.9500, 453.1500) - (250.8000, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:15 usage:303 congestion:288
+	bbox = (430.3500, 535.8000) - (433.2000, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24441 net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_2__amo__1__BAR net:i_tile/net24452 net:i_tile/net24479 net:i_tile/net24448 net:i_tile/net19326 net:i_tile/net19396 net:i_tile/net19328 net:i_tile/gen_caches_0__i_snitch_icache/net25300 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net25860
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (242.2500, 524.4000) - (245.1000, 527.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net24519 net:i_tile/net19202 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2134 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3154 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4031 net:i_tile/gen_caches_0__i_snitch_icache/net22167 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n101 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n103 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n95 net:i_tile/net19190 net:i_tile/gen_caches_0__i_snitch_icache/net22779 net:i_tile/net18675 net:clknet_leaf_10_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24798 net:i_tile/gen_caches_0__i_snitch_icache/net24925 net:i_tile/gen_caches_0__i_snitch_icache/net25366 net:i_tile/gen_caches_0__i_snitch_icache/net25396 net:i_tile/gen_caches_0__i_snitch_icache/net26560 net:i_tile/gen_caches_0__i_snitch_icache/net26619 net:i_tile/gen_caches_0__i_snitch_icache/net26683
+	comment: capacity:19 usage:20 congestion:1
+	bbox = (210.9000, 493.0500) - (213.7500, 495.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (304.9500, 538.6500) - (307.8000, 541.5000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (239.4000, 532.9500) - (242.2500, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/net17624 net:i_tile/gen_caches_0__i_snitch_icache/net22162 net:i_tile/net19185 net:i_tile/net18673 net:delaynet_38_clk_i net:i_tile/gen_caches_0__i_snitch_icache/net24742 net:i_tile/gen_caches_0__i_snitch_icache/net24880 net:i_tile/gen_caches_0__i_snitch_icache/net25082 net:i_tile/gen_caches_0__i_snitch_icache/net25396 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:18 congestion:2
+	bbox = (225.1500, 507.3000) - (228.0000, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/net19555 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:12 congestion:2
+	bbox = (230.8500, 518.7000) - (233.7000, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__170_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:8 congestion:1
+	bbox = (208.0500, 467.4000) - (210.9000, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24404 net:i_tile/net24431 net:i_tile/net24400 net:i_tile/net19315 net:i_tile/net19208 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3519 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__134_ net:i_tile/net24350 net:i_tile/net19195
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (236.5500, 427.5000) - (239.4000, 430.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__170_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:8 congestion:1
+	bbox = (225.1500, 467.4000) - (228.0000, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (216.6000, 453.1500) - (219.4500, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (313.5000, 538.6500) - (316.3500, 541.5000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18688 net:i_tile/net17624 net:i_tile/net19185 net:i_tile/net19184 net:i_tile/net18673 net:i_tile/gen_caches_0__i_snitch_icache/net24880 net:i_tile/gen_caches_0__i_snitch_icache/net25396 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25461 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26335 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:17 congestion:1
+	bbox = (250.8000, 507.3000) - (253.6500, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24460 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net25563 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:12 congestion:2
+	bbox = (205.2000, 518.7000) - (208.0500, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net18771 net:i_tile/gen_core_mux_1__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__addr__2_ net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_2__addr__14__BAR net:i_tile/net18443 net:i_tile/net18317 net:i_tile/gen_caches_0__i_snitch_icache/net22165 net:i_tile/net23293 net:i_tile/gen_caches_0__i_snitch_icache/net22784 net:i_tile/gen_caches_0__i_snitch_icache/net26068
+	comment: capacity:7 usage:9 congestion:2
+	bbox = (250.8000, 387.6000) - (253.6500, 390.4500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:20 usage:309 congestion:289
+	bbox = (219.4500, 484.5000) - (222.3000, 487.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:18 usage:306 congestion:288
+	bbox = (319.2000, 538.6500) - (322.0500, 541.5000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/net19555 net:i_tile/gen_caches_0__i_snitch_icache/net25082 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (242.2500, 518.7000) - (245.1000, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/net22254 net:i_tile/net19292 net:i_tile/net19291 net:i_tile/i_snitch_demux_data.genblk3_i_onehot_to_bin.onehot_1_ net:i_tile/gen_caches_0__i_snitch_icache/net19635 net:i_tile/net19203 net:i_tile/gen_caches_0__i_snitch_icache/net19632 net:i_tile/gen_caches_0__i_snitch_icache/net19633 net:i_tile/net17627 net:i_tile/net17628 net:i_tile/gen_caches_0__i_snitch_icache/net22247 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__144_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__145_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__147_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__172_ net:i_tile/gen_caches_0__i_snitch_icache/net22161 net:i_tile/gen_caches_0__i_snitch_icache/net19634 net:i_tile/gen_caches_0__i_snitch_icache/net24620 net:i_tile/gen_caches_0__i_snitch_icache/net24972 net:i_tile/gen_caches_0__i_snitch_icache/net26049 net:i_tile/gen_caches_0__i_snitch_icache/net26755
+	comment: capacity:20 usage:21 congestion:1
+	bbox = (250.8000, 487.3500) - (253.6500, 490.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_core_mux_1__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__addr__4_ net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.n149 net:i_tile/net19544 net:i_tile/net18476 net:i_tile/net18472 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4453 net:i_tile/net18316 net:i_tile/net19188 net:i_tile/gen_caches_0__i_snitch_icache/net22782
+	comment: capacity:7 usage:9 congestion:2
+	bbox = (250.8000, 381.9000) - (253.6500, 384.7500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/net18687 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__186_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:9 congestion:2
+	bbox = (247.9500, 467.4000) - (250.8000, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net20204 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.n163 net:i_tile/net18689 net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net21638 net:i_tile/gen_caches_0__i_snitch_icache/net22771 net:i_tile/gen_caches_0__i_snitch_icache/net24626 net:i_tile/gen_caches_0__i_snitch_icache/net25897
+	comment: capacity:6 usage:7 congestion:1
+	bbox = (247.9500, 475.9500) - (250.8000, 478.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__170_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__187_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664 net:clknet_2_0__leaf_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24869
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (199.5000, 467.4000) - (202.3500, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net18667 net:i_tile/net18668 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__142_ net:i_tile/net23155 net:i_tile/gen_caches_0__i_snitch_icache/net24629 net:i_tile/gen_caches_0__i_snitch_icache/net24638 net:i_tile/gen_caches_0__i_snitch_icache/net25594
+	comment: capacity:6 usage:7 congestion:1
+	bbox = (205.2000, 447.4500) - (208.0500, 450.3000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (225.1500, 532.9500) - (228.0000, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_26__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_25__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_12__CG_Inst.clk_o
+	comment: capacity:20 usage:306 congestion:286
+	bbox = (210.9000, 923.4000) - (213.7500, 926.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/net19191 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__data__19_ net:clknet_leaf_6_clk_i net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (239.4000, 478.8000) - (242.2500, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (396.1500, 598.5000) - (399.0000, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:tcdm_slave_east_req_i_wdata__core_id__0_ net:i_tile/net19991 net:i_tile/net24408 net:i_tile/net24433 net:tcdm_slave_local_req_i_wdata__meta_id__2_ net:i_tile/net18669 net:i_tile/net18769
+	comment: capacity:6 usage:7 congestion:1
+	bbox = (247.9500, 416.1000) - (250.8000, 418.9500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (202.3500, 532.9500) - (205.2000, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/gen_caches_0__i_snitch_icache/net22162 net:i_tile/net19185 net:i_tile/net18673 net:delaynet_38_clk_i net:i_tile/gen_caches_0__i_snitch_icache/net24742 net:i_tile/gen_caches_0__i_snitch_icache/net24880 net:i_tile/gen_caches_0__i_snitch_icache/net25082 net:i_tile/gen_caches_0__i_snitch_icache/net25396 net:i_tile/gen_caches_0__i_snitch_icache/net25461 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:18 congestion:2
+	bbox = (228.0000, 507.3000) - (230.8500, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (236.5500, 453.1500) - (239.4000, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net20524 net:i_tile/net24469 net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net19714 net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net19716 net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net19742 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4850 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4857 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__143_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__153_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__188_ net:i_tile/net19187
+	comment: capacity:9 usage:11 congestion:2
+	bbox = (250.8000, 473.1000) - (253.6500, 475.9500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (230.8500, 532.9500) - (233.7000, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net18771 net:i_tile/gen_core_mux_1__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__addr__2_ net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_2__addr__14__BAR net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4342 net:i_tile/net18317 net:i_tile/gen_caches_0__i_snitch_icache/net22165 net:i_tile/net23292 net:i_tile/net23293 net:i_tile/net19188 net:net722 net:net723 net:net724 net:net725 net:net726 net:net727 net:i_tile/gen_caches_0__i_snitch_icache/net22784 net:i_tile/gen_caches_0__i_snitch_icache/net24670
+	comment: capacity:15 usage:17 congestion:2
+	bbox = (253.6500, 387.6000) - (256.5000, 390.4500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (416.1000, 598.5000) - (418.9500, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (236.5500, 532.9500) - (239.4000, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24441 net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_2__amo__1__BAR net:i_tile/net24452 net:i_tile/net24479 net:i_tile/net24448 net:i_tile/net19326 net:i_tile/net19396 net:i_tile/net19328 net:i_tile/gen_caches_0__i_snitch_icache/net25300 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net25860
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (245.1000, 524.4000) - (247.9500, 527.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (208.0500, 453.1500) - (210.9000, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (230.8500, 453.1500) - (233.7000, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (427.5000, 535.8000) - (430.3500, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19293 net:i_tile/net19191 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_1__data__19_ net:clknet_leaf_6_clk_i net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2822 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3266 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__146_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__167_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__169_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n21 net:i_tile/gen_caches_0__i_snitch_icache/net25529
+	comment: capacity:9 usage:11 congestion:2
+	bbox = (225.1500, 478.8000) - (228.0000, 481.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_1__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_13__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_10__CG_Inst.clk_o
+	comment: capacity:20 usage:306 congestion:286
+	bbox = (250.8000, 917.7000) - (253.6500, 920.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_20__CG_Inst.clk_o net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_29__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_20__CG_Inst.clk_o
+	comment: capacity:20 usage:306 congestion:286
+	bbox = (219.4500, 923.4000) - (222.3000, 926.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:tcdm_slave_east_req_i_wdata__core_id__0_ net:i_tile/net24408 net:i_tile/net24433 net:i_tile/net24419 net:tcdm_slave_local_req_i_wdata__meta_id__2_ net:i_tile/net18669 net:i_tile/net18769
+	comment: capacity:6 usage:7 congestion:1
+	bbox = (205.2000, 416.1000) - (208.0500, 418.9500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (210.9000, 518.7000) - (213.7500, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24468 net:i_tile/net19207 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__155_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__156_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__157_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__158_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__159_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__162_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n63 net:i_tile/net19296
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (228.0000, 453.1500) - (230.8500, 456.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/gen_caches_0__i_snitch_icache/net22162 net:i_tile/net19185 net:i_tile/net18673 net:delaynet_38_clk_i net:i_tile/gen_caches_0__i_snitch_icache/net24880 net:i_tile/gen_caches_0__i_snitch_icache/net25396 net:i_tile/gen_caches_0__i_snitch_icache/net25446 net:i_tile/gen_caches_0__i_snitch_icache/net25461 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:17 congestion:1
+	bbox = (239.4000, 507.3000) - (242.2500, 510.1500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (413.2500, 535.8000) - (416.1000, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__170_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:8 congestion:1
+	bbox = (222.3000, 467.4000) - (225.1500, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:18 usage:306 congestion:288
+	bbox = (401.8500, 598.5000) - (404.7000, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__170_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:8 congestion:1
+	bbox = (230.8500, 467.4000) - (233.7000, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_11__CG_Inst.clk_o net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_5__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_5__CG_Inst.clk_o
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (173.8500, 940.5000) - (176.7000, 943.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__170_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__186_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:9 congestion:2
+	bbox = (236.5500, 467.4000) - (239.4000, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24404 net:i_tile/net24431 net:i_tile/net24400 net:i_tile/net19315 net:i_tile/net19208 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3519 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__134_ net:i_tile/net24350 net:i_tile/net19195
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (242.2500, 427.5000) - (245.1000, 430.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_snitch_demux_data.genblk3_i_onehot_to_bin.onehot_1_ net:i_tile/net18689 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.data_0__143_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2134 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3154 net:i_tile/gen_caches_0__i_snitch_icache/net22167 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__147_ net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n101 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n103 net:i_tile/gen_caches_0__i_snitch_icache/i_refill.n95 net:i_tile/net19190 net:i_tile/gen_caches_0__i_snitch_icache/net22779 net:i_tile/net18675 net:i_tile/net22944 net:clknet_leaf_10_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net24955 net:i_tile/gen_caches_0__i_snitch_icache/net25366 net:i_tile/gen_caches_0__i_snitch_icache/net26335 net:i_tile/gen_caches_0__i_snitch_icache/net26560 net:i_tile/gen_caches_0__i_snitch_icache/net26683
+	comment: capacity:19 usage:21 congestion:2
+	bbox = (222.3000, 493.0500) - (225.1500, 495.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/net18687 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__186_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:9 congestion:2
+	bbox = (242.2500, 467.4000) - (245.1000, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (390.4500, 598.5000) - (393.3000, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (387.6000, 535.8000) - (390.4500, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__170_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:8 congestion:1
+	bbox = (216.6000, 467.4000) - (219.4500, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_24__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_31__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_1__gen_scm_i_tag.CG_CELL_WORD_ITER_24__CG_Inst.clk_o
+	comment: capacity:20 usage:306 congestion:286
+	bbox = (142.5000, 943.3500) - (145.3500, 946.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_4__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_30__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_26__CG_Inst.clk_o
+	comment: capacity:20 usage:306 congestion:286
+	bbox = (216.6000, 923.4000) - (219.4500, 926.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_3__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (307.8000, 538.6500) - (310.6500, 541.5000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net20204 net:i_tile/gen_caches_0__i_snitch_icache/net23052 net:i_tile/gen_core_mux_2__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.n163 net:i_tile/net18689 net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net21638 net:i_tile/gen_caches_0__i_snitch_icache/net22771 net:i_tile/gen_caches_0__i_snitch_icache/net24626 net:i_tile/gen_caches_0__i_snitch_icache/net25897
+	comment: capacity:6 usage:8 congestion:2
+	bbox = (250.8000, 475.9500) - (253.6500, 478.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (404.7000, 598.5000) - (407.5500, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_1__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (393.3000, 535.8000) - (396.1500, 538.6500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (427.5000, 598.5000) - (430.3500, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24460 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net26957
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (199.5000, 518.7000) - (202.3500, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/net22253 net:i_tile/gen_caches_0__i_snitch_icache/net23054 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__144_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__177_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__56_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2751 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3154 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4875 net:i_tile/gen_caches_0__i_snitch_icache/net22167 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__179_ net:i_tile/net19190 net:i_tile/net18675 net:i_tile/gen_caches_0__i_snitch_icache/net24676 net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net24766 net:i_tile/gen_caches_0__i_snitch_icache/net24843 net:i_tile/gen_caches_0__i_snitch_icache/net24906 net:i_tile/gen_caches_0__i_snitch_icache/net24958 net:i_tile/gen_caches_0__i_snitch_icache/net26049 net:i_tile/gen_caches_0__i_snitch_icache/net26335
+	comment: capacity:19 usage:20 congestion:1
+	bbox = (245.1000, 493.0500) - (247.9500, 495.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:tcdm_slave_east_req_i_wdata__amo__1_ net:i_tile/net18682 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__54_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__174_ net:i_tile/gen_caches_0__i_snitch_icache/i_handler.write_data_o_179_ net:i_tile/gen_caches_0__i_snitch_icache/net24648 net:i_tile/gen_caches_0__i_snitch_icache/net24673
+	comment: capacity:6 usage:7 congestion:1
+	bbox = (247.9500, 461.7000) - (250.8000, 464.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__170_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:8 congestion:1
+	bbox = (213.7500, 467.4000) - (216.6000, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (242.2500, 532.9500) - (245.1000, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19192 net:i_tile/net21054 net:i_tile/net24464 net:i_tile/net19569 net:i_tile/net18685 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__56_ net:i_tile/net22952 net:i_tile/net21786 net:i_tile/net19186 net:i_tile/gen_caches_0__i_snitch_icache/net24931 net:i_tile/gen_caches_0__i_snitch_icache/net25461
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (225.1500, 510.1500) - (228.0000, 513.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:net819 net:net823 net:net825 net:net829 net:net830 net:net831 net:i_tile/gen_caches_0__i_snitch_icache/net24949 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:14 usage:15 congestion:1
+	bbox = (253.6500, 532.9500) - (256.5000, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (233.7000, 532.9500) - (236.5500, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__170_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:8 congestion:1
+	bbox = (205.2000, 467.4000) - (208.0500, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__170_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:8 congestion:1
+	bbox = (210.9000, 467.4000) - (213.7500, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (418.9500, 598.5000) - (421.8000, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24441 net:i_tile/gen_core_mux_3__gen_tcdm_shim_i_tcdm_shim.i_snitch_addr_demux.req_payload_o_2__amo__1__BAR net:i_tile/net24452 net:i_tile/net24479 net:i_tile/net24448 net:i_tile/net19326 net:i_tile/net19396 net:i_tile/net19328 net:i_tile/gen_caches_0__i_snitch_icache/net25300 net:i_tile/gen_caches_0__i_snitch_icache/net25451 net:i_tile/gen_caches_0__i_snitch_icache/net25860
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (233.7000, 524.4000) - (236.5500, 527.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_12__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_26__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_12__CG_Inst.clk_o
+	comment: capacity:20 usage:306 congestion:286
+	bbox = (213.7500, 923.4000) - (216.6000, 926.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net19182 net:i_tile/net19183 net:i_tile/net18687 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3125 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__152_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__186_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__190_ net:i_tile/net24201 net:i_tile/net18664
+	comment: capacity:7 usage:9 congestion:2
+	bbox = (245.1000, 467.4000) - (247.9500, 470.2500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net20524 net:i_tile/net24469 net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net19714 net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net19716 net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/i_data/net19742 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4857 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__143_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__153_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__188_ net:i_tile/net19187
+	comment: capacity:9 usage:10 congestion:1
+	bbox = (245.1000, 473.1000) - (247.9500, 475.9500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net24465 net:i_tile/net24470 net:i_tile/net24478 net:i_tile/net24447 net:i_tile/net24471 net:i_tile/net24446 net:i_tile/net24454 net:i_tile/net24434 net:i_tile/net19555 net:i_tile/net22944 net:i_tile/gen_caches_0__i_snitch_icache/net25082
+	comment: capacity:10 usage:11 congestion:1
+	bbox = (250.8000, 518.7000) - (253.6500, 521.5500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_handler.write_data_o_140_ net:i_tile/gen_caches_0__i_snitch_icache/i_handler.write_data_o_144_ net:i_tile/net23155 net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_1__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld net:i_tile/gen_caches_0__i_snitch_icache/net24638
+	comment: capacity:6 usage:7 congestion:1
+	bbox = (250.8000, 447.4500) - (253.6500, 450.3000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/i_local_req_interco/net19153 net:i_tile/net20285 net:i_tile/net24472 net:i_tile/net19409 net:i_tile/gen_caches_0__i_snitch_icache/net22132 net:i_tile/net16895 net:i_tile/gen_caches_0__i_snitch_icache/net25977 net:i_tile/gen_caches_0__i_snitch_icache/net26208 net:i_tile/gen_caches_0__i_snitch_icache/net26379
+	comment: capacity:8 usage:9 congestion:1
+	bbox = (216.6000, 532.9500) - (219.4500, 535.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_0__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_2__gen_latch_clk_vld net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/gen_prefetcher_0__i_snitch_icache_l0.gen_array_3__gen_latch_clk_vld
+	comment: capacity:19 usage:306 congestion:287
+	bbox = (413.2500, 598.5000) - (416.1000, 601.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/net22253 net:i_tile/gen_caches_0__i_snitch_icache/net23054 net:i_tile/i_snitch_demux_data.i_stream_arbiter_req.i_arb.gen_rr_arb_i_arbiter.n318 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__145_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_0__i_spill_register_prefetch_resp.src_data_i_data__177_ net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n1891 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n2757 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n3154 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4261 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4875 net:i_tile/gen_caches_0__i_snitch_icache/net22167 net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__175_ net:i_tile/gen_caches_0__i_snitch_icache/handler_rsp_data__178_ net:i_tile/gen_caches_0__i_snitch_icache/net22785 net:i_tile/net19190 net:i_tile/net18675 net:i_tile/gen_caches_0__i_snitch_icache/net24756 net:i_tile/gen_caches_0__i_snitch_icache/net24766 net:i_tile/gen_caches_0__i_snitch_icache/net24843 net:i_tile/gen_caches_0__i_snitch_icache/net24958
+	comment: capacity:19 usage:20 congestion:1
+	bbox = (253.6500, 493.0500) - (256.5000, 495.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:i_tile/net17992 net:i_tile/net24458 net:i_tile/net24450 net:i_tile/net19462 net:i_tile/net19301 net:i_tile/net18691 net:i_tile/net18688 net:i_tile/gen_caches_0__i_snitch_icache/gen_prefetcher_1__i_snitch_icache_l0.n4524 net:i_tile/gen_caches_0__i_snitch_icache/net22162 net:i_tile/net19185 net:i_tile/net18673 net:delaynet_38_clk_i net:i_tile/gen_caches_0__i_snitch_icache/net24742 net:i_tile/gen_caches_0__i_snitch_icache/net24880 net:i_tile/gen_caches_0__i_snitch_icache/net25082 net:i_tile/gen_caches_0__i_snitch_icache/net25396 net:i_tile/gen_caches_0__i_snitch_icache/net25461 net:i_tile/gen_caches_0__i_snitch_icache/net25486 net:i_tile/gen_caches_0__i_snitch_icache/net26672
+	comment: capacity:16 usage:19 congestion:3
+	bbox = (230.8500, 507.3000) - (233.7000, 510.1500) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_4__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_29__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_24__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_16__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_o
+	comment: capacity:24 usage:312 congestion:288
+	bbox = (219.4500, 903.4500) - (222.3000, 906.3000) on Layer -
+violation type: Vertical congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_10__CG_Inst.clk_o net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_1__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_6__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_3__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_14__CG_Inst.clk_o
+	comment: capacity:24 usage:312 congestion:288
+	bbox = (245.1000, 914.8500) - (247.9500, 917.7000) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_4__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_29__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_24__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_16__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_o
+	comment: capacity:24 usage:312 congestion:288
+	bbox = (219.4500, 897.7500) - (222.3000, 900.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_24__CG_Inst.clk_o net:i_tile/gen_caches_0__i_snitch_icache/i_lookup/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_30__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_4__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_29__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_24__CG_Inst.clk_o
+	comment: capacity:24 usage:312 congestion:288
+	bbox = (219.4500, 920.5500) - (222.3000, 923.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_4__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_29__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_24__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_16__CG_Inst.clk_o net:clknet_0_i_tile\/gen_caches_0__i_snitch_icache\/i_lookup\/g_sets_0__gen_scm_i_tag.CG_CELL_WORD_ITER_0__CG_Inst.clk_o
+	comment: capacity:24 usage:312 congestion:288
+	bbox = (219.4500, 900.6000) - (222.3000, 903.4500) on Layer -
