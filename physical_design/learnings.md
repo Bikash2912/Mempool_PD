@@ -1189,4 +1189,18 @@ Yes — you nailed the exact sequence! After Stage 3 Placement (`3_4_resize` $\r
   1. **`congestion-10.rpt` (`4` Horiz + `1` Vert = `5` markers) is a mid-run *congestion* checkpoint, NOT a physical DRC violation:** `-congestion_report_iter_step 5` dumps snapshots during extra iterations (`congestion-5.rpt` = `143 KB` $\rightarrow$ `congestion-10.rpt` = `4.5 KB`). By the end of Iteration `10` inside [`5_1_grt.log`](stage5_routing/artifacts/5_1_grt.log), `FastRoute` cleared all `5` tiles down to **`0 / 0 / 0` overflow** across all `10` layers! (OpenROAD GUI simply loaded the last snapshot file `congestion-10.rpt` automatically.)
   2. **Actual physical DRC rules** (wire shorts, min spacing, via cuts, min area) are checked and resolved to **`0`** next in **Step `5_2_route` (`TritonRoute` $\rightarrow$ `5_route_drc.rpt`)**.
 
+### Q57: How does `make ... 5_2_route.odb` know to run `detail_route.tcl` (and skip `5_1_grt` / wait on `5_3_fillcell`)?
+* **Date / Time:** `2026-12-06 11:30 IST` | **Topic:** ORFS `Makefile` Engine — `do-step` Target Resolution & Dependency Chain
+* **Rule Inside ORFS `Makefile` (lines 529–543):**
+  ```makefile
+  $(eval $(call do-step,5_1_grt,$(RESULTS_DIR)/4_cts.odb ...,global_route))
+  $(eval $(call do-step,5_2_route,$(RESULTS_DIR)/5_1_grt.odb,detail_route))
+  $(eval $(call do-step,5_3_fillcell,$(RESULTS_DIR)/5_2_route.odb,fillcell))
+  ```
+* **How `Make` Decides What Runs:**
+  1. **Target Name = Output File:** Asking for `results/.../5_2_route.odb` matches line 533 (`do-step` target `5_2_route`).
+  2. **Prerequisite Timestamp Check:** Line 533 requires `5_1_grt.odb`. Because `5_1_grt.odb` already exists and is newer than `4_cts.odb`, `Make` **skips `5_1_grt`** automatically.
+  3. **3rd Argument = Tcl Script:** `detail_route` tells `flow.sh` to run `scripts/detail_route.tcl` (`flow.sh 5_2_route detail_route`).
+  4. **Stopping Before `5_3_fillcell`:** Unlike `make route` (which chains `5_1_grt` $\rightarrow$ `5_2_route` $\rightarrow$ `5_3_fillcell` $\rightarrow$ `5_route.odb`), requesting the specific file `5_2_route.odb` stops cleanly right after Detailed Route so we can audit `5_route_drc.rpt` first!
+
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
