@@ -71,3 +71,12 @@ What `global_route.tcl` executes sequentially:
    * **Clock Skew:** **`0.4983 ns` (Setup)** | **`0.4255 ns` (Hold)**.
    * **Electrical DRVs:** `1` `max_slew` (`U58/Z`: `0.22 vs 0.20 ns`), `1` `max_cap` (`U58/Z`: `101.49 vs 60.50 fF`), `3` benign `prefetcher_1` `max_fanout = 17` vs `16` internal `CLKBUF_X3` leaves.
    * **Power (`110.01 mW`):** Sequential `18.4 mW` (`16.8%`) | Combinational `50.5 mW` (`45.9%`) | Clock `10.4 mW` (`9.5%`) | Macros `30.6 mW` (`27.8%`) (`51.2%` int, `35.1%` sw, `13.7%` leak).
+
+---
+
+## 5. Visual GUI Inspection (`5_1_grt.odb` — `5` Screenshots Archived ✅)
+
+1. **[Full-Die 3D Global Route & PDN Mesh](images/step5_1_global_route_die_and_pdn.jpg):** Dense orange 3D global route network (`5.04 m`) spanning all `4` core clusters and `20` SRAMs over the `M1/M4/M7` PDN grid; white `×` markers reflect mid-run `Iter 10` checkpoints later cleared to **`0 / 0 / 0` overflow**.
+2. **[DRC Viewer — `Global route - iter 10`](images/step5_1_drc_viewer_iter10.png):** Mid-iteration `congestion-10.rpt` snapshot (`4` horizontal + `1` vertical markers in `i_lookup` / `gen_prefetcher`) prior to final convergence (`0` final overflow).
+3. **[Edge I/O Pin Gap Before Detailed Route](images/step5_1_io_pins_before_detail_route.png):** Close-up of the left `10.07 µm` die-to-core gutter (`X = 0 -> 10.07 µm`), showing individual `metal5` I/O pins (`0.56 µm` pitch), `TAPCELL_X1` endcaps, `M1` follow-pin rails (blue), `M4` straps (green), and `M7` highways (pink). Pins are **intentionally** not yet bridged by metal tracks in `5_1_grt.odb` — `TritonRoute` (`5_2_route.odb`) draws the physical `metal5` stubs & vias in the next step!
+4. **[Routing Congestion Heatmap (`FastRoute`)](images/step5_1_routing_congestion.jpg)** & **[Estimated Congestion (RUDY)](images/step5_1_estimated_congestion.jpg):** Actual `FastRoute` congestion stays clean across the outer core (`green/yellow`) and warm orange (`45–75%`) across the central crossbar & `2×2` I-cache channels (`28.73%` overall usage, `0 / 0 / 0` overflow).

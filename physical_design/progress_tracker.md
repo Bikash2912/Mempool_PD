@@ -141,7 +141,10 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
   - ![Step 4.1 Placement Density Heatmap](stage4_cts/images/step4_1_placement_density.jpg)
 - [x] **Step 4.2: Final `4_cts.odb` Handoff Copy** — *Verified up to date ✅*
 ### 🔄 Stage 5: Global & Detailed Routing (`route` — *Step 5.1 COMPLETE ✅; Next Step 5.2*)
-- [x] **Step 5.1: Global Route, 3D Timing/Power Recovery & Antenna Repair (`5_1_grt.odb`)** ([Chapter 5.1 Guide](stage5_routing/chapter_5_1_global_route.md)) — *`0/0/0` overflow (`28.73%` usage), `0` antennas, `259.0 MHz`, `21:44.51`*
+- [x] **Step 5.1: Global Route, 3D Timing/Power Recovery & Antenna Repair (`5_1_grt.odb`)** ([Chapter 5.1 Guide](stage5_routing/chapter_5_1_global_route.md)) — *`0/0/0` overflow (`28.73%` usage), `0` antennas, `259.0 MHz`, `21:44.51`, 5 GUI views archived*
+  - ![Step 5.1 Full-Die Global Route & PDN](stage5_routing/images/step5_1_global_route_die_and_pdn.jpg)
+  - ![Step 5.1 Routing Congestion Heatmap](stage5_routing/images/step5_1_routing_congestion.jpg)
+  - ![Step 5.1 Left I/O Pins Before Detailed Route](stage5_routing/images/step5_1_io_pins_before_detail_route.png)
 - [ ] **Step 5.2: Detailed Routing & DRC Closure (`5_2_route.odb`)** — *Ready to launch (`NUM_CORES=4`)*
 - [ ] **Step 5.3: Filler Cell Insertion (`5_3_fillcell.odb` $\rightarrow$ `5_route.odb`)**
 ### ⏳ Upcoming Stages

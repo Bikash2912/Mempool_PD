@@ -1175,4 +1175,12 @@ Yes — you nailed the exact sequence! After Stage 3 Placement (`3_4_resize` $\r
   3. **4 Deeper Hanging Sub-Trees (`~0.53 -> 0.77 ns`):** Those four distinct hanging blue sub-trees starting under grey `i_clk_inv`/`U2` stems are the `16` Phase-2 `gen_latch_clk_vld` trees buffered by `extra_cts.tcl`! Before Phase 2, those `256`-latch trees hung off the bottom at `~1.7 ns` (`1.31 ns` skew); now they sit cleanly around `~0.75 ns`, giving `0.4195 ns` setup skew and `0` slew/cap violations.
 * **What Else Needed?** **Zero additional Stage 4 reports are needed** (all `4` ORFS outputs + `7` GUI screenshots are archived). Optional `Charts` tab (Slack Histogram) is the only extra GUI view before running `4_cts.odb` handoff and entering Stage 5 (`route`).
 
+### Q55: Why do edge I/O pins look unconnected to standard cells in `5_1_grt.odb` (`Global Route`)?
+* **Date / Time:** `2026-12-06 11:23 IST` | **Topic:** Stage 5.1 vs Stage 5.2 — Abstract GCell Guides vs. Physical Pin-to-Cell Metal Polygons
+* **Screenshot:** [`step5_1_io_pins_before_detail_route.png`](stage5_routing/images/step5_1_io_pins_before_detail_route.png)
+* **Observation:** Zooming into the left boundary (`X = 0 -> 10.07 µm`) on `5_1_grt.odb` shows the column of `metal5` I/O pin squares (`0.56 µm` pitch), the `10.07 µm` dark die-to-core margin, and the `M1/M4/M7` PDN grid + endcap boundary — with no visible wires bridging the `10.07 µm` gap to the `BUF_X1` port buffers yet.
+* **Why This Is 100% Expected:**
+  1. **Step `5_1_grt` (`FastRoute`)** only assigns coarse **3D GCell corridor guides** (`route.guide`) and Steiner topology estimates (`pin_access` computed legal entry points, zero physical shapes drawn yet!).
+  2. **Step `5_2_route` (`TritonRoute`)** is the engine that actually draws real **physical `metal5` tracks, `via4`/`via3`/`via2` stacks, and `metal2/metal3` pin-access stubs** connecting every single `1,272` left-edge I/O pin cleanly across the `10.07 µm` gutter into your core cells!
+
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
