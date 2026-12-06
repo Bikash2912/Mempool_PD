@@ -1166,4 +1166,13 @@ Yes — you nailed the exact sequence! After Stage 3 Placement (`3_4_resize` $\r
   1. **Windows $\rightarrow$ Clock Tree Viewer** (click **Update**): Draws the actual H-tree graph, buffer levels (`3–7`), and **`0.42 ns` skew** across all clock domains.
   2. **Heat Maps (`Placement Density`, `Power Density`, `Estimated Congestion`):** Already captured & verified (`42.23%` smooth stdcell density, expected core/I-cache power warm spots, and clean crossbar/SRAM congestion estimates ready for `5_1_grt`).
 
+### Q54: Reading the Stage 4 `Clock Tree Viewer` Diagram & `Timing Report` GUI
+* **Date / Time:** `2026-12-06 09:06 IST` | **Topic:** Stage 4.1 GUI Verification — Decoding `clk_i` Tree Levels, Phase-2 Latch Sub-Trees & Setup/Hold Tables
+* **Screenshots:** [`step4_1_clock_tree_viewer.png`](stage4_cts/images/step4_1_clock_tree_viewer.png), [`step4_1_clock_tree_die_flylines.jpg`](stage4_cts/images/step4_1_clock_tree_die_flylines.jpg), [`step4_1_timing_report_setup.png`](stage4_cts/images/step4_1_timing_report_setup.png), [`step4_1_timing_report_hold.png`](stage4_cts/images/step4_1_timing_report_hold.png)
+* **What You Literally See Inside `Clock Tree Viewer`:**
+  1. **Main H-Tree Trunk (`0.00 -> ~0.52 ns`):** Enters at `clk_i` (`0.00 ns`), branches symmetrically across `0.08 -> 0.17 -> 0.24 -> 0.30 -> 0.38 ns`, and lands in a flat horizontal blue register band around `~0.50–0.53 ns` (`clk_i_regs` + `i_lookup` `CG_Inst` domains).
+  2. **Rightmost SRAM Macro + ICG Arm (`~0.46 -> 0.70 ns`):** Grey clock-gating/inverter segments feeding the `22` SRAM macro pins.
+  3. **4 Deeper Hanging Sub-Trees (`~0.53 -> 0.77 ns`):** Those four distinct hanging blue sub-trees starting under grey `i_clk_inv`/`U2` stems are the `16` Phase-2 `gen_latch_clk_vld` trees buffered by `extra_cts.tcl`! Before Phase 2, those `256`-latch trees hung off the bottom at `~1.7 ns` (`1.31 ns` skew); now they sit cleanly around `~0.75 ns`, giving `0.4195 ns` setup skew and `0` slew/cap violations.
+* **What Else Needed?** **Zero additional Stage 4 reports are needed** (all `4` ORFS outputs + `7` GUI screenshots are archived). Optional `Charts` tab (Slack Histogram) is the only extra GUI view before running `4_cts.odb` handoff and entering Stage 5 (`route`).
+
 <!-- NEW ENTRIES GO BELOW THIS LINE -->

@@ -125,19 +125,24 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
 
 ---
 
-## 4. Current Status & Next Steps (`2026-12-04 20:00 IST`)
+## 4. Current Status & Next Steps (`2026-12-06 09:06 IST`)
 
-* **Stages 1, 2, 3 (`3_place.odb`), and 4.1 (`4_1_cts.odb`) are COMPLETE & Timing/DRC CLOSED ✅**
-  * Stage `4_1_cts.odb` finished in **`8:32.26`** (`0` Setup viols / `260.715 MHz` Fmax, `0` Hold viols w/ `3,924` hold bufs, `0.42 ns` skew, `0` slew/cap viols, `100.00%` DPL on `147,182` cells, `42.23%` util, `106.55 mW` power).
-* **Immediate Next Steps:**
-  1. Visually inspect `4_1_cts.odb` in `openroad -gui` (`gui_4_1_cts.odb`) & save Clock Tree / Hold Buffer screenshots into [`stage4_cts/images/`](stage4_cts/images/).
-  2. Handoff `4_1_cts.odb` $\rightarrow$ `4_cts.odb` (`make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk results/nangate45/mempool_tile/hier/4_cts.odb`) and launch **Stage 5 (`route`: `5_1_grt` $\rightarrow$ `5_2_route` $\rightarrow$ `5_3_fillcell`)**.
+* **Stages 1, 2, 3 (`3_place.odb`), and 4.1 (`4_1_cts.odb`) are 100% COMPLETE & GUI-Verified ✅**
+  * Stage `4_1_cts.odb` finished in **`8:32.26`** (`0` Setup viols / `260.715 MHz` Fmax, `0` Hold viols w/ `3,924` hold bufs, `0.42 ns` skew, `0` slew/cap viols, `100.00%` DPL on `147,182` cells, `42.23%` util, `106.55 mW` power) with **7 GUI screenshots archived** (Clock Tree Viewer, full-die clock flylines, Setup/Hold timing tables, Placement/Power/Estimated Congestion heatmaps).
+* **Immediate Next Step:**
+  * Run **Step 5.1 (`5_1_grt.odb`)**: `FastRoute` 3D global routing, incremental post-GRT timing/power/antenna repair, and `route.guide` generation (`4_cts.odb` already verified up to date ✅).
 
 ---
 
-### ✅ Stage 4: Clock Tree Synthesis (`cts` — *`4_1_cts.odb` CLOSED; Pending GUI Screenshots*)
+### ✅ Stage 4: Clock Tree Synthesis (`cts` — *100% COMPLETE & GUI-Verified ✅*)
 - [x] **Step 4.1: Two-Phase `TritonCTS` + Post-CTS Setup/Hold Closure (`4_1_cts.odb`)** ([Chapter 4.1 Guide](stage4_cts/chapter_4_1_cts.md)) — *`0` Setup (`260.7 MHz`), `0` Hold (`3,924` bufs), `0.42 ns` skew, `0` slew/cap DRVs, `8:32.26`*
+  - ![Step 4.1 Full-Die Clock Tree Distribution](stage4_cts/images/step4_1_clock_tree_die_flylines.jpg)
+  - ![Step 4.1 Clock Tree Viewer](stage4_cts/images/step4_1_clock_tree_viewer.png)
+  - ![Step 4.1 Placement Density Heatmap](stage4_cts/images/step4_1_placement_density.jpg)
+- [x] **Step 4.2: Final `4_cts.odb` Handoff Copy** — *Verified up to date ✅*
+### 🔄 Stage 5: Global & Detailed Routing (`route` — *Starting Step 5.1*)
+- [ ] **Step 5.1: Global Route, 3D Timing/Power Recovery & Antenna Repair (`5_1_grt.odb`)** ([Chapter 5.1 Guide](stage5_routing/chapter_5_1_global_route.md)) — *Running*
+- [ ] **Step 5.2: Detailed Routing & DRC Closure (`5_2_route.odb`)**
+- [ ] **Step 5.3: Filler Cell Insertion (`5_3_fillcell.odb` $\rightarrow$ `5_route.odb`)**
 ### ⏳ Upcoming Stages
-- [ ] **Step 4.2: GUI Verification (`gui_4_1_cts.odb`) & Stage 4 Handoff (`4_cts.odb`)**
-- [ ] **Stage 5**: Global & Detailed Routing (`route`) + Congestion & DRC inspection
 - [ ] **Stage 6**: Final Signoff Timing, Parasitics & KLayout GDSII Export (`finish`)

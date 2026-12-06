@@ -104,9 +104,15 @@ Up through Stage 3 (`3_place.odb`), **`clk_i` was still ONE giant unbuffered wir
 
 ---
 
-## 6. Visual GUI Inspection (`4_1_cts.odb` Heatmaps — `2026-12-05 22:59 IST`)
+## 6. Visual GUI Inspection (`4_1_cts.odb` — `7` Screenshots Archived ✅)
 
-* **[Placement Density](images/step4_1_placement_density.jpg):** Uniform cyan/light-green stdcell distribution (`42.23%` total util) even after inserting `CLKBUF_X3` trees and `3,924` hold buffers; wide open right-edge margin and unobstructed SRAM channels.
-* **[Power Density](images/step4_1_power_density.jpg):** Warm zones track the active Snitch core + I-cache cluster (`106.55 mW` total, `9.4%` clock).
-* **[Estimated Congestion](images/step4_1_estimated_congestion.jpg):** Shows trial routing demand across the central crossbar and `2×2` I-cache channels prior to `FastRoute` (`5_1_grt`) track spreading in Stage 5.
-* *(Note: Unrouted `Clock` nets appear only as flylines / inside **Clock Tree Viewer** during Stage 4 because physical `metal4–metal10` wire geometries are not generated until Stage 5 `route`.)*
+1. **[Clock Tree Die Distribution](images/step4_1_clock_tree_die_flylines.jpg):** Orange trunk backbone & red leaf tree branches radiating from the top-left `clk_i` port (`X = 0`) to all `20` SRAMs, `4` Snitch core clusters, `i_lookup`, and the top-left `gen_prefetcher` latch cluster.
+2. **[Clock Tree Viewer (`clk_i`)](images/step4_1_clock_tree_viewer.png):**
+   * **Main Phase 1 H-Tree (`0.00 -> ~0.52 ns`):** Levels split cleanly (`0.08 -> 0.17 -> 0.24 -> 0.30 -> 0.38 ns`) into a razor-flat horizontal blue register band around `~0.50–0.53 ns`.
+   * **Right SRAM Macro & ICG Branch (`~0.46 -> 0.70 ns`):** Grey clock-gating/inverter segments feeding the `22` SRAM macro sinks & `i_lookup` `CG_Inst` domains.
+   * **Phase 2 Hanging Sub-Trees (`~0.53 -> 0.77 ns`):** The `4` distinct hanging blue sub-trees below `0.53 ns` (with grey `i_clk_inv`/`AND2_X1` clock-gate stems) are our `16` `gen_latch_clk_vld` latch clusters buffered by `extra_cts.tcl` (`-dont_use_dummy_load`), keeping overall setup skew bounded at **`0.4195 ns`**!
+3. **[GUI Timing Report — Setup (`+1.696 ns` Slack)](images/step4_1_timing_report_setup.png):** Sorted ascending (`Slack ▾`) showing zero negative setup paths (tightest listed reg-to-reg path: `pc_q_reg_7_/Q`, `Depth 25`, `Fanout 108`, `Arrival 2.198 ns`, `Required 3.895 ns`, `+1.696 ns` slack; latch-borrowing endpoints hold `0.00 ns` in `4_cts_final.rpt`).
+4. **[GUI Timing Report — Hold (`+0.098 ns` Slack)](images/step4_1_timing_report_hold.png):** Sorted ascending (`Slack ▾`) showing zero negative hold paths (tightest listed path: `init_count_q_reg_0_/QN`, `Depth 7`, `Arrival 0.739 ns`, `Required 0.641 ns`, `+0.098 ns` slack; `0` hold violations in `4_cts_final.rpt`).
+5. **[Placement Density Heatmap](images/step4_1_placement_density.jpg):** Uniform cyan/light-green stdcell distribution (`42.23%` total util) even after inserting `CLKBUF_X3` trees and `3,924` hold buffers; wide open right-edge margin and unobstructed SRAM channels.
+6. **[Power Density Heatmap](images/step4_1_power_density.jpg):** Warm spots track the active Snitch core + left I-cache cluster (`106.55 mW` total, `9.4%` clock).
+7. **[Estimated Congestion Heatmap](images/step4_1_estimated_congestion.jpg):** Shows trial routing demand across the central crossbar and `2×2` I-cache channels prior to `FastRoute` (`5_1_grt`) track spreading in Stage 5.
