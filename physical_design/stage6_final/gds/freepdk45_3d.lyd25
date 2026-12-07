@@ -17,35 +17,36 @@
  <dsl-interpreter-name>d25-dsl-xml</dsl-interpreter-name>
  <text># FreePDK45 / Nangate45 2.5D Cross-Section &amp; 3D Via-Metal Stack
 # Layer/datatype IDs verified directly from klayout.lyt lines 117-138
+clip(200.um, 140.um, 300.um, 240.um)
 
 # Substrate / Active / Poly / Contact
-z(input(1,  0), zstart: 0.00.um, height: 0.12.um, name: "Active / Well", color: "0x2e8b57")
-z(input(9,  0), zstart: 0.12.um, height: 0.08.um, name: "Poly",          color: "0xff4500")
-z(input(10, 0), zstart: 0.20.um, height: 0.12.um, name: "Contact",       color: "0xcccccc")
+z(input(1,  0), zstart: 0.00.um, height: 0.12.um, name: "Active / Well", color: 0x2e8b57)
+z(input(9,  0), zstart: 0.12.um, height: 0.08.um, name: "Poly",          color: 0xff4500)
+z(input(10, 0), zstart: 0.20.um, height: 0.12.um, name: "Contact",       color: 0xcccccc)
 
 # Local Interconnect (Thin Metals M1-M3)
-z(input(11, 0), zstart: 0.32.um, height: 0.13.um, name: "metal1",        color: "0x3366ff")
-z(input(12, 0), zstart: 0.45.um, height: 0.12.um, name: "via1",          color: "0xaabbff")
-z(input(13, 0), zstart: 0.57.um, height: 0.14.um, name: "metal2",        color: "0xff3333")
-z(input(14, 0), zstart: 0.71.um, height: 0.13.um, name: "via2",          color: "0xff9999")
-z(input(15, 0), zstart: 0.84.um, height: 0.14.um, name: "metal3",        color: "0x33cc33")
-z(input(16, 0), zstart: 0.98.um, height: 0.15.um, name: "via3",          color: "0x99ff99")
+z(input(11, 0), zstart: 0.32.um, height: 0.13.um, name: "metal1",        color: 0x3366ff)
+z(input(12, 0), zstart: 0.45.um, height: 0.12.um, name: "via1",          color: 0xaabbff)
+z(input(13, 0), zstart: 0.57.um, height: 0.14.um, name: "metal2",        color: 0xff3333)
+z(input(14, 0), zstart: 0.71.um, height: 0.13.um, name: "via2",          color: 0xff9999)
+z(input(15, 0), zstart: 0.84.um, height: 0.14.um, name: "metal3",        color: 0x33cc33)
+z(input(16, 0), zstart: 0.98.um, height: 0.15.um, name: "via3",          color: 0x99ff99)
 
 # Intermediate Routing &amp; Clock Layers (2x Pitch M4-M6)
-z(input(17, 0), zstart: 1.13.um, height: 0.28.um, name: "metal4",        color: "0xcccc00")
-z(input(18, 0), zstart: 1.41.um, height: 0.20.um, name: "via4",          color: "0xffff88")
-z(input(19, 0), zstart: 1.61.um, height: 0.28.um, name: "metal5",        color: "0xff33aa")
-z(input(20, 0), zstart: 1.89.um, height: 0.20.um, name: "via5",          color: "0xff99dd")
-z(input(21, 0), zstart: 2.09.um, height: 0.28.um, name: "metal6",        color: "0x00cccc")
-z(input(22, 0), zstart: 2.37.um, height: 0.25.um, name: "via6",          color: "0x88ffff")
+z(input(17, 0), zstart: 1.13.um, height: 0.28.um, name: "metal4",        color: 0xcccc00)
+z(input(18, 0), zstart: 1.41.um, height: 0.20.um, name: "via4",          color: 0xffff88)
+z(input(19, 0), zstart: 1.61.um, height: 0.28.um, name: "metal5",        color: 0xff33aa)
+z(input(20, 0), zstart: 1.89.um, height: 0.20.um, name: "via5",          color: 0xff99dd)
+z(input(21, 0), zstart: 2.09.um, height: 0.28.um, name: "metal6",        color: 0x00cccc)
+z(input(22, 0), zstart: 2.37.um, height: 0.25.um, name: "via6",          color: 0x88ffff)
 
 # Global PDN &amp; Top Routing Highways (M7-M10)
-z(input(23, 0), zstart: 2.62.um, height: 0.60.um, name: "metal7 (PDN)",  color: "0xff88cc")
-z(input(24, 0), zstart: 3.22.um, height: 0.40.um, name: "via7",          color: "0xffccdd")
-z(input(25, 0), zstart: 3.62.um, height: 0.60.um, name: "metal8",        color: "0x9966ff")
-z(input(26, 0), zstart: 4.22.um, height: 0.45.um, name: "via8",          color: "0xccaaee")
-z(input(27, 0), zstart: 4.67.um, height: 1.00.um, name: "metal9",        color: "0xbbaa44")
-z(input(28, 0), zstart: 5.67.um, height: 0.60.um, name: "via9",          color: "0xeeeeaa")
-z(input(29, 0), zstart: 6.27.um, height: 1.00.um, name: "metal10",       color: "0xff55ff")
+z(input(23, 0), zstart: 2.62.um, height: 0.60.um, name: "metal7 (PDN)",  color: 0xff88cc)
+z(input(24, 0), zstart: 3.22.um, height: 0.40.um, name: "via7",          color: 0xffccdd)
+z(input(25, 0), zstart: 3.62.um, height: 0.60.um, name: "metal8",        color: 0x9966ff)
+z(input(26, 0), zstart: 4.22.um, height: 0.45.um, name: "via8",          color: 0xccaaee)
+z(input(27, 0), zstart: 4.67.um, height: 1.00.um, name: "metal9",        color: 0xbbaa44)
+z(input(28, 0), zstart: 5.67.um, height: 0.60.um, name: "via9",          color: 0xeeeeaa)
+z(input(29, 0), zstart: 6.27.um, height: 1.00.um, name: "metal10",       color: 0xff55ff)
 </text>
 </klayout-macro>
