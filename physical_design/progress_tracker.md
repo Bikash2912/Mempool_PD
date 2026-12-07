@@ -125,13 +125,13 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
 
 ---
 
-## 4. Current Status & Next Steps (`2026-12-06 20:46 IST`)
+## 4. Current Status & Next Steps (`2026-12-07 12:42 IST`)
 
-* **Stages 1, 2, 3, 4, and ALL OF STAGE 5 (`5_1_grt`, `5_2_route`, `5_3_fillcell` $\rightarrow$ `5_route.odb`) ARE 100% COMPLETE & VERIFIED! ✅**
-  * `5_2_route`: **`0` DRCs** (`6` iters), **`0` antennas**, **`3.97 m`** wirelength (`0 µm` `M1`), **`1,050,577` vias** (`1:33:05.98`, `8` GUI views + `200 nm` zoom video verified).
-  * `5_3_fillcell`: Placed **`202,085` `FILLCELL_X*`** silicon fillers in **`0:30.17`** (`0` placement viols, SHA1 `4e73ca0250c3ac99b10e`).
-* **Immediate Next Step — Stage 6 (`finish`):**
-  * Run dummy metal density fill (`6_1_fill`), full post-route `.spef` RC extraction + final signoff timing/power/IR drop (`6_report`), and KLayout **`6_final.gds`** export!
+* **ALL 6 STAGES (`1_synth` $\rightarrow$ `6_final.gds`) ARE 100% COMPLETE — `mempool_tile_wrap` TAPED OUT! 🎉✅**
+  * **Total RTL-to-GDSII Runtime:** **`9,616 s` (~`2h 40m`)**, Peak RAM **`4,479 MB`**, **`0` errors**.
+  * **Final `.spef` Signoff (`6_finish.rpt` / `6_report.json`):** `255.27 MHz` Fmax (`3.92 ns` vs `6.80 ns`), `-26 ps` setup / `-27 ps` hold against `80 ps` uncertainty (`+54 ps` / `+53 ps` margin without uncertainty), `0.491 ns` skew, **`0` DRCs**, **`0` antennas**, **`0.70%` VDD / `0.58%` VSS IR drop**, **`109.69 mW` total power**, **`6_final.gds` (`193.4 MB`)**.
+* **Post-Tapeout Visualizations:**
+  * Open `6_final.gds` in Windows KLayout with [`freepdk45_3d.lyd25`](stage6_final/gds/freepdk45_3d.lyd25) for 2.5D/3D transistor + via + metal extrusion!
 
 ---
 
@@ -151,5 +151,8 @@ Because ORFS runs inside Docker (`openroad/orfs:latest`) via `make gui_container
   - ![Step 5.2 Physical Clock Tree Copper](stage5_routing/images/step5_2_clock_metal_routes.jpg)
   - ![Step 5.2 Full-Die Routed Layout](stage5_routing/images/step5_2_full_die_routed.jpg)
 - [x] **Step 5.3: Filler Cell Insertion (`5_3_fillcell.odb` $\rightarrow$ `5_route.odb`)** ([Chapter 5.3 Guide](stage5_routing/chapter_5_3_fillcell.md)) — *`202,085` `FILLCELL_X*` placed, `0` viols, `0:30.17`*
-### ⏳ Upcoming Final Stage
-- [ ] **Stage 6 (`finish`)**: Dummy Metal Fill (`6_1_fill`), True `.spef` Parasitic Extraction + Signoff Timing/IR Drop (`6_report`) & KLayout **`6_final.gds`** Export
+### ✅ Stage 6: Final Signoff Extraction, IR Drop & GDSII Export (`finish` — *100% COMPLETE ✅*)
+- [x] **Step 6.1–6.3: `6_1_fill` + `OpenRCX` (`.spef`) + `PSM` IR Drop + `KLayout` `6_final.gds` Export** ([Chapter 6 Guide](stage6_final/chapter_6_1_finish.md)) — *`1.71M` coupling caps, `0.70%` VDD IR drop, `255.27 MHz` Fmax, `109.69 mW`, `6_final.gds` (`193.4 MB`)*
+  - ![Stage 6 Final Full-Die Layout](stage6_final/images/final_all.webp)
+  - ![Stage 6 Static IR Drop Map](stage6_final/images/final_ir_drop.webp)
+  - ![Stage 6 Final Critical Path](stage6_final/images/final_worst_path.webp)

@@ -1,7 +1,7 @@
 # MemPool Tile — Master Numerical Metrics Ledger (Stages 1–6)
 
 **Design:** `mempool_tile_wrap` (`nangate45`, `1000 × 1000 µm` Die, `6.8 ns` / `147 MHz` Clock)  
-**Last Updated:** `2026-12-06 20:46 IST` *(Added `5_3_fillcell` metrics from `5_3_fillcell.log` & `5_3_fillcell.json` — Stage 5 100% Complete!)*
+**Last Updated:** `2026-12-07 12:42 IST` *(FULL FLOW COMPLETE — Added Stage 6 `.spef` signoff, `PSM` IR drop & `6_final.gds` metrics!)*
 
 > This single ledger preserves **every numerical measurement** captured across all ORFS stages so nothing gets lost between logs and chapter markdowns.
 
@@ -25,6 +25,7 @@
 | **5.1 Global Route** | `5_1_grt.odb` | `28.73%` track usage (`0` overflow) | `147,661` legal (`+370` hold) | **`405,596`** / `42.3%` | **`0.000`** / **`259.00 MHz`** | `-0.012` (`2`) / **`110.01 mW`** | **`1,304 s`** / **`2,931 MB`** |
 | **5.2 Detail Route** | `5_2_route.odb` | **`0` DRCs (`6` iters) / `0` antennas** | `3.97 m` wire / `1,050,577` vias | **`405,596`** / `42.3%` | *(SPEF STA in Stage 6)* | *(SPEF STA in Stage 6)* | **`5,585 s`** / **`4,479 MB`** |
 | **5.3 FillCell** | `5_3_fillcell.odb` | `0` placement viols | `+202,085` `FILLCELL_X*` | **`405,596`** / `42%` | — | — | **`30 s`** / **`887 MB`** |
+| **6. Final Finish** | `6_final.gds` (`193.4 MB`) | `0.70%` VDD / `0.58%` VSS drop | `357,712` total (`155.6k` std) | **`405,596`** / `42.3%` | `-0.026` / **`255.27 MHz`** | `-0.027` / **`109.69 mW`** | **`878 s`** (`9,616s` tot) / `2,890 MB` |
 
 ---
 
@@ -126,3 +127,14 @@
 ### Stage 5.3 — Standard-Cell Filler Insertion (`5_3_fillcell.odb` $\rightarrow$ `5_route.odb`)
 * **`filler_placement` (`12 s`):** Placed **`202,085` `FILLCELL_X*` instances** (`FILLCELL_X1/2/4/8/16/32`) into all empty cut-row sites.
 * **Checks & Resources (`5_3_fillcell.log` & `5_3_fillcell.json`):** **`0` placement violations (`design__violations = 0`)**, active logic area `405,596 µm²` (`42%` util), **`0` errors**, **`0:30.17` (`30 s`)**, **`887 MB` RAM**, SHA1 `4e73ca0250c3ac99b10e`.
+
+### Stage 6 — Final Signoff Extraction, IR Drop & GDSII (`6_report` $\rightarrow$ `6_final.gds`)
+* **Density Fill (`6_1_fill`, `26.52 s`, `542 MB`):** Copied `5_route.odb` $\rightarrow$ `6_1_fill.odb` (`USE_FILL = 0` on NanGate45).
+* **OpenRCX True 3D Parasitic Extraction (`6_report`, `13:50.73` / `830 s`, `2,890 MB`):** `151,427` nets, `766,201` rsegs, `766,201` caps, **`1,714,944` coupling capacitors** across `1,043,720` wire segments $\rightarrow$ `6_final.spef`.
+* **Static IR Drop (`PSM`):** `VDD` (`1.10 V`): avg **`0.708 mV`**, worst **`7.71 mV` (`0.70%`)** | `VSS` (`0.00 V`): avg **`0.697 mV`**, worst **`6.36 mV` (`0.58%`)** (`PSM-0040` 100% connected).
+* **True `.spef` Signoff Timing & Power (`6_report.json` & `6_finish.rpt`):**
+  * **Fmax (`clk_i`):** **`255.27 MHz`** (`period_min = 3.92 ns`) | Setup: **`WNS = -0.0260 ns`**, `TNS = -2.298 ns` (`221` endpoints vs `80 ps` uncertainty) | Hold: **`WNS = -0.0271 ns`**, `TNS = -2.041 ns` (`279` endpoints vs `80 ps` uncertainty) | Skew: **`0.4909 ns` setup / `0.4243 ns` hold**.
+  * **DRVs:** **`0` `max_slew`** (`+0.0405 ns` slack), `28` minor `max_cap` (`-7.75 fF` worst), `3` benign `fanout=17` internal clock sub-buffers.
+  * **Power (`109.69 mW`):** Sequential `18.4 mW` (`16.7%`) | Combinational `50.5 mW` (`46.1%`) | Clock **`10.2 mW` (`9.3%`)** | SRAM Macros `30.6 mW` (`27.9%`) (`51.4%` int, `34.9%` sw, `13.8%` leak).
+  * **Total Cells (`357,712`):** `20` SRAMs + `155,607` active stdcells (`405,596 µm²` / `42.30%` util) + `202,085` fillers (`938,669 µm²` total physical area).
+* **KLayout `0.30.7` Stream-Out (`6_1_merge`, `22.68 s`, `1,084 MB`):** **`6_final.gds` (`193,432,130 B` = `184.5 MB`)**, `0` orphan cells, **`0` flow errors** (`9,616 s` cumulative RTL-to-GDSII).

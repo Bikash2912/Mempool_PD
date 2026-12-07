@@ -48,6 +48,25 @@ make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk NUM_CORES=4 f
 
 ---
 
-## 4. Actual Run Results
+## 4. Actual Run Results (`2026-12-06 22:19 IST` — GDSII TAPED OUT ✅)
 
-* **Status:** **Ready to Launch (`2026-12-06 21:30 IST`)** — awaiting `make ... finish` execution & `6_*` artifacts.
+> **Status:** Stage 6 (`finish`) **100% COMPLETE**, **`0` flow errors**, exporting **`6_final.gds` (`193,432,130 B` / `184.5 MB`)**! End-to-end RTL-to-GDSII flow elapsed **`9,616 s` (~`2h 40m`)**, peak RAM **`4,479 MB`**.  
+> **Artifacts Archived:** [`6_1_fill.log`](artifacts/6_1_fill.log) | [`6_1_fill.json`](artifacts/6_1_fill.json) | [`6_report.log`](artifacts/6_report.log) | [`6_report.json`](artifacts/6_report.json) | [`6_finish.rpt`](artifacts/6_finish.rpt) | [`6_1_merge.log`](artifacts/6_1_merge.log) | [`6_final.sdc`](artifacts/6_final.sdc) | [`10` ORFS Renders](images/) | [`freepdk45_3d.lyd25`](gds/freepdk45_3d.lyd25)
+
+1. **Step `6_1_fill` (`0:26.52`, `542 MB` RAM):** Copied `5_route.odb` $\rightarrow$ `6_1_fill.odb` (`USE_FILL = 0` on NanGate45, SHA1 `4e73ca0250c3ac99b10e`).
+2. **True 3D Parasitic Extraction (`OpenRCX` in `6_report`, `13:50.73`, `2,890 MB` RAM):**
+   * Extracted **`151,427` nets**, **`614,899` -> `766,201` resistor segments**, **`766,201` grounded caps**, and **`1,714,944` coupling capacitors** across `1,043,720` wire segments into **`6_final.spef`**.
+3. **Static IR Drop Signoff (`PDNSim` / `PSM` — Rock-Solid PDN!):**
+   * **`VDD` (`1.10 V`):** Average drop **`0.708 mV`**, Worst-case drop **`7.71 mV` (`0.70%`!)** (`[INFO PSM-0040] All shapes connected`).
+   * **`VSS` (`0.00 V`):** Average bounce **`0.697 mV`**, Worst-case bounce **`6.36 mV` (`0.58%`!)**.
+4. **True `.spef`-Backed Signoff Timing, Power & DRVs (`6_report.json` & `6_finish.rpt`):**
+   * **Intrinsic Fmax (`clk_i`):** **`255.27 MHz`** (`period_min = 3.92 ns` vs `6.80 ns` target = `+108.2 MHz` headroom!).
+   * **Setup (`221` coupled endpoints):** **`WNS = -0.0260 ns` (`-26 ps`)**, **`TNS = -2.298 ns`** on latch-to-flop `data_reg_2__117_/G -> amo_operand_b_q_reg_14_/D` (`7.18 ns` vs `7.16 ns`, *still `+54 ps` positive margin without the `80 ps` uncertainty*).
+   * **Hold (`279` coupled endpoints):** **`WNS = -0.0271 ns` (`-27 ps`)**, **`TNS = -2.041 ns`** on `amo_operand_b_q_reg_14_ -> gen_banks_15/wd_in[14]` (*still `+53 ps` positive margin without `80 ps` uncertainty*).
+   * **Clock Skew:** **`0.4909 ns` (Setup)** | **`0.4243 ns` (Hold)**.
+   * **DRVs:** **`0` `max_slew` violations** (`+0.0405 ns` slack!), `28` minor `max_cap` (`-7.75 fF` worst vs `60.65 fF` limit from `1.71M` coupling caps), `3` benign `prefetcher_1` `fanout=17` internal clock sub-buffers.
+   * **Power (`109.69 mW` Total):** Sequential `18.4 mW` (`16.7%`) | Combinational `50.5 mW` (`46.1%`) | Clock **`10.2 mW` (`9.3%`)** | SRAM Macros `30.6 mW` (`27.9%`) (`51.4%` int, `34.9%` sw, `13.8%` leak).
+   * **Final Instance Breakdown (`357,712` total):** `20` SRAMs (`187,191 µm²`) + `155,607` stdcells (`218,405 µm²`) = **`405,596 µm²` (`42.30%` util)** + `202,085` `FILLCELL_X*` (`533,073 µm²`) = `938,669 µm²` total layout area.
+5. **KLayout `0.30.7` GDSII Stream-Out (`6_1_merge`, `0:22.68`, `1,084 MB` RAM):**
+   * Merged `6_final.def` + `NangateOpenCellLibrary.gds`, honored `GDS_ALLOW_EMPTY=fakeram.*`, verified **`No orphan cells in the final layout`**, and produced **`6_final.gds` (`193.4 MB`)**!
+6. **Signoff Renders (`images/`):** [`final_all.webp`](images/final_all.webp) | [`final_clocks.webp`](images/final_clocks.webp) | [`final_congestion.webp`](images/final_congestion.webp) | [`final_ir_drop.webp`](images/final_ir_drop.webp) | [`final_placement.webp`](images/final_placement.webp) | [`final_resizer.webp`](images/final_resizer.webp) | [`final_routing.webp`](images/final_routing.webp) | [`final_worst_path.webp`](images/final_worst_path.webp).

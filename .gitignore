@@ -5,6 +5,9 @@
 *.vcd
 *.fst
 *.fsdb
+*.gds
+*.odb
+*.spef
 *.tmp
 *.temp
 *~

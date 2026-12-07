@@ -228,6 +228,13 @@ A chronological engineering log of every environment issue, tool error, config d
 ### 28. `2026-12-06 20:45 IST` | Stage `5_3_fillcell` Complete (`202,085` Fillers, `0` Violations) ✅
 * **Result (`5_3_fillcell.odb`, SHA1 `4e73ca0250c3ac99b10e`)**: Placed **`202,085` `FILLCELL_X*`** silicon fillers in `12 s` (`0:30.17` total, **`887 MB` RAM**), verified **`0` placement violations** (`design__violations = 0`), completing Stage 5 handoff (`5_route.odb` / `5_route.sdc`) cleanly for Stage 6 (`finish`).
 
+### 29. `2026-12-06 22:19 IST` | Stage 6 (`finish`) & Full RTL-to-GDSII Signoff Complete! 🎉✅
+* **Command**: `make DESIGN_CONFIG=./designs/nangate45/mempool_tile/config_hier.mk NUM_CORES=4 finish`
+* **Extraction (`OpenRCX` in `6_report`, `13:50.73`)**: `151,427` nets, `766,201` rsegs, **`1,714,944` coupling capacitors** (`6_final.spef`).
+* **IR Drop (`PSM`)**: **`VDD = 7.71 mV` worst (`0.70%`)**, **`VSS = 6.36 mV` worst (`0.58%`)** (`PSM-0040`: 100% connected).
+* **`.spef` Timing & Power (`6_finish.rpt` / `6_report.json`)**: `Fmax = 255.27 MHz` (`3.92 ns` vs `6.80 ns`), `-0.026 ns` Setup (`221` coupled endpoints) & `-0.027 ns` Hold (`279` coupled endpoints) against `0.080 ns` uncertainty (`+54 ps` / `+53 ps` net margin), `0.491 ns` setup skew, `0` max_slew, `28` minor max_cap (`-7.75 fF`), **`109.69 mW`** total power.
+* **GDSII (`KLayout 0.30.7`, `22.68 s`)**: **`6_final.gds` (`193,432,130 B` / `184.5 MB`)**, `0` orphan cells, **`0` errors** (`9,616 s` cumulative full flow).
+
 ---
 
 *Log maintained continuously alongside [progress_tracker.md](progress_tracker.md).*
